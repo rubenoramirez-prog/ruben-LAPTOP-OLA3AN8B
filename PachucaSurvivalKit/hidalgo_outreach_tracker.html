@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidalgo Outreach Tracker — 10 Empresas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a1428;
+            --carbon: #1a1f2e;
+            --amber: #f59e0b;
+            --teal: #14b8a6;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-300: #cbd5e1;
+            --slate-400: #94a3b8;
+            --slate-500: #64748b;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-800: #1e293b;
+            --slate-900: #0f172a;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--navy);
+            color: var(--slate-100);
+        }
+        .font-title { font-family: 'Oswald', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .priority-alta { color: #ef4444; font-weight: 600; }
+        .priority-media-alta { color: #f59e0b; font-weight: 600; }
+        .priority-media { color: #3b82f6; font-weight: 600; }
+        .copy-btn {
+            background: var(--teal);
+            color: white;
+            border: none;
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .copy-btn:hover { background: #0d9488; }
+        .day-status {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin: 0 0.25rem;
+        }
+        .day-pending { background: var(--slate-700); color: var(--slate-300); }
+        .day-done { background: var(--teal); color: white; }
+        .day-overdue { background: #ef4444; color: white; }
+        .collapsible { cursor: pointer; }
+        .collapsible-content { display: none; }
+        .collapsible.open .collapsible-content { display: block; }
+        .tab-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            background: var(--carbon);
+            border: 1px solid var(--slate-700);
+            color: var(--slate-300);
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: var(--teal);
+            color: white;
+            border-color: var(--teal);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.open { display: flex; }
+        .modal-content {
+            background: var(--carbon);
+            border: 1px solid var(--slate-700);
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .progress-bar {
+            height: 0.5rem;
+            background: var(--slate-700);
+            border-radius: 0.25rem;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--teal);
+            transition: width 0.3s;
+        }
+        .chat-bubble {
+            background: var(--slate-800);
+            border-radius: 1rem 1rem 1rem 0.25rem;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            border: 1px solid var(--slate-700);
+        }
+        .chat-bubble.sent {
+            background: var(--teal);
+            color: white;
+            border-radius: 1rem 1rem 0.25rem 1rem;
+            margin-left: auto;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+<!-- Header -->
+<header class="bg-carbon border-b border-slate-700 py-4 px-6">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <div>
+            <h1 class="font-title text-2xl text-white">🏃 HIDALGO OUTREACH TRACKER</h1>
+            <p class="text-sm text-slate-400 mt-1">10 Empresas • Copy-Paste • Seguimiento Día a Día</p>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="text-right">
+                <div class="text-2xl font-bold text-teal" id="overallProgress">0%</div>
+                <div class="text-xs text-slate-400">Progreso General</div>
+            </div>
+            <button class="tab-btn" onclick="exportData()">📥 Export</button>
+            <button class="tab-btn" onclick="document.getElementById('importFile').click()">📤 Import</button>
+            <input type="file" id="importFile" style="display:none" onchange="importData(event)">
+        </div>
+    </div>
+</header>
+
+<!-- Tabs -->
+<nav class="bg-carbon border-b border-slate-700 py-3 px-6">
+    <div class="max-w-7xl mx-auto flex gap-2 overflow-x-auto">
+        <button class="tab-btn active" onclick="switchTab('overview')">📊 Overview</button>
+        <button class="tab-btn" onclick="switchTab('copy-paste')">📋 Copy-Paste</button>
+        <button class="tab-btn" onclick="switchTab('timeline')">📅 Timeline</button>
+        <button class="tab-btn" onclick="switchTab('notes')">📝 Notas</button>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto p-6">
+
+    <!-- Overview Tab -->
+    <section id="tab-overview" class="tab-content">
+        <div class="grid md:grid-cols-3 gap-4 mb-6">
+            <div class="bg-carbon rounded-lg p-4 border border-slate-700">
+                <div class="text-slate-400 text-sm">Empresas Contactadas</div>
+                <div class="text-3xl font-bold text-white mt-2" id="contactedCount">0</div>
+            </div>
+            <div class="bg-carbon rounded-lg p-4 border border-slate-700">
+                <div class="text-slate-400 text-sm">Reuniones Agendadas</div>
+                <div class="text-3xl font-bold text-teal mt-2" id="meetingsCount">0</div>
+            </div>
+            <div class="bg-carbon rounded-lg p-4 border border-slate-700">
+                <div class="text-slate-400 text-sm">Respuestas Positivas</div>
+                <div class="text-3xl font-bold text-amber mt-2" id="positiveCount">0</div>
+            </div>
+        </div>
+
+        <div class="bg-carbon rounded-lg p-4 border border-slate-700 mb-6">
+            <h2 class="font-title text-lg text-white mb-4">📈 Progreso por Empresa</h2>
+            <div id="progressList" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-carbon rounded-lg p-4 border border-slate-700">
+            <h2 class="font-title text-lg text-white mb-4">🎯 Próximos Pasos</h2>
+            <div id="nextSteps" class="space-y-2"></div>
+        </div>
+    </section>
+
+    <!-- Copy-Paste Tab -->
+    <section id="tab-copy-paste" class="tab-content hidden">
+        <div class="mb-4">
+            <input type="text" id="searchInput" placeholder="🔍 Buscar empresa..." class="w-full bg-carbon border border-slate-700 rounded-lg px-4 py-2 text-white" onkeyup="filterCompanies()">
+        </div>
+        <div id="companiesList" class="space-y-4"></div>
+    </section>
+
+    <!-- Timeline Tab -->
+    <section id="tab-timeline" class="tab-content hidden">
+        <div class="bg-carbon rounded-lg p-4 border border-slate-700">
+            <h2 class="font-title text-lg text-white mb-4">📅 Timeline de Seguimiento</h2>
+            <div id="timelineView"></div>
+        </div>
+    </section>
+
+    <!-- Notes Tab -->
+    <section id="tab-notes" class="tab-content hidden">
+        <div class="bg-carbon rounded-lg p-4 border border-slate-700">
+            <h2 class="font-title text-lg text-white mb-4">📝 Notas Generales</h2>
+            <textarea id="generalNotes" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-4 text-white h-64" placeholder="Escribe aquí tus notas generales, ideas, contactos adicionales..."></textarea>
+            <button class="copy-btn mt-2" onclick="saveNotes()">💾 Guardar Notas</button>
+        </div>
+    </section>
+
+</main>
+
+<!-- Company Detail Modal -->
+<div id="companyModal" class="modal">
+    <div class="modal-content">
+        <div class="flex justify-between items-start mb-4">
+            <h2 class="font-title text-xl text-white" id="modalTitle">Empresa</h2>
+            <button class="text-slate-400 hover:text-white text-2xl" onclick="closeModal()">&times;</button>
+        </div>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<script>
+// Data structure
+const companies = [
+    {
+        id: 1, name: "GLTEC", municipality: "Tulancingo", priority: "Alta",
+        activity: "Software y soluciones digitales",
+        contact: "gltecdigital@gltec.com.mx / +52 775 154 7556",
+        email: `Asunto: Sprint técnico Linux L3 para GLTEC – Runbook y auditoría de vulnerabilidades
+
+Estimado equipo de GLTEC:
+
+Vi que desarrollan software y soluciones digitales, con posible necesidad de operación Linux/cloud al escalar proyectos.
+
+Como especialista Linux L3 (RHEL, Ansible, Terraform), ofrezco un sprint de 48 horas que incluye:
+
+- Runbook de hardening CIS RHEL 9 con Ansible (85+ controles automatizados)
+- Auditoría de vulnerabilidades: inventario, baseline, escaneo, CVSS, remediación
+- Roadmap de 30 días sin cambios en producción sin autorización
+- Evidencia audit-ready para SOC2 / PCI-DSS
+
+¿Quién sería la persona adecuada para conversar sobre apoyo por proyecto o capacidad de overflow? Si encaja, agendamos 15 minutos esta semana.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com`,
+        linkedin: `Hola GLTEC, vi su desarrollo de software y soluciones digitales. Soy especialista Linux L3 (RHEL, Ansible, Terraform) y ofrezco un sprint de 48 h con runbook CIS RHEL 9 y auditoría de vulnerabilidades para escalar operación Linux/cloud. ¿Quién lidera validación técnica? Podemos agendar 15 min esta semana. Saludos, Ruben Ramírez`,
+        whatsapp: `Hola, vi su perfil de GLTEC en Tulancingo. Ofrezco sprint Linux L3 con runbook CIS RHEL 9 y auditoría de vulnerabilidades. ¿Tienen 15 min esta semana? Ruben Ramírez`
+    },
+    {
+        id: 2, name: "Celmi Solutions", municipality: "Pachuca", priority: "Alta",
+        activity: "Consultoría TI e infraestructura",
+        contact: "+52 55 9414 9800 / Formulario web",
+        email: `Asunto: Sprint técnico Linux L3 para Celmi Solutions – Runbook y auditoría de vulnerabilidades
+
+Estimado equipo de Celmi Solutions:
+
+Vi que ofrecen consultoría, modernización tecnológica e infraestructura.
+
+Como especialista Linux L3 (RHEL, Ansible, Terraform), ofrezco un sprint de 48 horas que incluye:
+
+- Runbook de hardening CIS RHEL 9 con Ansible (85+ controles)
+- Auditoría de vulnerabilidades con CVSS y remediación
+- Roadmap de 30 días sin cambios en producción sin autorización
+- Evidencia audit-ready para SOC2 / PCI-DSS
+
+Su propuesta de alianza para assessments, hardening y automatización Ansible encaja perfectamente con esto.
+
+¿Quién sería la persona adecuada para conversar? Si encaja, agendamos 15 minutos esta semana.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com`,
+        linkedin: `Hola Celmi Solutions, vi su consultoría TI e infraestructura. Soy especialista Linux L3 (RHEL, Ansible, Terraform) y ofrezco sprint de 48 h con runbook CIS RHEL 9 y auditoría de vulnerabilidades para assessments y hardening. ¿Quién lidera validación técnica? Podemos agendar 15 min esta semana. Saludos, Ruben Ramírez`,
+        whatsapp: `Hola, vi su perfil de Celmi Solutions. Ofrezco sprint Linux L3 con runbook CIS RHEL 9 y auditoría. ¿Tienen 15 min? Ruben`
+    },
+    {
+        id: 3, name: "GEIG Soluciones Tecnológicas", municipality: "Pachuca", priority: "Alta",
+        activity: "TIC, nube y consultoría",
+        contact: "Formulario web",
+        email: `Asunto: Sprint técnico Linux L3 para GEIG – Runbook y auditoría de vulnerabilidades
+
+Estimado equipo de GEIG Soluciones Tecnológicas:
+
+Vi su implementación, administración y monitoreo de infraestructura TIC y cloud.
+
+Como especialista Linux L3 (RHEL, Ansible, Terraform), ofrezco un sprint de 48 horas:
+
+- Runbook de hardening CIS RHEL 9 con Ansible (85+ controles)
+- Auditoría de vulnerabilidades con evidencia audit-ready
+- Roadmap de 30 días sin cambios en producción sin autorización
+
+Esto les permite ofrecer confiabilidad y automatización a sus clientes con evidencia tangible.
+
+¿Quién sería la persona adecuada para conversar sobre apoyo por proyecto? Si encaja, agendamos 15 minutos esta semana.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com`,
+        linkedin: `Hola GEIG, vi su infraestructura TIC y cloud. Soy especialista Linux L3 y ofrezco sprint de 48 h con runbook CIS RHEL 9 y auditoría para confiabilidad y automatización de clientes. ¿Quién lidera validación técnica? Podemos agendar 15 min esta semana. Saludos, Ruben`,
+        whatsapp: `Hola, vi su perfil de GEIG. Ofrezco sprint Linux L3 con runbook CIS y auditoría. ¿Tienen 15 min? Ruben`
+    },
+    {
+        id: 4, name: "Infrusch", municipality: "Mineral de la Reforma", priority: "Alta",
+        activity: "Infraestructura y soporte TI",
+        contact: "+52 771 368 6652 / WhatsApp +52 771 220 9606",
+        email: `Asunto: Sprint técnico Linux L3 para Infrusch – Runbook y auditoría de vulnerabilidades
+
+Estimado equipo de Infrusch:
+
+Vi su administración de infraestructura, soporte, conectividad y telecomunicaciones.
+
+Como especialista Linux L3 (RHEL, Ansible, Terraform), ofrezco un sprint de 48 horas:
+
+- Runbook de hardening CIS RHEL 9 con Ansible (85+ controles)
+- Auditoría de vulnerabilidades: inventario, escaneo, remediación
+- Roadmap de 30 días sin cambios en producción sin autorización
+
+Esto les permite subcontratar revisión Linux, inventario y remediación con evidencia audit-ready.
+
+¿Quién sería la persona adecuada para conversar sobre apoyo por proyecto? Si encaja, agendamos 15 minutos esta semana.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com`,
+        linkedin: `Hola Infrusch, vi su infraestructura y soporte TI. Soy especialista Linux L3 y ofrezco sprint de 48 h con runbook CIS RHEL 9 y auditoría para revisión Linux, inventario y remediación. ¿Quién lidera validación técnica? Podemos agendar 15 min esta semana. Saludos, Ruben`,
+        whatsapp: `Hola, vi su perfil de Infrusch. Ofrezco sprint Linux L3 con runbook CIS y auditoría para revisión Linux. ¿Tienen 15 min? Ruben`
+    },
+    {
+        id: 5, name: "oneTI", municipality: "Pachuca", priority: "Alta",
+        activity: "Consultoría, redes y servidores",
+        contact: "contacto@oneti.com.mx / +52 771 138 7352",
+        email: `Asunto: Sprint técnico Linux L3 para oneTI – Runbook y auditoría de vulnerabilidades
+
+Estimado equipo de oneTI:
+
+Vi su consultoría TI, redes, servidores y virtualización.
+
+Como especialista Linux L3 (RHEL, Ansible, Terraform), ofrezco un sprint de 48 horas:
+
+- Runbook de hardening CIS RHEL 9 con Ansible (85+ controles)
+- Auditoría de vulnerabilidades con CVSS y remediación
+- Roadmap de 30 días sin cambios en producción sin autorización
+
+Esto les permite ofrecer paquete conjunto de diagnóstico Linux y automatización con evidencia audit-ready.
+
+¿Quién sería la persona adecuada para conversar sobre apoyo por proyecto o capacidad de overflow? Si encaja, agendamos 15 minutos esta semana.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com`,
+        linkedin: `Hola oneTI, vi su consultoría, redes y servidores. Soy especialista Linux L3 y ofrezco sprint de 48 h con runbook CIS RHEL 9 y auditoría para diagnóstico Linux y automatización. ¿Quién lidera validación técnica? Podemos agendar 15 min esta semana. Saludos, Ruben`,
+        whatsapp: `Hola, vi su perfil de oneTI. Ofrezco sprint Linux L3 con runbook CIS y auditoría. ¿Tienen 15 min? Ruben`
+    },
+    {
+        id: 6, name: "RED L3", municipality: "Pachuca", priority: "Alta",
+        activity: "Infraestructura y seguridad TI",
+        contact: "contacto@redl3.mx",
+        email: `Asunto: Sprint técnico Linux L3 para RED L3 – Runbook y auditoría de vulnerabilidades
+
+Estimado equipo de RED L3:
+
+Vi su infraestructura y seguridad TI, servidores, almacenamiento, seguridad y soporte 24/7.
+
+Como especialista Linux L3 (RHEL, Ansible, Terraform), ofrezco un sprint de 48 horas:
+
+- Runbook de hardening CIS RHEL 9 con Ansible (85+ controles)
+- Auditoría de vulnerabilidades con evidencia audit-ready
+- Roadmap de 30 días sin cambios en producción sin autorización
+
+Esto les permite demostrar cobertura y confiabilidad L3 con evidencia de 85+ controles CIS automatizados.
+
+¿Quién sería la persona adecuada para conversar sobre apoyo por proyecto o capacidad de overflow? Si encaja, agendamos 15 minutos esta semana.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com`,
+        linkedin: `Hola RED L3, vi su infraestructura y seguridad TI. Soy especialista Linux L3 y ofrezco sprint de 48 h con runbook CIS RHEL 9 y auditoría para demostrar cobertura y confiabilidad L3. ¿Quién lidera validación técnica? Podemos agendar 15 min esta semana. Saludos, Ruben`,
+        whatsapp: `Hola, vi su perfil de RED L3. Ofrezco sprint Linux L3 con runbook CIS y auditoría. ¿Tienen 15 min? Ruben`
+    },
+    {
+        id: 7, name: "NablaTi", municipality: "Pachuca", priority: "Alta",
+        activity: "Redes, data center y fibra",
+        contact: "contacto@nablati.com",
+        email: `Asunto: Sprint técnico Linux L3 para NablaTi – Runbook y auditoría de vulnerabilidades
+
+Estimado equipo de NablaTi:
+
+Vi sus redes, centros de datos, fibra y mantenimiento de servidores.
+
+Como especialista Linux L3 (RHEL, Ansible, Terraform), ofrezco un sprint de 48 horas:
+
+- Runbook de hardening CIS RHEL 9 con Ansible (85+ controles)
+- Auditoría de vulnerabilidades pre-migración con CVSS
+- Roadmap de 30 días sin cambios en producción sin autorización
+
+Esto les permite validar postura de seguridad antes de migraciones y reducir riesgos post-migración.
+
+¿Quién sería la persona adecuada para conversar sobre migración, modernización y automatización? Si encaja, agendamos 15 minutos esta semana.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com`,
+        linkedin: `Hola NablaTi, vi sus redes, data center y fibra. Soy especialista Linux L3 y ofrezco sprint de 48 h con runbook CIS RHEL 9 y auditoría pre-migración para validar postura de seguridad. ¿Quién lidera validación técnica? Podemos agendar 15 min esta semana. Saludos, Ruben`,
+        whatsapp: `Hola, vi su perfil de NablaTi. Ofrezco sprint Linux L3 con runbook CIS y auditoría pre-migración. ¿Tienen 15 min? Ruben`
+    },
+    {
+        id: 8, name: "STS Hidalgo", municipality: "Tepeji del Río", priority: "Media-alta",
+        activity: "Conectividad y telecomunicaciones",
+        contact: "contacto@stshidalgo.com.mx / +52 771 729 1591",
+        email: `Asunto: Sprint técnico Linux L3 para STS Hidalgo – Runbook y auditoría de vulnerabilidades
+
+Estimado equipo de STS Hidalgo:
+
+Vi su conectividad e infraestructura de telecomunicaciones.
+
+Como especialista Linux L3 (RHEL, Ansible, Terraform), ofrezco un sprint de 48 horas:
+
+- Runbook de hardening CIS RHEL 9 con Ansible (85+ controles)
+- Auditoría de vulnerabilidades con evidencia audit-ready
+- Roadmap de 30 días sin cambios en producción sin autorización
+
+Esto les permite ofrecer revisión Linux, monitoreo y documentación operativa con paquete "listo para venta".
+
+¿Quién sería la persona adecuada para conversar sobre apoyo por proyecto o capacidad de overflow? Si encaja, agendamos 15 minutos esta semana.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com`,
+        linkedin: `Hola STS Hidalgo, vi su conectividad y telecomunicaciones. Soy especialista Linux L3 y ofrezco sprint de 48 h con runbook CIS RHEL 9 y auditoría para revisión Linux, monitoreo y documentación. ¿Quién lidera validación técnica? Podemos agendar 15 min esta semana. Saludos, Ruben`,
+        whatsapp: `Hola, vi su perfil de STS Hidalgo. Ofrezco sprint Linux L3 con runbook CIS y auditoría. ¿Tienen 15 min? Ruben`
+    },
+    {
+        id: 9, name: "Grupo AxTic", municipality: "Pachuca", priority: "Media",
+        activity: "Desarrollo de software",
+        contact: "Formulario web",
+        email: `Asunto: Sprint técnico Linux L3 para Grupo AxTic – Runbook y auditoría de vulnerabilidades
+
+Estimado equipo de Grupo AxTic:
+
+Vi que desarrollan software en la zona Pachuca/Mineral de la Reforma y que complementan sus proyectos con operación de servidores y automatización.
+
+Como especialista Linux L3 (RHEL, Ansible, Terraform), ofrezco un sprint de 48 horas:
+
+- Runbook de hardening CIS RHEL 9 con Ansible (85+ controles)
+- Auditoría de vulnerabilidades con CVSS y remediación
+- Roadmap de 30 días sin cambios en producción sin autorización
+
+Esto les permite cerrar la brecha entre desarrollo y operación y ofrecer entrega más estable.
+
+¿Quién sería la persona adecuada para conversar sobre apoyo por proyecto? Si encaja, agendamos 15 minutos esta semana.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com`,
+        linkedin: `Hola Grupo AxTic, vi su desarrollo de software. Soy especialista Linux L3 y ofrezco sprint de 48 h con runbook CIS RHEL 9 y auditoría para cerrar brecha entre desarrollo y operación. ¿Quién lidera validación técnica? Podemos agendar 15 min esta semana. Saludos, Ruben`,
+        whatsapp: `Hola, vi su perfil de Grupo AxTic. Ofrezco sprint Linux L3 con runbook CIS y auditoría. ¿Tienen 15 min? Ruben`
+    },
+    {
+        id: 10, name: "Site IK", municipality: "Hidalgo", priority: "Media-alta",
+        activity: "Telecomunicaciones y soluciones TI",
+        contact: "contacto@siteik.com.mx",
+        email: `Asunto: Sprint técnico Linux L3 para Site IK – Runbook y auditoría de vulnerabilidades
+
+Estimado equipo de Site IK:
+
+Vi sus servicios informáticos, arquitectura de servicios e infraestructura TI, con enfoque en assessment de disponibilidad, hardening y runbooks.
+
+Como especialista Linux L3 (RHEL, Ansible, Terraform), ofrezco un sprint de 48 horas:
+
+- Runbook de hardening CIS RHEL 9 con Ansible (85+ controles)
+- Auditoría de vulnerabilidades con evidencia audit-ready
+- Roadmap de 30 días sin cambios en producción sin autorización
+
+Esto les brinda un producto tangible para vender a sus clientes y respaldar sus assessments de disponibilidad.
+
+¿Quién sería la persona adecuada para conversar sobre apoyo por proyecto? Si encaja, agendamos 15 minutos esta semana.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com`,
+        linkedin: `Hola Site IK, vi sus servicios informáticos y arquitectura TI. Soy especialista Linux L3 y ofrezco sprint de 48 h con runbook CIS RHEL 9 y auditoría para assessment de disponibilidad, hardening y runbooks. ¿Quién lidera validación técnica? Podemos agendar 15 min esta semana. Saludos, Ruben`,
+        whatsapp: `Hola, vi su perfil de Site IK. Ofrezco sprint Linux L3 con runbook CIS y auditoría. ¿Tienen 15 min? Ruben`
+    }
+];
+
+// State management
+let state = {
+    companies: {},
+    generalNotes: "",
+    startDate: new Date().toISOString().split('T')[0]
+};
+
+// Initialize state from localStorage or default
+function loadState() {
+    try {
+        const saved = localStorage.getItem('hidalgoOutreach');
+        if (saved) {
+            state = JSON.parse(saved);
+        } else {
+            // Initialize all companies
+            companies.forEach(c => {
+                state.companies[c.id] = {
+                    contacted: false,
+                    meetings: false,
+                    positive: false,
+                    days: {1: false, 3: false, 5: false, 7: false},
+                    notes: "",
+                    lastContact: null
+                };
+            });
+        }
+    } catch (e) {
+        console.error('Error loading state:', e);
+    }
+}
+
+function saveState() {
+    localStorage.setItem('hidalgoOutreach', JSON.stringify(state));
+}
+
+// Tab switching
+function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+    event.target.classList.add('active');
+    document.getElementById('tab-' + tab).classList.remove('hidden');
+    if (tab === 'overview') renderOverview();
+    if (tab === 'copy-paste') renderCompaniesList();
+    if (tab === 'timeline') renderTimeline();
+}
+
+// Overview
+function renderOverview() {
+    const total = companies.length;
+    const contacted = companies.filter(c => state.companies[c.id]?.contacted).length;
+    const meetings = companies.filter(c => state.companies[c.id]?.meetings).length;
+    const positive = companies.filter(c => state.companies[c.id]?.positive).length;
+
+    document.getElementById('contactedCount').textContent = contacted;
+    document.getElementById('meetingsCount').textContent = meetings;
+    document.getElementById('positiveCount').textContent = positive;
+    document.getElementById('overallProgress').textContent = Math.round((contacted / total) * 100) + '%';
+
+    // Progress list
+    const progressList = document.getElementById('progressList');
+    progressList.innerHTML = '';
+    companies.forEach(c => {
+        const cs = state.companies[c.id] || {days: {}};
+        const doneDays = Object.values(cs.days).filter(v => v).length;
+        const progress = Math.round((doneDays / 4) * 100);
+        progressList.innerHTML += `
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="font-mono text-sm ${c.priority === 'Alta' ? 'priority-alta' : c.priority === 'Media-alta' ? 'priority-media-alta' : 'priority-media'}">${c.priority}</span>
+                    <span>${c.name}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="progress-bar w-24">
+                        <div class="progress-fill" style="width:${progress}%"></div>
+                    </div>
+                    <span class="text-xs text-slate-400">${doneDays}/4 días</span>
+                </div>
+            </div>`;
+    });
+
+    // Next steps
+    const nextSteps = document.getElementById('nextSteps');
+    nextSteps.innerHTML = '';
+    const nextCompanies = companies.filter(c => !state.companies[c.id]?.contacted);
+    if (nextCompanies.length > 0) {
+        nextCompanies.slice(0, 5).forEach(c => {
+            nextSteps.innerHTML += `
+                <div class="flex items-center justify-between bg-slate-800 rounded p-2">
+                    <span>📞 Contactar a <strong>${c.name}</strong></span>
+                    <button class="copy-btn" onclick="openCompanyModal(${c.id})">Ver Pitch</button>
+                </div>`;
+        });
+    } else {
+        nextSteps.innerHTML = '<div class="text-teal text-center py-4">🎉 ¡Todas las empresas han sido contactadas!</div>';
+    }
+}
+
+// Company list (Copy-Paste)
+function renderCompaniesList(filter = '') {
+    const list = document.getElementById('companiesList');
+    list.innerHTML = '';
+    const filtered = companies.filter(c =>
+        c.name.toLowerCase().includes(filter.toLowerCase()) ||
+        c.municipality.toLowerCase().includes(filter.toLowerCase())
+    );
+    filtered.forEach(c => {
+        const cs = state.companies[c.id] || {days: {}, contacted: false, meetings: false, positive: false};
+        const dayButtons = [1, 3, 5, 7].map(d => `
+            <span class="day-status ${cs.days[d] ? 'day-done' : 'day-pending'}" onclick="toggleDay(${c.id}, ${d})" title="Día ${d}">
+                ${cs.days[d] ? '✓' : d}
+            </span>
+        `).join('');
+
+        const statusButtons = `
+            <div class="flex gap-2 mb-2 text-xs flex-wrap">
+                <button class="px-2 py-1 rounded border transition-colors ${cs.contacted ? 'bg-teal-600 text-white border-teal-500' : 'bg-slate-800 text-slate-400 border-slate-700'}" onclick="toggleStatus(${c.id}, 'contacted')">
+                    ${cs.contacted ? '✓ Contactado' : '○ Contactado'}
+                </button>
+                <button class="px-2 py-1 rounded border transition-colors ${cs.meetings ? 'bg-teal-600 text-white border-teal-500' : 'bg-slate-800 text-slate-400 border-slate-700'}" onclick="toggleStatus(${c.id}, 'meetings')">
+                    ${cs.meetings ? '✓ Reunión' : '○ Reunión'}
+                </button>
+                <button class="px-2 py-1 rounded border transition-colors ${cs.positive ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-800 text-slate-400 border-slate-700'}" onclick="toggleStatus(${c.id}, 'positive')">
+                    ${cs.positive ? '★ Positivo' : '☆ Positivo'}
+                </button>
+            </div>
+        `;
+
+        list.innerHTML += `
+            <div class="bg-carbon rounded-lg p-4 border border-slate-700">
+                <div class="flex items-center justify-between mb-2">
+                    <div>
+                        <span class="font-title text-lg">${c.name}</span>
+                        <span class="text-xs ml-2 px-2 py-1 rounded ${c.priority === 'Alta' ? 'bg-red-900 text-red-300' : c.priority === 'Media-alta' ? 'bg-amber-900 text-amber-300' : 'bg-blue-900 text-blue-300'}">${c.priority}</span>
+                    </div>
+                    <button class="copy-btn" onclick="openCompanyModal(${c.id})">📋 Ver Todo</button>
+                </div>
+                <div class="text-sm text-slate-400 mb-2">${c.activity} • ${c.municipality}</div>
+                ${statusButtons}
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="text-xs text-slate-400">Seguimiento:</span>
+                    ${dayButtons}
+                </div>
+                <div class="flex gap-2">
+                    <button class="copy-btn" onclick="copyText(${c.id}, 'email')">📧 Email</button>
+                    <button class="copy-btn" onclick="copyText(${c.id}, 'linkedin')">💼 LinkedIn</button>
+                    <button class="copy-btn" onclick="copyText(${c.id}, 'whatsapp')">📱 WhatsApp</button>
+                </div>
+            </div>`;
+    });
+}
+
+function filterCompanies() {
+    renderCompaniesList(document.getElementById('searchInput').value);
+}
+
+// Modal
+function openCompanyModal(id) {
+    const c = companies.find(x => x.id === id);
+    const cs = state.companies[id] || {days: {}, contacted: false, meetings: false, positive: false};
+    document.getElementById('modalTitle').textContent = c.name + ' — ' + c.municipality;
+    let html = `
+        <div class="mb-4">
+            <span class="px-2 py-1 rounded ${c.priority === 'Alta' ? 'bg-red-900 text-red-300' : c.priority === 'Media-alta' ? 'bg-amber-900 text-amber-300' : 'bg-blue-900 text-blue-300'}">${c.priority}</span>
+            <span class="ml-2 text-slate-400">${c.activity}</span>
+        </div>
+        <div class="mb-4">
+            <div class="text-slate-400 text-sm mb-1">Contacto</div>
+            <div class="font-mono text-sm">${c.contact}</div>
+        </div>
+        <div class="mb-4">
+            <div class="text-slate-400 text-sm mb-1">Estado de Prospección</div>
+            <div class="flex gap-2 mb-2 flex-wrap">
+                <button class="px-2 py-1 rounded border text-xs transition-colors ${cs.contacted ? 'bg-teal-600 text-white border-teal-500' : 'bg-slate-800 text-slate-400 border-slate-700'}" onclick="toggleStatus(${id}, 'contacted')">
+                    ${cs.contacted ? '✓ Contactado' : '○ Contactado'}
+                </button>
+                <button class="px-2 py-1 rounded border text-xs transition-colors ${cs.meetings ? 'bg-teal-600 text-white border-teal-500' : 'bg-slate-800 text-slate-400 border-slate-700'}" onclick="toggleStatus(${id}, 'meetings')">
+                    ${cs.meetings ? '✓ Reunión' : '○ Reunión'}
+                </button>
+                <button class="px-2 py-1 rounded border text-xs transition-colors ${cs.positive ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold' : 'bg-slate-800 text-slate-400 border-slate-700'}" onclick="toggleStatus(${id}, 'positive')">
+                    ${cs.positive ? '★ Positivo' : '☆ Positivo'}
+                </button>
+            </div>
+        </div>
+        <div class="mb-4">
+            <div class="flex gap-2 mb-2">
+                <button class="copy-btn" onclick="copyToClipboard(\`${c.email.replace(/`/g, '\\`')}\`)">📧 Copy Email</button>
+                <button class="copy-btn" onclick="copyToClipboard(\`${c.linkedin.replace(/`/g, '\\`')}\`)">💼 Copy LinkedIn</button>
+                <button class="copy-btn" onclick="copyToClipboard(\`${c.whatsapp.replace(/`/g, '\\`')}\`)">📱 Copy WhatsApp</button>
+            </div>
+        </div>
+        <div class="mb-4">
+            <div class="text-slate-400 text-sm mb-2">Seguimiento Día a Día</div>
+            <div class="flex gap-2 mb-2">
+                ${[1,3,5,7].map(d => `<span class="day-status ${cs.days[d] ? 'day-done' : 'day-pending'}" onclick="toggleDay(${id}, ${d})" style="cursor:pointer">${cs.days[d] ? '✓' : 'D'+d}</span>`).join('')}
+            </div>
+        </div>
+        <div class="mb-4">
+            <div class="text-slate-400 text-sm mb-1">Notas</div>
+            <textarea class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-white" id="companyNotes" placeholder="Notas de esta empresa...">${cs.notes || ''}</textarea>
+            <button class="copy-btn mt-2" onclick="saveCompanyNotes(${id})">💾 Guardar</button>
+        </div>`;
+    document.getElementById('modalContent').innerHTML = html;
+    document.getElementById('companyModal').classList.add('open');
+}
+
+function closeModal() {
+    document.getElementById('companyModal').classList.remove('open');
+}
+
+function toggleStatus(companyId, field) {
+    if (!state.companies[companyId]) state.companies[companyId] = {days: {}, contacted: false, meetings: false, positive: false};
+    state.companies[companyId][field] = !state.companies[companyId][field];
+    saveState();
+    renderCompaniesList();
+    if (document.getElementById('companyModal').classList.contains('open')) {
+        openCompanyModal(companyId);
+    }
+    renderOverview();
+}
+
+function toggleDay(companyId, day) {
+    if (!state.companies[companyId]) state.companies[companyId] = {days: {}};
+    state.companies[companyId].days[day] = !state.companies[companyId].days[day];
+    saveState();
+    renderCompaniesList();
+    if (document.getElementById('companyModal').classList.contains('open')) {
+        openCompanyModal(companyId);
+    }
+    renderOverview();
+}
+
+function saveCompanyNotes(id) {
+    if (!state.companies[id]) state.companies[id] = {days: {}};
+    state.companies[id].notes = document.getElementById('companyNotes').value;
+    saveState();
+}
+
+// Copy functions
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        alert('📋 Copiado al portapapeles!');
+    });
+}
+
+function copyText(id, type) {
+    const c = companies.find(x => x.id === id);
+    if (type === 'email') copyToClipboard(c.email);
+    if (type === 'linkedin') copyToClipboard(c.linkedin);
+    if (type === 'whatsapp') copyToClipboard(c.whatsapp);
+}
+
+// Timeline
+function renderTimeline() {
+    const timeline = document.getElementById('timelineView');
+    timeline.innerHTML = '';
+    const startDate = new Date(state.startDate || new Date().toISOString().split('T')[0]);
+    for (let d = 0; d < 8; d++) {
+        const date = new Date(startDate);
+        date.setDate(startDate.getDate() + d);
+        const dateStr = date.toISOString().split('T')[0];
+        const dayLabel = date.toLocaleDateString('es-MX', {weekday: 'long', day: 'numeric', month: 'short'});
+
+        let dayHtml = `<div class="mb-4 border-l-2 border-slate-700 pl-4">
+            <div class="font-title text-teal">${dayLabel}</div>`;
+
+        companies.forEach(c => {
+            const cs = state.companies[c.id] || {days: {}};
+            const dayNum = [1,3,5,7].includes(d+1) ? d+1 : null;
+            if (dayNum && cs.days[dayNum]) {
+                dayHtml += `<div class="flex items-center gap-2 mt-1 text-sm">
+                    <span class="text-teal">✓</span>
+                    <span>${c.name}</span>
+                    <span class="text-slate-500 text-xs">(Día ${dayNum})</span>
+                </div>`;
+            }
+        });
+
+        dayHtml += '</div>';
+        timeline.innerHTML += dayHtml;
+    }
+}
+
+// Export/Import
+function exportData() {
+    const data = JSON.stringify(state, null, 2);
+    const blob = new Blob([data], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'hidalgo_outreach_' + new Date().toISOString().split('T')[0] + '.json';
+    a.click();
+}
+
+function importData(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            state = JSON.parse(e.target.result);
+            saveState();
+            renderOverview();
+            renderCompaniesList();
+            renderTimeline();
+            alert('📥 Datos importados correctamente!');
+        } catch (err) {
+            alert('Error importando: ' + err.message);
+        }
+    };
+    reader.readAsText(file);
+}
+
+function saveNotes() {
+    state.generalNotes = document.getElementById('generalNotes').value;
+    saveState();
+    alert('💾 Notas guardadas!');
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', () => {
+    loadState();
+    renderOverview();
+    renderCompaniesList();
+    renderTimeline();
+    document.getElementById('generalNotes').value = state.generalNotes || '';
+});
+</script>
+</body>
+</html>

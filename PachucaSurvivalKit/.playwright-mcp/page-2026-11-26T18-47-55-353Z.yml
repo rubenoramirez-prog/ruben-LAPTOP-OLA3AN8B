@@ -1,0 +1,48 @@
+- generic [active] [ref=f40e1]:
+  - banner [ref=f40e2]:
+    - generic [ref=f40e3]:
+      - generic [ref=f40e4]: 📍 Pachuca, Hidalgo • México
+      - heading "Ruben Ramírez" [level=1] [ref=f40e5]
+      - paragraph [ref=f40e6]: Ingeniero en Computación (UNAM) • Infraestructura L3 & Coach de Running
+  - main [ref=f40e7]:
+    - paragraph [ref=f40e9]: "Selecciona el servicio de tu interés para contactarme directamente por WhatsApp con atención personalizada:"
+    - generic [ref=f40e10]:
+      - generic [ref=f40e16]:
+        - text: Infraestructura TI / B2B
+        - heading "Linux L3 & Hardening CIS" [level=2] [ref=f40e17]
+      - paragraph [ref=f40e18]: Especialista Senior en sistemas Linux empresariales. Hardening CIS RHEL 9, automatización agéntica con Ansible, alta disponibilidad y resolución de incidentes complejos L3.
+      - list [ref=f40e19]:
+        - listitem [ref=f40e20]:
+          - generic [ref=f40e21]: ✓
+          - text: Hardening y Auditoría CIS Benchmark
+        - listitem [ref=f40e22]:
+          - generic [ref=f40e23]: ✓
+          - text: Automatización Idempotente con Ansible
+        - listitem [ref=f40e24]:
+          - generic [ref=f40e25]: ✓
+          - text: Soporte Escalado Nivel 3 Enterprise
+      - link "💬 Consultar Linux L3 (WhatsApp)" [ref=f40e26] [cursor=pointer]:
+        - /url: https://wa.me/525513726858?text=Hola%20Ruben,%20vengo%20de%20tu%20landing%20de%20WhatsApp.%20Me%20interesa%20contratar%20tus%20servicios%20de%20Infraestructura%20Linux%20L3%20y%20Hardening.
+    - generic [ref=f40e27]:
+      - generic [ref=f40e33]:
+        - text: Coaching Deportivo
+        - heading "Entrenador de Running (\"A Tu Marca\")" [level=2] [ref=f40e34]
+      - paragraph [ref=f40e35]: Programas de entrenamiento científico para corredores (principiantes y adultos 35+). Periodización estructurada (Base, Fuerza, Velocidad, Taper), control por RPE y prevención de lesiones.
+      - list [ref=f40e36]:
+        - listitem [ref=f40e37]:
+          - generic [ref=f40e38]: ✓
+          - text: Planes 5K, 10K y Medio Maratón
+        - listitem [ref=f40e39]:
+          - generic [ref=f40e40]: ✓
+          - text: Metodología para Adultos 35+
+        - listitem [ref=f40e41]:
+          - generic [ref=f40e42]: ✓
+          - text: Control Fisiológico y RPE
+      - link "🏃‍♂️ Cotizar Coaching Running (WhatsApp)" [ref=f40e43] [cursor=pointer]:
+        - /url: https://wa.me/525513726858?text=Hola%20Coach%20Ruben,%20vengo%20de%20tu%20landing%20de%20WhatsApp.%20Quiero%20información%20sobre%20los%20planes%20de%20entrenamiento%20de%20running.
+    - generic [ref=f40e44]:
+      - paragraph [ref=f40e45]: "🕒 Horario de Atención:"
+      - paragraph [ref=f40e46]: Lunes a Sábado • 9:00 AM - 7:00 PM
+      - paragraph [ref=f40e47]: "📞 Teléfono / WhatsApp directo: +52 55 1372 6858"
+  - contentinfo [ref=f40e48]:
+    - paragraph [ref=f40e49]: © 2026 Ing. Ruben Ramírez. Todos los derechos reservados.

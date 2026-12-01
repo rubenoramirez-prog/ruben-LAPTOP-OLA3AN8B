@@ -1,0 +1,263 @@
+# 📋 10 Pitches de Prioridad Muy Alta (Prioridad 16-40)
+
+## 1. Oravi (CDMX, CDMX, Muy alta)
+**Asunto**: CDMX Linux L3 — Infraestructura Linux y cloud. Servidores Linux, bases de datos, migraciones y alta disponibilidad.
+
+Hola Oravi,
+
+Me comunico con usted porque noté que Oravi está trabajando con infraestructura linux y cloud. servidores linux, bases de datos, migraciones y alta disponibilidad. stack.
+
+Los entornos Linux L3 enfrentan desafíos operativos únicos.
+
+Mi runbook de hardening CIS RHEL 9 basado en Ansible automatiza más de 85 controles en menos de una hora, entregando evidencias auditables para infraestructura linux y cloud. servidores linux, bases de datos, migraciones y alta disponibilidad.
+
+Un cliente reciente redujo el MTTR en un 80% y generó SOC2/PCI-DSS evidencia por release.
+
+¿Podríamos agendar una llamada de 15 minutos la próxima semana para validar si esto encaja en su roadmap? Sin pitch de ventas, solo una evaluación técnica.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com
+
+---
+
+## 2. Metasoft (CDMX, CDMX, Muy alta)
+**Asunto**: CDMX Linux L3 — Software, cloud y DevOps. Linux, Docker, Kubernetes, Ansible, AWS y Google Cloud.
+
+Hola Metasoft,
+
+Me comunico con usted porque noté que Metasoft está trabajando con Linux, Docker, Kubernetes, Ansible, AWS y Google Cloud.
+
+Los equipos DevOps con alta carga técnica suelen enfrentar backlogs de infraestructura crecientes.
+
+Mi Ansible-based CIS RHEL 9 hardening runbook automatiza más de 85 controles en menos de una hora, entregando evidencia audit-ready para Linux, Docker, Kubernetes, Ansible, AWS y Google Cloud.
+
+Un cliente reciente redujo el MTTR en un 80% y generó SOC2/PCI-DSS evidencia por release.
+
+¿Podríamos agendar una llamada de 15 minutos la próxima semana para validar si esto encaja en su roadmap? Sin pitch de ventas, solo una evaluación técnica.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com
+
+---
+
+## 3. Larson Technology (CDMX, CDMX, Muy alta)
+**Asunto**: CDMX Linux L3 — Enterprise Linux y Ansible. Infraestructura con Enterprise Linux y Ansible.
+
+Hola Larson Technology,
+
+Me comunico con usted porque noté que Larson Technology está trabajando con Enterprise Linux y Ansible.
+
+Infraestructura con Enterprise Linux y Ansible merece automatización y estandarización rigurosas.
+
+Mi Ansible-based CIS RHEL 9 hardening runbook automatiza más de 85 controles en menos de una hora, entregando evidencia audit-ready para entornos Enterprise Linux y Ansible.
+
+Un cliente reciente redujo el MTTR en un 80% y generó SOC2/PCI-DSS evidencia por release.
+
+¿Podríamos agendar una llamada de 15 minutos la próxima semana para validar si esto encaja en su roadmap? Sin pitch de ventas, solo una evaluación técnica.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com
+
+---
+
+## 4. Enveria (Cuajimalpa, CDMX, Muy alta)
+**Asunto**: CDMX Linux L3 — Cloud y data center. Nube pública, privada e híbrida; redes, servidores y aplicaciones críticas.
+
+Hola Enveria,
+
+Me comunico con usted porque noté que Enveria está trabajando con nube pública, privada e híbrida; redes, servidores y aplicaciones críticas.
+
+Los entornos críticos de nube y data center requieren automatización y estandarización para mantener la confiabilidad.
+
+Mi Ansible-based CIS RHEL 9 hardening runbook automatiza más de 85 controles en menos de una hora, entregando evidencia audit-ready para ambientes híbridos de nube y data center.
+
+Un cliente reciente redujo el MTTR en un 80% y generó SOC2/PCI-DSS evidencia por release.
+
+¿Podríamos agendar una llamada de 15 minutos la próxima semana para validar si esto encaja en su roadmap? Sin pitch de ventas, solo una evaluación técnica.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com
+
+---
+
+## 5. SICLU Telecom & TI (Miguel Hidalgo, CDMX, Muy alta)
+**Asunto**: CDMX Linux L3 — Data center e IaaS. IaaS, servidores virtuales, NOC/SOC y mesa de ayuda.
+
+Hola SICLU Telecom & TI,
+
+Me comunico con usted porque noté que SICLU Telecom & TI está trabajando con IaaS, servidores virtuales, NOC/SOC y mesa de ayuda.
+
+La confiabilidad operativa es crítica en entornos de IaaS y data center.
+
+Mi Ansible-based CIS RHEL 9 hardening runbook automatiza más de 85 controles en menos de una hora, entregando evidencia audit-ready para entornos de IaaS y data center.
+
+Un cliente reciente redujo el MTTR en un 80% y generó SOC2/PCI-DSS evidencia por release.
+
+¿Podríamos agendar una llamada de 15 minutos la próxima semana para validar si esto encaja en su roadmap? Sin pitch de ventas, solo una evaluación técnica.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com
+
+---
+
+## 5. IT Training Solutions México (Naucalpan, ZMVM, Muy alta)
+**Asunto**: CDMX Linux L3 — Assessment y remediación de infraestructura Linux. LAN/WAN/WLAN, servidores, virtualización, nube híbrida y soporte.
+
+Hola IT Training Solutions México,
+
+Me comunico con usted porque noté que IT Training Solutions México está trabajando con LAN/WAN/WLAN, servidores, virtualización, nube híbrida y soporte.
+
+Evaluar la confiabilidad de infraestructura Linux es clave para equipos de capacitación y soporte.
+
+Mi Ansible-based CIS RHEL 9 hardening runbook automatiza más de 85 controles en menos de una hora, entregando evidencia audit-ready para infraestructura Linux en entornos híbridos.
+
+Un cliente reciente redujo el MTTR en un 80% y generó SOC2/PCI-DSS evidencia por release.
+
+¿Podríamos agendar una llamada de 15 minutos la próxima semana para validar si esto encaja en su roadmap? Sin pitch de ventas, solo una evaluación técnica.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com
+
+---
+
+## 6. Estrategias CTS (Naucalpan, ZMVM, Muy alta)
+**Asunto**: CDMX Linux L3 — Integración y continuidad operativa. Infraestructura TI, redes, telecomunicaciones y continuidad operativa.
+
+Hola Estrategias CTS,
+
+Me comunico con usted porque noté que Estrategias CTS está trabajando en integración y continuidad operativa. Infraestructura TI, redes, telecomunicaciones y continuidad operativa.
+
+La resiliencia operativa requiere automatización y documentación rigurosa.
+
+Mi Ansible-based CIS RHEL 9 hardening runbook automatiza más de 85 controles en menos de una hora, entregando evidencia audit-ready para infraestructura TI, redes, telecomunicaciones y continuidad operativa.
+
+Un cliente reciente redujo el MTTR en un 80% y generó SOC2/PCI-DSS evidencia por release.
+
+¿Podríamos agendar una llamada de 15 minutos la próxima semana para validar si esto encaja en su roadmap? Sin pitch de ventas, solo una evaluación técnica.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com
+
+---
+
+## 7. ITAC (Toluca, ZMVM, Alta)
+**Asunto**: CDMX Linux L3 — Alliance para proyectos de infraestructura y automatización. Telecom e infraestructura tecnológica. Integrador de telecomunicaciones, seguridad e infraestructura.
+
+Hola ITAC,
+
+Me comunico con usted porque noté que ITAC está trabajando en telecomunicaciones, seguridad e infraestructura.
+
+La integración de infraestructura requiere automatización y remediación documentada.
+
+Mi Ansible-based CIS RHEL 9 hardening runbook automatiza más de 85 controles en menos de una hora, entregando evidencia audit-ready para proyectos de infraestructura y automatización.
+
+Un cliente reciente redujo el MTTR en un 80% y generó SOC2/PCI-DSS evidencia por release.
+
+¿Podríamos agendar una llamada de 15 minutos la próxima semana para validar si esto encaja en su roadmap? Sin pitch de ventas, solo una evaluación técnica.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com
+
+---
+
+## 8. ITAC (Toluca, ZMVM, Alta)
+**Asunto**: CDMX Linux L3 — Alliance para proyectos de infraestructura y automatización. Telecom e infraestructura tecnológica. Integrador de telecomunicaciones, seguridad e infraestructura.
+
+Hola ITAC,
+
+Me comunico con usted porque noté que ITAC está trabajando en telecomunicaciones, seguridad e infraestructura.
+
+La integración de infraestructura requiere automatización y remediación documentada.
+
+Mi Ansible-based CIS RHEL 9 hardening runbook automatiza más de 85 controles en menos de una hora, entregando evidencia audit-ready para proyectos de infraestructura y automatización.
+
+Un cliente reciente redujo el MTTR en un 80% y generó SOC2/PCI-DSS evidencia por release.
+
+¿Podríamos agendar una llamada de 15 minutos la próxima semana para validar si esto encaja en su roadmap? Sin pitch de ventas, solo una evaluación técnica.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com
+
+---
+
+## 9. BSNET México (Texcoco, ZMVM, Alta)
+**Asunto**: CDMX Linux L3 — Alianza regional para proyectos Linux, cloud y continuidad.
+
+Hola BSNET México,
+
+Me comunico con usted porque noté que BSNET México está trabajando en integración de infraestructura y soluciones tecnológicas.
+
+La alianza regional para proyectos Linux, cloud y continuidad requiere infraestructura estable y automatizada.
+
+Mi Ansible-based CIS RHEL 9 hardening runbook automatiza más de 85 controles en menos de una hora, entregando evidencia audit-ready para proyectos Linux, cloud y continuidad.
+
+Un cliente reciente redujo el MTTR en un 80% y generó SOC2/PCI-DSS evidencia por release.
+
+¿Podríamos agendar una llamada de 15 minutos la próxima semana para validar si esto encaja en su roadmap? Sin pitch de ventas, solo una evaluación técnica.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com
+
+---
+
+## 9. OPTI (Naucalpan, ZMVM, Alta)
+**Asunto**: CDMX Linux L3 — Infraestructura y nube empresarial. Infraestructura y nube empresarial en Ciudad Satélite.
+
+Hola OPTI,
+
+Me comunico con usted porque noté que OPTI está trabajando en infraestructura y nube empresarial en Ciudad Satélite.
+
+Infraestructura y nube empresarial en Ciudad Satélite requieren estandarización y automatización para mantener la continuidad.
+
+Mi Ansible-based CIS RHEL 9 hardening runbook automatiza más de 85 controles en menos de una hora, entregando evidencia audit-ready para infraestructura y nube empresarial en Ciudad Satélite.
+
+Un cliente reciente redujo el MTTR en un 80% y generó SOC2/PCI-DSS evidencia por release.
+
+¿Podríamos agendar una llamada de 15 minutos la próxima semana para validar si esto encaja en su roadmap? Sin pitch de ventas, solo una evaluación técnica.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com
+
+---
+
+## 10. ITAC (Toluca, ZMVM, Alta)
+**Asunto**: CDMX Linux L3 — Alliance para proyectos de infraestructura y automatización. Telecom e infraestructura tecnológica. Integrador de telecomunicaciones, seguridad e infraestructura.
+
+Hola ITAC,
+
+Me comunico con usted porque noté que ITAC está trabajando en telecomunicaciones, seguridad e infraestructura.
+
+La integración de infraestructura requiere automatización y remediación documentada.
+
+Mi Ansible-based CIS RHEL 9 hardening runbook automatiza más de 85 controles en menos de una hora, entregando evidencia audit-ready para proyectos de infraestructura y automatización.
+
+Un cliente reciente redujo el MTTR en un 80% y generó SOC2/PCI-DSS evidencia por release.
+
+¿Podríamos agendar una llamada de 15 minutos la próxima semana para validar si esto encaja en su roadmap? Sin pitch de ventas, solo una evaluación técnica.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com

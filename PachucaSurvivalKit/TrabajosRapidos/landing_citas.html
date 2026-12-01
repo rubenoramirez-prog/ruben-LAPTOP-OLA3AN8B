@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Landing Citas Rápidas — Pachuca</title>
+<script src='https://cdn.tailwindcss.com'></script>
+<link href='https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap' rel='stylesheet'>
+<style>
+:root{--navy:#0a192f;--charcoal:#112240;--slate:#8892b0;--amber:#ffbf00;--teal:#00ced1;}
+body{background-color:var(--navy);color:#f1f5f9;font-family:'Inter',sans-serif;}
+h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;}
+.mono{font-family:'JetBrains Mono',monospace;}
+@media print{body{background:white!important;color:black!important;}.no-print{display:none!important;}}
+</style>
+</head>
+<body class='p-6 md:p-12 max-w-2xl mx-auto'>
+
+<!-- Header -->
+<header class='border-b border-slate-700 pb-6 mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4'>
+<div>
+<h1 class='text-3xl md:text-4xl font-bold tracking-tight mt-2 text-amber-400'>Reserva tu Cita</h1>
+<p class='text-slate-400 text-sm mt-1'>Optimización exprés para [Nombre del Negocio] • Pachuca, Hgo.</p>
+</div>
+<div class='no-print'>
+<button onclick='window.print()' class='bg-slate-800 hover:bg-slate-700 text-amber-300 px-4 py-2 rounded-lg text-xs font-bold uppercase border border-amber-500/40 transition-colors'>
+🖨️ Imprimir / Guardar PDF
+</button>
+</div>
+</header>
+
+<!-- Main -->
+<main class='space-y-8'>
+
+<!-- Hero -->
+<section class='bg-slate-800/60 border border-slate-700 rounded-2xl p-8 md:p-12 text-center'>
+<h2 class='text-4xl md:text-5xl font-bold tracking-tight text-amber-400 mb-4'>¿Listo para más reservas?</h2>
+<p class='text-slate-300 text-lg leading-relaxed mb-6'>En menos de 1 hora dejamos tu ficha de Google Maps lista y un botón de WhatsApp directo para que los clientes te escriban al instante.</p>
+<div class='flex flex-col items-center gap-4'>
+<div class='bg-charcoal border border-slate-700 rounded-2xl p-6 md:p-8 text-white'>
+<p class='text-xs font-mono text-slate-500 uppercase mb-1'>Número de contacto</p>
+<p id='landingPhone' class='text-3xl font-bold text-amber-400 mono'>+52 771 163 3004</p>
+</div>
+<a href='https://wa.me/527711633004' target='_blank' class='bg-teal-500 text-slate-950 font-bold px-8 py-3 rounded-xl text-xs font-bold uppercase transition-colors shadow-2xl'>
+📲 Hablemos por WhatsApp Ahora
+</a>
+</div>
+</section>
+
+<!-- How it works -->
+<section class='bg-charcoal border border-slate-700 rounded-2xl p-8 md:p-12'>
+<h2 class='text-3xl font-bold text-amber-400 border-b border-slate-700 pb-2 uppercase'>¿Cómo funciona en <span class='text-xs font-mono text-slate-400'><1 hora</span>?</h2>
+<div class='grid grid-cols-1 md:grid-cols-3 gap-6 mt-6'>
+<div class='flex items-start gap-3'>
+<div class='bg-teal-500/20 border border-teal-500/30 rounded-xl p-4 w-12 h-12 flex-shrink-0'>
+<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' class='text-teal-400'>
+<polyline points='4 7 7 12 4 17'></polyline>
+</svg>
+</div>
+<div>
+<h3 class='font-bold text-white mb-1'>1. Optimización Maps</h3>
+<p class='text-slate-400 text-sm'>Completamos horarios, categoría y agregamos botón WhatsApp en la ficha.</p>
+</div>
+</div>
+<div class='flex items-start gap-3'>
+<div class='bg-teal-500/20 border border-teal-500/30 rounded-xl p-4 w-12 h-12 flex-shrink-0'>
+<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' class='text-teal-400'>
+<polyline points='4 7 7 12 4 17'></polyline>
+<polyline points='20 7 17 12 20 17'></polyline>
+</svg>
+</div>
+<div>
+<h3 class='font-bold text-white mb-1'>2. Landing de Citas</h3>
+<p class='text-slate-400 text-sm'>Página ligera que carga al instante en cualquier celular.</p>
+</div>
+</div>
+<div class='flex items-start gap-3'>
+<div class='bg-teal-500/20 border border-teal-500/30 rounded-xl p-4 w-12 h-12 flex-shrink-0'>
+<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' class='text-teal-400'>
+<circle cx='12' cy='12' r='10'></circle>
+<polyline points='12 6 12 12 16 14'></polyline>
+</svg>
+</div>
+<div>
+<h3 class='font-bold text-white mb-1'>3. Demo y Cobro</h3>
+<p class='text-slate-400 text-sm'>Muestras el resultado y cobras $1,000 MXN al momento (pago contra entrega).</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Form -->
+<section class='bg-slate-800/60 border border-slate-700 rounded-2xl p-8 md:p-12'>
+<h2 class='text-3xl font-bold tracking-tight text-amber-400 mb-6'>Reserva una cita</h2>
+<form action='#' class='space-y-4 max-w-md'>
+<div>
+<label class='block text-xs font-mono text-slate-400 uppercase mb-1'>Nombre completo</label>
+<input type='text' required class='w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus:border-teal-500 focus:outline-none mono text-sm'>
+</div>
+<div>
+<label class='block text-xs font-mono text-slate-400 uppercase mb-1'>Teléfono de contacto</label>
+<input type='tel' required class='w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus:border-teal-500 focus:outline-none mono text-sm' placeholder='Ej: +52 771 163 3004'>
+</div>
+<div>
+<label class='block text-xs font-mono text-slate-400 uppercase mb-1'>Hora deseada</label>
+<select class='w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus:border-teal-500 focus:outline-none mono text-sm'>
+<option value=''>Selecciona una hora</option>
+<option value='maniana'>Mañana (10:00 - 14:00)</option>
+<option value='tarde'>Tarde (15:00 - 19:00)</option>
+<option value='noche'>Noche (20:00 - 22:00)</option>
+</select>
+</div>
+<div>
+<label class='block text-xs font-mono text-slate-400 uppercase mb-1'>Tipo de servicio</label>
+<select class='w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus:border-teal-500 focus:outline-none mono text-sm'>
+<option value='consulta'>Consulta / Diagnóstico</option>
+<option value='servicio'>Servicio / Tratamiento</option>
+<option value='reunion'>Reunión Comercial</option>
+</select>
+</div>
+<div>
+<button type='submit' class='w-full bg-teal-500 text-navy font-bold py-3 rounded-lg text-xs font-semibold uppercase transition-colors hover:bg-teal-400'>
+Enviar solicitud de cita
+</button>
+</div>
+</form>
+</section>
+
+<!-- Footer with QR sim -->
+<section class='mt-8 pt-8 border-t border-slate-700 text-center text-xs text-slate-500'>
+<p>Recibiste esta landing por $1,000 MXN (pago contra entrega).<br>Para mantenerla actualizada, modifica el teléfono en el header y vuelve a subir a <a href='https://vercel.com' target='_blank' class='text-amber-400 hover:text-amber-300'>Vercel/Netlify</a> (tardan 2 min).</p>
+<p class='mt-2'>Escaneando este "QR" abrirías WhatsApp directo:</p>
+<div class='mt-4 flex justify-center'>
+<div class='bg-charcoal border border-slate-700 rounded-xl p-8 text-amber-400 font-mono text-xl'>
+📲 WA.me/527711633004
+</div>
+</div>
+</section>
+
+<script>
+document.querySelector('form').onsubmit=e=>{
+e.preventDefault();
+const name=e.target.name.value;
+const phone=e.target.phone.value;
+const time=e.target.time.value;
+const service=e.target.service.value;
+alert(`✅ Solicitud recibida!\n\nNombre: ${name}\nTel: ${phone}\nHora: ${time}\nServicio: ${service}\n\nEn 1 hora te contacto para confirmar la reserva y dejar tu ficha Maps lista.`);
+// Aquí iría el envío real a WhatsApp o backend
+};
+</script>
+</body>
+</html>

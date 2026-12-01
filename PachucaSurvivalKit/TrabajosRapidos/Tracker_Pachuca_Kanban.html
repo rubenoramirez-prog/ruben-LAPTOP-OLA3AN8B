@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Tracker B2B Pachuca — 72H</title>
+<script src='https://cdn.tailwindcss.com'></script>
+<link href='https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap' rel='stylesheet'>
+<style>
+:root{--navy:#0a192f;--charcoal:#112240;--slate:#8892b0;--amber:#ffbf00;--teal:#00ced1;}
+body{background-color:var(--navy);color:#f1f5f9;font-family:'Inter',sans-serif;}
+h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;}
+.mono{font-family:'JetBrains Mono',monospace;}
+.kanban-col{min-height:55vh;}
+.card-draggable{cursor:grab;}
+.card-draggable:active{cursor:grabbing;}
+.dragging{opacity:0.5;border:2px dashed var(--amber);background:var(--charcoal);}
+.btn-sm{padding:0.2rem 0.6rem;font-size:0.75rem;border-radius:0.375rem;}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,0.7);}
+.modal.open{display:flex;align-items:center;justify-content:center;}
+.backdrop-blur{backdrop-filter:blur(4px);}
+@media print{body{background:white!important;color:black!important;}.no-print{display:none!important;}}
+</style>
+</head>
+<body class='p-4 md:p-8 min-h-screen'>
+
+<!-- Header -->
+<header class='mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-6'>
+<div>
+<span class='bg-teal-500/20 text-teal-300 font-mono text-xs px-2.5 py-1 rounded font-bold uppercase border border-teal-500/30'>Kanban B2B Pachuca</span>
+<h1 class='text-3xl md:text-5xl font-bold tracking-tight mt-2 text-amber-400'>Tracker de Prospectos 72H</h1>
+<p class='text-slate-400 text-sm mt-1'>$1,000 MXN c/u • Rescate digital (Maps + Landing + WhatsApp) • Pago contra entrega</p>
+</div>
+<div class='flex gap-3 no-print'>
+<button onclick='app.exportJSON()' class='bg-slate-800 hover:bg-slate-700 text-amber-300 px-4 py-2 rounded-lg text-xs font-bold uppercase border border-amber-500/40 transition-colors flex items-center gap-2'>💾 Exportar JSON</button>
+<button onclick='document.getElementById("importFile").click()' class='bg-slate-800 hover:bg-slate-700 text-teal-300 px-4 py-2 rounded-lg text-xs font-bold uppercase border border-amber-500/40 transition-colors flex items-center gap-2'>📥 Importar JSON</button>
+<input type='file' id='importFile' accept='.json' class='hidden' onchange='app.importJSON(event)'>
+<button onclick='app.openModal()' class='bg-amber-500 text-slate-950 font-bold text-xs px-4 py-2 rounded-lg hover:bg-amber-400 transition-colors uppercase'>+ Nuevo prospecto</button>
+<button onclick='app.resetDefault()' class='bg-red-500/20 hover:bg-red-500/40 text-red-300 px-3 py-2 rounded-lg text-xs font-bold uppercase border border-red-500/40 transition-colors'>🔄 Restaurar 30</button>
+</div>
+</header>
+
+<!-- Métricas -->
+<div class='grid grid-cols-1 md:grid-cols-5 gap-4 mb-8 no-print'>
+<div class='bg-charcoal border border-slate-700 p-5 rounded-xl'>
+<div class='text-slate-500 font-mono text-xs uppercase mb-1'>Total</div>
+<div id='statTotal' class='text-2xl font-bold text-white mono'>0</div>
+</div>
+<div class='bg-charcoal border border-slate-700 p-5 rounded-xl'>
+<div class='text-slate-500 font-mono text-xs uppercase mb-1'>Cobrado</div>
+<div id='statCobrado' class='text-2xl font-bold text-teal-400 mono'>0</div>
+</div>
+<div class='bg-charcoal border border-slate-700 p-5 rounded-xl'>
+<div class='text-slate-500 font-mono text-xs uppercase mb-1'>Demo enviada</div>
+<div id='statDemo' class='text-2xl font-bold text-amber-400 mono'>0</div>
+</div>
+<div class='bg-charcoal border border-slate-700 p-5 rounded-xl'>
+<div class='text-slate-500 font-mono text-xs uppercase mb-1'>Respondió</div>
+<div id='statRespondio' class='text-2xl font-bold text-slate-300 mono'>0</div>
+</div>
+<div class='bg-charcoal border border-slate-700 p-5 rounded-xl'>
+<div class='text-slate-500 font-mono text-xs uppercase mb-1'>Potencial</div>
+<div id='statPotencial' class='text-2xl font-bold text-white mono'>$0 MXN</div>
+</div>
+</div>
+
+<!-- Barra de progreso global -->
+<div class='mb-8 no-print'>
+<div class='flex justify-between mb-1 text-xs font-mono text-slate-400 uppercase'>
+<span>Conversión del embudo</span>
+<span id='progresoTexto'>0%</span>
+</div>
+<div class='w-full bg-slate-800/50 rounded-full h-3 border border-slate-700 overflow-hidden'>
+<div id='barraProgreso' class='bg-teal-500 h-full transition-all duration-500' style='width:0%'></div>
+</div>
+</div>
+
+<!-- Tablero Kanban -->
+<div class='grid grid-cols-1 md:grid-cols-5 gap-4 min-h-[60vh]' id='tablero'>
+</div>
+
+<!-- Empty state -->
+<div id='emptyState' class='hidden text-center py-20 no-print'>
+<div class='text-slate-600 text-6xl mb-4'>📭</div>
+<h3 class='text-xl font-bold text-slate-300 mb-2'>Sin prospectos</h3>
+<p class='text-slate-500 text-sm'>Agrega tu primer prospecto o restaura los 30 iniciales.</p>
+</div>
+
+<!-- Modal Agregar / Editar -->
+<div id='modal' class='modal backdrop-blur'>
+<div class='bg-charcoal border border-slate-700 rounded-2xl p-6 md:p-8 w-full max-w-md shadow-2xl'>
+<div class='flex justify-between items-center mb-6'>
+<h2 class='text-xl font-bold text-white font-oswald uppercase'>Prospecto</h2>
+<button onclick='app.closeModal()' class='text-slate-500 hover:text-white'>✕</button>
+</div>
+<form id='formProspecto' class='space-y-4'>
+<input type='hidden' id='editId'>
+<div>
+<label class='block text-xs font-mono text-slate-400 uppercase mb-1'>Nombre / Negocio</label>
+<input type='text' id='fNombre' required class='w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus:border-teal-500 focus:outline-none mono text-sm'>
+</div>
+<div>
+<label class='block text-xs font-mono text-slate-400 uppercase mb-1'>Categoría</label>
+<input type='text' id='fCategoria' class='w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus:border-teal-500 focus:outline-none mono text-sm'>
+</div>
+<div>
+<label class='block text-xs font-mono text-slate-400 uppercase mb-1'>Zona</label>
+<input type='text' id='fZona' class='w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus:border-teal-500 focus:outline-none mono text-sm'>
+</div>
+<div>
+<label class='block text-xs font-mono text-slate-400 uppercase mb-1'>Teléfono / WhatsApp</label>
+<input type='text' id='fTelefono' class='w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus:border-teal-500 focus:outline-none mono text-sm' placeholder='Ej: +52 771 163 3004'>
+</div>
+<div>
+<label class='block text-xs font-mono text-slate-400 uppercase mb-1'>Canal de contacto</label>
+<select id='fContacto' class='w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus:border-teal-500 focus:outline-none mono text-sm'>
+<option value='whatsapp'>WhatsApp</option>
+<option value='tel'>Teléfono</option>
+<option value='maps'>Google Maps</option>
+<option value='ig'>Instagram / FB</option>
+<option value='local'>Local / Mostrador</option>
+<option value='app'>App</option>
+</select>
+</div>
+<div>
+<label class='block text-xs font-mono text-slate-400 uppercase mb-1'>Brecha digital / Oportunidad</label>
+<textarea id='fBrecha' rows='3' class='w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus:border-teal-500 focus:outline-none mono text-sm'></textarea>
+</div>
+<div>
+<label class='block text-xs font-mono text-slate-400 uppercase mb-1'>Etapa</label>
+<select id='fEstado' class='w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus:border-teal-500 focus:outline-none mono text-sm'>
+<option value='por_contactar'>Por Contactar</option>
+<option value='contactado'>Contactado</option>
+<option value='respondio'>Respondió</option>
+<option value='demo'>Demo Enviada</option>
+<option value='cobrado'>Cobrado ✅</option>
+</select>
+</div>
+<div>
+<label class='block text-xs font-mono text-slate-400 uppercase mb-1'>Notas internas</label>
+<textarea id='fNotas' rows='2' class='w-full bg-slate-900/50 border border-slate-700 rounded-lg p-3 text-white focus:border-teal-500 focus:outline-none mono text-sm'></textarea>
+</div>
+<div class='flex justify-end gap-3 pt-4'>
+<button type='button' onclick='app.closeModal()' class='bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-lg text-sm font-semibold'>Cancelar</button>
+<button type='submit' class='bg-teal-500 text-navy font-bold px-6 py-2 rounded-lg hover:bg-teal-400 transition-colors text-sm uppercase'>Guardar</button>
+</div>
+</form>
+</div>
+</div>
+
+<script>
+const COLS=['por_contactar','contactado','respondio','demo','cobrado'];
+const LABELS={'por_contactar':'Por Contactar','contactado':'Contactado','respondio':'Respondió','demo':'Demo Enviada','cobrado':'Cobrado'};
+const INITIAL=[
+{nombre:'Ortodontica Boutique',categoria:'Clínica Dental',zona:'Zona Plateada (Vía Dorada)',telefono:'+52 771 163 3004',contacto:'whatsapp',brecha:'Sin botón de reserva rápida directa en dispositivos móviles.'},
+{nombre:'Dra. Gabriela Vidal',categoria:'Rehabilitación Oral',zona:'Zona Plateada',telefono:'+52 771 221 6188',contacto:'whatsapp',brecha:'Web estática sin CTA de WhatsApp para conversión de pacientes.'},
+{nombre:'Dental Más (Pachuca Select)',categoria:'Clínica Dental',zona:'Ferrocarril Central, Zona Plateada',telefono:'+52 55 3587 2711',contacto:'whatsapp',brecha:'Centralizado en matriz; requiere landing local para pacientes de Plateada.'},
+{nombre:'Centro Dental e Implantología',categoria:'Implantes / Urgencias',zona:'Real de la Plata',telefono:'+52 771 793 7207',contacto:'whatsapp',brecha:'Presencia digital básica en mapas; requiere optimización de urgencias.'},
+{nombre:'Sonrisas Hidalguenses',categoria:'Consultorio Dental',zona:'Centro, Pachuca',telefono:'771 715 0000',contacto:'tel',brecha:'Cero presencia web propia; dependen 100% de transeúntes.'},
+{nombre:'Ortodoncia e Implantes Centro',categoria:'Odontología',zona:'Centro Histórico',telefono:'Redes Sociales',contacto:'ig',brecha:'Respuestas lentas por DM; necesitan enlace directo a WhatsApp Business.'},
+{nombre:'Fisioterapia Integral',categoria:'Rehabilitación',zona:'Zona Plateada',telefono:'Directorio Local',contacto:'maps',brecha:'Sin sitio web de aterrizaje para pacientes con lesiones deportivas.'},
+{nombre:'Podología Cuidado del Pie',categoria:'Salud',zona:'Centro',telefono:'Google Maps',contacto:'maps',brecha:'Horarios y servicios desactualizados en su perfil de mapas.'},
+{nombre:'Óptica Centro',categoria:'Comercio',zona:'Calle Guerrero, Centro',telefono:'Teléfono Local',contacto:'tel',brecha:'Sin catálogo digital de armazones ni sistema de citas previas.'},
+{nombre:'Laboratorio San Judas',categoria:'Análisis Clínicos',zona:'Centro',telefono:'Mostrador',contacto:'local',brecha:'Resultados en PDF pesado que no abren bien en celulares.'},
+{nombre:'One Fit Center',categoria:'Gimnasio / Fitness',zona:'Vía Dorada (Zona Plateada)',telefono:'+52 771 360 4054',contacto:'whatsapp',brecha:'Automatización de inscripción y costos de clases grupales.'},
+{nombre:'Be Elite Fitness',categoria:'Gimnasio Boutique',zona:'Real Plaza (Zona Plateada)',telefono:'771 236 8650',contacto:'tel',brecha:'Optimización de landing de membresías y spa.'},
+{nombre:'BOX23 Studio',categoria:'Box Fitness',zona:'Zona Plateada',telefono:'Redes Sociales',contacto:'ig',brecha:'Horarios de clases confinados a historias destacadas.'},
+{nombre:'Padel 52',categoria:'Deportes / Padel',zona:'Zona Plateada',telefono:'App / WhatsApp',contacto:'app',brecha:'Landing page para torneos relámpago corporativos.'},
+{nombre:'CrossFit Pachuca Center',categoria:'Fitness',zona:'Camino Real de la Plata',telefono:'WhatsApp',contacto:'whatsapp',brecha:'Página web caída o desactualizada.'},
+{nombre:'Studio Pilates Pachuca',categoria:'Fitness',zona:'Zona Plateada',telefono:'Teléfono / IG',contacto:'tel',brecha:'Sin pasarela de contacto directo por WhatsApp flotante.'},
+{nombre:'Escuela de Natación Hidalguense',categoria:'Deportes',zona:'Coscotitlán',telefono:'Teléfono Local',contacto:'tel',brecha:'Costos y horarios infantiles inaccesibles sin llamar.'},
+{nombre:'Gimnasio Iron Gym',categoria:'Fitness',zona:'Centro',telefono:'Mostrador',contacto:'local',brecha:'Cero presencia digital; folleto digital interactivo por $1,000 MXN.'},
+{nombre:'Artes Marciales Samurai',categoria:'Deportes',zona:'Centro',telefono:'Teléfono',contacto:'tel',brecha:'Sin información de categorías y costos en Google.'},
+{nombre:'Yoga & Mindfulness',categoria:'Bienestar',zona:'Zona Plateada',telefono:'WhatsApp',contacto:'whatsapp',brecha:'Requieren landing de reservas para talleres de fin de semana.'},
+{nombre:'Oniria Café',categoria:'Cafetería Pet-Friendly',zona:'Felipe Ángeles (Periodistas)',telefono:'+52 771 290 0312',contacto:'whatsapp',brecha:'Optimización de menú digital interactivo para mesas.'},
+{nombre:'Coffee Park',categoria:'Cafetería',zona:'Ignacio Allende, Centro',telefono:'Google Maps',contacto:'maps',brecha:'Menú en PDF estático difícil de leer en smartphones.'},
+{nombre:'Café Violeta',categoria:'Cafetería Temática',zona:'Ignacio Allende, Centro',telefono:'Redes Sociales',contacto:'ig',brecha:'Sin sistema de reservaciones o pedidos para llevar por WhatsApp.'},
+{nombre:'Espresso Central',categoria:'Cafetería',zona:'Centro Histórico',telefono:'Mostrador',contacto:'local',brecha:'Sin carta en línea para entrega a domicilio o pick-up.'},
+{nombre:'Nevería El Portal',categoria:'Nevería Artesanal',zona:'Plaza Independencia (Reloj)',telefono:'Local Físico',contacto:'local',brecha:'No aparece con opciones de pedido en Google Maps.'},
+{nombre:'Pastes Los Portales',categoria:'Alimentos',zona:'Centro',telefono:'Teléfono',contacto:'tel',brecha:'Carecen de landing de pedidos corporativos o mayoreo por WhatsApp.'},
+{nombre:'Antojitos Doña Lucha',categoria:'Comida Tradicional',zona:'Centro',telefono:'WhatsApp Local',contacto:'whatsapp',brecha:'Sin menú digital con precios actualizados.'},
+{nombre:'Hamburguesas al Carbón',categoria:'Restaurante',zona:'Zona Plateada',telefono:'IG / WhatsApp',contacto:'ig',brecha:'Requieren botón de "Pedir a domicilio" directo por WhatsApp.'},
+{nombre:'Barbacoa El Primo',categoria:'Alimentos',zona:'Salida Actopan',telefono:'Teléfono',contacto:'tel',brecha:'Negocio dominical con alta demanda sin catálogo de preventa.'},
+{nombre:'Sweet Pachuca',categoria:'Repostería / Postres',zona:'Zona Plateada',telefono:'+52 771 000 0000',contacto:'whatsapp',brecha:'Catálogo de pasteles disperso en fotos de Instagram.'}
+];
+
+const app={
+data: [],
+init(){
+let saved=JSON.parse(localStorage.getItem('pachuca_tracker'));
+if(!saved || saved.length===0){
+this.data=INITIAL.map((d,i)=>({
+...d,
+id:String(i+1).padStart(2,'0'),
+estado:'por_contactar',
+notas:'',
+fecha:'',
+pagado:false
+}));
+this.save();
+} else {
+this.data=saved;
+}
+this.render();
+},
+save(){
+localStorage.setItem('pachuca_tracker',JSON.stringify(this.data));
+this.render();
+},
+resetDefault(){
+if(!confirm('¿Restaurar los 30 prospectos iniciales? Se perderán cambios actuales.'))return;
+localStorage.removeItem('pachuca_tracker');
+this.init();
+},
+render(){
+const board=document.getElementById('tablero');
+board.innerHTML='';
+let nCobrado=0,nDemo=0,nRespondio=0;
+COLS.forEach(col=>{
+const items=this.data.filter(d=>d.estado===col);
+if(col==='cobrado')nCobrado=items.length;
+if(col==='demo')nDemo=items.length;
+if(col==='respondio')nRespondio=items.length;
+
+const colEl=document.createElement('div');
+colEl.className='bg-charcoal border border-slate-700 rounded-2xl flex flex-col kanban-col dropzone';
+colEl.dataset.column=col;
+colEl.ondragover=e=>{e.preventDefault();};
+colEl.ondrop=e=>{
+e.preventDefault();
+const id=e.dataTransfer.getData('text/plain');
+const p=this.data.find(d=>d.id===id);
+if(p){
+p.estado=col;
+if(col==='cobrado'){p.pagado=true;p.fechaCierre=new Date().toISOString().slice(0,10);}
+this.save();
+}
+};
+colEl.innerHTML=`
+<div class='p-4 border-b border-slate-800 flex justify-between items-start'>
+<h3 class='font-bold text-white font-oswald text-sm uppercase'>${LABELS[col]}</h3>
+<span class='bg-slate-900 text-slate-400 text-xs font-mono px-2 py-1 rounded border border-slate-700'>${items.length}</span>
+</div>
+<div class='flex-1 p-3 space-y-3 overflow-y-auto min-h-0'>
+${items.length===0?`<div class='text-center py-8 text-slate-600 text-xs uppercase font-mono'>Vacío</div>`:items.map(d=>this.cardHTML(d)).join('')}
+</div>
+`;
+board.appendChild(colEl);
+});
+this.stats(nCobrado,nDemo,nRespondio);
+document.getElementById('emptyState').className=this.data.length?'hidden':'text-center py-20 no-print';
+},
+cardHTML(d){
+const nextIdx=COLS.indexOf(d.estado);
+const canNext=nextIdx<COLS.length-1;
+const prevIdx=nextIdx>0;
+const contactoLabel={'whatsapp':'WhatsApp','tel':'Teléfono','maps':'Maps','ig':'IG/FB','local':'Local','app':'App'}[d.contacto]||d.contacto;
+
+// Limpiar teléfono para wa.me si es posible
+let cleanPhone = d.telefono.replace(/[^0-9]/g, '');
+let waButton = '';
+if(d.contacto==='whatsapp' && cleanPhone.length>=10){
+waButton = `<a href='https://wa.me/${cleanPhone}' target='_blank' class='bg-teal-500/20 hover:bg-teal-500/40 text-teal-300 px-2 py-1 rounded text-[10px] font-bold uppercase transition-colors inline-block'>📲 Wats</a>`;
+}
+
+return `
+<div class='card-draggable bg-slate-900/80 border border-slate-800 rounded-xl p-3 transition-colors hover:border-slate-600 shadow-md' draggable='true' ondragstart='app.dragStart(event,"${d.id}")'>
+<div class='flex justify-between items-start mb-1.5'>
+<div class='font-bold text-white text-xs leading-tight'>${d.nombre}</div>
+<span class='text-[10px] font-mono bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded'>#${d.id}</span>
+</div>
+<div class='text-[11px] text-teal-400 mb-1 font-medium'>${d.categoria} • <span class='text-slate-400'>${d.zona}</span></div>
+<div class='text-[11px] text-slate-300 mb-2 leading-relaxed'>${d.brecha}</div>
+<div class='flex flex-wrap items-center gap-1.5 mb-2.5'>
+<span class='text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700'>${contactoLabel}</span>
+<span class='text-[9px] font-mono px-1.5 py-0.5 rounded bg-charcoal text-amber-400 border border-amber-500/30'>${d.telefono}</span>
+${waButton}
+</div>
+<div class='flex items-center justify-between text-[11px] border-t border-slate-800/80 pt-2'>
+<div class='flex gap-1'>
+<button onclick='app.move("${d.id}",-1)' class='btn-sm border border-slate-700 text-slate-400 hover:text-white ${!prevIdx?'opacity-30 cursor-not-allowed':''}'>←</button>
+<button onclick='app.move("${d.id}",1)' class='btn-sm border border-slate-700 text-slate-400 hover:text-white ${!canNext?'opacity-30 cursor-not-allowed':''}'>→</button>
+<button onclick='app.openModal("${d.id}")' class='btn-sm border border-teal-500/30 text-teal-400 hover:bg-teal-500/20'>Editar</button>
+<button onclick='app.remove("${d.id}")' class='btn-sm border border-slate-800 text-slate-500 hover:text-red-400'>🗑️</button>
+</div>
+<span class='text-[10px] font-mono text-slate-500'>${d.fecha||''}</span>
+</div>
+</div>
+`;
+},
+dragStart(e,id){e.dataTransfer.setData('text/plain',id);e.dataTransfer.effectAllowed='move';},
+move(id,dir){
+const i=this.data.findIndex(d=>d.id===id);if(i<0)return;
+const cur=COLS.indexOf(this.data[i].estado);const nxt=cur+dir;
+if(nxt<0||nxt>=COLS.length)return;
+this.data[i].estado=COLS[nxt];
+if(COLS[nxt]==='cobrado'){this.data[i].pagado=true;this.data[i].fechaCierre=new Date().toISOString().slice(0,10);}
+this.save();
+},
+remove(id){if(!confirm('¿Eliminar este prospecto?'))return;this.data=this.data.filter(d=>d.id!==id);this.save();},
+openModal(id=null){
+const m=document.getElementById('modal');
+const fields=['editId','fNombre','fCategoria','fZona','fTelefono','fContacto','fBrecha','fEstado','fNotas'];
+fields.forEach(f=>document.getElementById(f).value='');
+if(id){
+const d=this.data.find(x=>x.id===id);
+if(d){
+document.getElementById('editId').value=d.id;
+document.getElementById('fNombre').value=d.nombre;
+document.getElementById('fCategoria').value=d.categoria;
+document.getElementById('fZona').value=d.zona;
+document.getElementById('fTelefono').value=d.telefono;
+document.getElementById('fContacto').value=d.contacto;
+document.getElementById('fBrecha').value=d.brecha;
+document.getElementById('fEstado').value=d.estado;
+document.getElementById('fNotas').value=d.notas||'';
+}
+}
+m.classList.add('open');
+},
+closeModal(){document.getElementById('modal').classList.remove('open');},
+saveForm(e){
+e.preventDefault();
+const id=document.getElementById('editId').value;
+const p={
+nombre:document.getElementById('fNombre').value,
+categoria:document.getElementById('fCategoria').value,
+zona:document.getElementById('fZona').value,
+telefono:document.getElementById('fTelefono').value,
+contacto:document.getElementById('fContacto').value,
+brecha:document.getElementById('fBrecha').value,
+estado:document.getElementById('fEstado').value,
+notas:document.getElementById('fNotas').value,
+fecha:new Date().toISOString().slice(0,10)
+};
+if(id){
+const i=this.data.findIndex(d=>d.id===id);
+if(i>=0){this.data[i]={...this.data[i],...p};}
+}else{
+p.id=String(Date.now());
+this.data.push(p);
+}
+this.save();
+this.closeModal();
+},
+stats(nCobrado,nDemo,nRespondio){
+const total=this.data.length;
+const potencial=total*1000;
+document.getElementById('statTotal').textContent=total;
+document.getElementById('statCobrado').textContent=nCobrado;
+document.getElementById('statDemo').textContent=nDemo;
+document.getElementById('statRespondio').textContent=nRespondio;
+document.getElementById('statPotencial').textContent='$'+potencial.toLocaleString()+' MXN';
+const pct=total?Math.round((nCobrado/total)*100):0;
+document.getElementById('barraProgreso').style.width=pct+'%';
+document.getElementById('progresoTexto').textContent=pct+'%';
+},
+exportJSON(){
+const blob=new Blob([JSON.stringify(this.data,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='pachuca_tracker_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);
+},
+importJSON(e){
+const f=e.target.files[0];if(!f)return;
+const r=new FileReader();r.onload=ev=>{
+try{const arr=JSON.parse(ev.target.result);if(Array.isArray(arr)){this.data=arr;this.save();alert('Importados '+arr.length+' prospectos.');}}catch(err){alert('JSON inválido.');}
+};r.readAsText(f);e.target.value='';
+}
+};
+document.getElementById('formProspecto').onsubmit=e=>{e.preventDefault();app.saveForm(e);};
+document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')app.closeModal();};
+app.init();
+</script>
+</body>
+</html>

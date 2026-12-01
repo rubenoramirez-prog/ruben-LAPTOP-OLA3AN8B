@@ -4,6 +4,9 @@ import os
 from app.adapters.database import init_db, get_connection
 from app.application.booking_service import handle_incoming_message
 from app.application.reminder_service import dispatch_pending_reminders
+from app.application.ia_conversation_service import IAConsultationService
+
+ia_service = IAConsultationService()
 
 app = FastAPI(title="WhatsApp Holistic Clinic Bot", version="1.0.0")
 
@@ -49,7 +52,8 @@ async def receive_webhook(request: Request):
                     if msg_type == "text":
                         incoming_text = msg.get("text", {}).get("body", "")
                         print(f"[INCOMING WHATSAPP] From: {phone_number} | Text: {incoming_text}")
-                        handle_incoming_message(phone_number, incoming_text)
+                        # Servicio IA + flujo estructurado
+                        ia_service.process_message(phone_number, incoming_text)
 
         return JSONResponse(content={"status": "received"}, status_code=200)
     except Exception as ex:
