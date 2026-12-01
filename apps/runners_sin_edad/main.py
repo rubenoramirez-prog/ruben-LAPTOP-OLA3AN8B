@@ -143,6 +143,7 @@ Al terminar estas 12 semanas y completar tus 5K, tómate de 4 a 5 días de desca
             current_phase=TrainingPhase.BASE,
             start_date=date(2026, 11, 16),
             end_date=date(2026, 11, 16) + timedelta(days=84),
+            paid=True,
             methodology_markdown=renata_meth,
             metrics=[Metric(name="VO2max", value=42.4, unit="ml/kg/min", recorded_at=date.today())],
             workouts=[]
@@ -152,6 +153,67 @@ Al terminar estas 12 semanas y completar tus 5K, tómate de 4 a 5 días de desca
         if not member.methodology_markdown:
             member.methodology_markdown = renata_meth
             repo.save(member)
+
+    luis = repo.find_by_id("luis-arturo-gutiérrez")
+    if not luis:
+        luis_meth = """## 1. Tu punto de partida
+
+Eres un corredor con sólida base aeróbica y competitiva, respaldada por tu marca reciente de **23:14 en 5K** (~4:38 min/km), experiencia previa en fondo y práctica habitual de squash.
+
+## 2. Cómo vas a entrenar
+Entrenarás de forma estructurada combinando rodajes aeróbicos, intervalos de velocidad y fuerza específica.
+
+## 3. Calendario semanal
+### Bloque 0: Mantenimiento y asimilación post-23:14 (Semanas 1 a 2)
+### Bloque 1: Base de velocidad y fuerza (Semanas 3 a 6)
+### Bloque 2: Umbral y ritmo específico Sub-22 (Semanas 7 a 10)
+### Bloque 3: Afinación, tapering y prueba Sub-22 (Semanas 11 a 14)
+
+## 4. Fuerza y movilidad
+- Rutina 1: Piernas y estabilidad (3 series de 12 repeticiones)
+- Rutina 2: Core y postura (Planchas, Puente de glúteo)
+
+## 5. Hidratación, sueño y alimentación general
+- Agua constante, dormir 8-9 horas, comida ligera previa.
+
+## 6. Señales de alto: cuándo parar y consultar
+- Dolor agudo, mareos, opresión en el pecho.
+
+## 7. Día de carrera o prueba final
+- Calentamiento de 8 minutos, inicio conservador, acelerar al final.
+
+## 8. Tu siguiente paso
+- Descanso activo post-prueba y evaluación para siguiente ciclo."""
+
+        luis_member = Member(
+            id="luis-arturo-gutiérrez",
+            name="Luis Arturo Gutiérrez",
+            email="luisarturogutiérrez@runnersinsedad.com",
+            birth_date=date(1998, 1, 1),
+            current_phase=TrainingPhase.BASE,
+            start_date=date(2026, 11, 30),
+            end_date=date(2027, 3, 14),
+            paid=True,
+            methodology_markdown=luis_meth,
+            workouts=[
+                Workout(id="s1-lunes", date=date(2026, 11, 30), description="Descanso: Descanso total (sin carrera ni carga pesada)", target_rpe=1),
+                Workout(id="s1-martes", date=date(2026, 12, 1), description="Pista (velocidad) + Fuerza: 8 min calentamiento + 6 x 400m a ritmo ~4:25-4:30/km + Fuerza de tren inferior y core", target_rpe=8),
+                Workout(id="s1-miercoles", date=date(2026, 12, 2), description="Squash + Movilidad: Sesión de squash (45-60 min) a ritmo controlado + 10 min movilidad", target_rpe=6),
+                Workout(id="s1-jueves", date=date(2026, 12, 3), description="Fartlek suave: 8 min calentamiento + 6 x (2 min ritmo ~4:35/km / 2 min trote suave) + 5 min enfriamiento", target_rpe=7),
+                Workout(id="s1-viernes", date=date(2026, 12, 4), description="Trote suave + Fuerza/Plio: 8 min calentamiento + 25 min trote suave + Fuerza preventiva", target_rpe=5),
+                Workout(id="s1-sabado", date=date(2026, 12, 5), description="Tirada larga: 8 min calentamiento + 10 km a ritmo aeróbico cómodo (~5:25-5:40/km) + 5 min enfriamiento", target_rpe=5),
+                Workout(id="s1-domingo", date=date(2026, 12, 6), description="Squash recreativo: Partido o sesión de squash (45 min) a intensidad moderada", target_rpe=6)
+            ],
+            metrics=[Metric(name="VO2max", value=51.2, unit="ml/kg/min", recorded_at=date(2026, 11, 30))]
+        )
+        repo.save(luis_member)
+    else:
+        if not luis.paid:
+            luis.paid = True
+            repo.save(luis)
+        if not luis.methodology_markdown:
+            luis.methodology_markdown = luis_meth
+            repo.save(luis)
 
     for m in repo.list_all():
         align_member_plan_to_monday(m)
