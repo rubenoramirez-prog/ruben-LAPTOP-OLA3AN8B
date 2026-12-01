@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Runners Sin Edad - Dashboard y Seguimiento (12 Semanas)</title>
+    <title>Runners Sin Edad - Dashboard y Seguimiento</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
@@ -77,11 +77,7 @@
             </div>
             <div class="text-right flex flex-col items-end gap-1">
                 <div id="current-date" class="metric-font text-xs text-slate-400"></div>
-                <div class="flex items-center gap-2">
-                    <div id="member-name" class="text-xl font-semibold text-teal-300">Cargando...</div>
-                    <select id="athlete-selector" onchange="switchAthlete(this.value)" class="bg-slate-900 border border-slate-700 text-teal-400 text-xs rounded px-2 py-1 focus:outline-none focus:border-teal-400 cursor-pointer">
-                    </select>
-                </div>
+                <div id="member-name" class="text-xl font-semibold text-teal-300">Cargando...</div>
             </div>
         </header>
 
@@ -153,7 +149,7 @@
                     </div>
                     <!-- Progress Chart Canvas (Larger) -->
                     <div class="bg-slate-900 p-4 rounded-lg border border-slate-800">
-                        <p class="text-xs text-slate-300 uppercase mb-2 font-bold">Progreso de Sesiones (Semanas 1 a 12)</p>
+                        <p class="text-xs text-slate-300 uppercase mb-2 font-bold">Progreso de Sesiones (Semanas 1 a <span id="total-weeks-label">12</span>)</p>
                         <div class="relative h-64">
                             <canvas id="progressChart"></canvas>
                         </div>
@@ -227,7 +223,16 @@
                     <!-- Populated dynamically -->
                 </div>
             </div>
+
+            <!-- Monthly View Toggle -->
+            <div class="mt-4 flex gap-2">
+            </div>
         </section>
+
+        <!-- Monthly Detail Container (for Monthly View) -->
+        <div id="month-detail-container" class="card p-5 rounded-lg bg-slate-900 border border-slate-800 mt-4 hidden">
+            <!-- Populated by renderMonthlyView() -->
+        </div>
 
         <!-- 8 POINTS METHODOLOGY GUIDELINE (Official Coach Template) -->
         <section class="card p-6 md:p-8 rounded-xl shadow-2xl mb-12 border-t-4 border-amber-400">
@@ -257,7 +262,7 @@
     </div>
 
     <script>
-        const API_BASE = "http://127.0.0.1:8000";
+        const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://127.0.0.1:8000' : '';
         let CURRENT_MEMBER_ID = null;
         let CURRENT_WORKOUT_ID = null;
         let currentMemberData = null;
@@ -271,21 +276,7 @@
 
         async function initDashboard() {
             try {
-                // Populate athlete dropdown
-                const listRes = await fetch(`${API_BASE}/members/`);
-                let members = [];
-                if (listRes.ok) {
-                    members = await listRes.json();
-                    const selector = document.getElementById('athlete-selector');
-                    if (selector && members.length > 0) {
-                        const targetId = urlMemberId || members[0].id;
-                        selector.innerHTML = members.map(m =>
-                            `<option value="${m.id}" ${m.id === targetId ? 'selected' : ''}>${m.name} (${m.id})</option>`
-                        ).join('');
-                    }
-                }
-
-                const targetId = urlMemberId || (members.length > 0 ? members[0].id : 'runner-demo');
+                const targetId = urlMemberId || 'runner-demo';
                 await loadAthlete(targetId);
             } catch (err) {
                 console.error("Error inicializando dashboard:", err);
@@ -293,12 +284,10 @@
             }
         }
 
+        // Athlete cascade selector removed — single-member view only.
+        // Kept a safe no-op wrapper for backward compatibility with any inline handlers.
         async function switchAthlete(id) {
             if (!id) return;
-            const newUrl = new URL(window.location.href);
-            newUrl.searchParams.set('id', id);
-            window.history.pushState({}, '', newUrl);
-            await loadAthlete(id);
         }
 
         async function loadAthlete(id) {
@@ -362,43 +351,28 @@
 
         function renderMarkdown(text) {
             if (!text) return '';
-
-            const sections = text.split(/(?=##\s+)/);
-
-            return sections.map(sec => {
-                sec = sec.trim();
-                if (!sec) return '';
-
-                const lines = sec.split('\n');
-                let title = lines[0].replace(/^##\s*/, '').trim();
-                let bodyLines = lines.slice(1);
-
-                let bodyHtml = bodyLines.map(line => {
-                    line = line.trim();
-                    if (!line) return '';
-                    if (line.startsWith('- ')) {
-                        let content = line.substring(2)
-                            .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
-                            .replace(/_(.*?)_/g, '<em class="text-slate-300 underline">$1</em>');
-                        return `<li class="text-xs text-slate-300 ml-4 mb-1.5">${content}</li>`;
-                    } else if (line.startsWith('### ')) {
-                        let subTitle = line.replace(/^###\s*/, '').trim();
-                        return `<h4 class="text-xs font-bold text-teal-300 mt-3 mb-1 uppercase">${subTitle}</h4>`;
-                    } else {
-                        let content = line
-                            .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
-                            .replace(/_(.*?)_/g, '<em class="text-slate-300 underline">$1</em>');
-                        return `<p class="text-slate-300 text-xs leading-relaxed mb-2">${content}</p>`;
-                    }
-                }).join('\n');
-
-                return `
-                    <div class="bg-navy p-6 rounded-lg border border-slate-800 space-y-3">
-                        <strong class="text-amber-400 text-base block font-['Oswald'] uppercase tracking-wide">${title}</strong>
-                        <div class="space-y-2">${bodyHtml}</div>
-                    </div>
-                `;
-            }).join('');
+            // Strip LaTeX math commands before rendering
+            let cleaned = text
+                // Replace \text{content} with just content
+                .replace(/\\text\{([^}]*)\}/g, '$1')
+                // Remove inline math delimiters $...$ (unescaped)
+                .replace(/\$([^$]*)\$/g, '$1')
+                        .replace(/\\\$([^$]*)\\\$/g, '$1')
+                // Remove inline math delimiters \(...\)
+                .replace(/\\\((.*?)\\\)/g, '$1')
+                // Convert \% to %
+                .replace(/\\%/g, '%')
+                // Convert \# to #
+                .replace(/\\#/g, '#')
+                // Remove any remaining standalone backslashes before special chars
+                .replace(/\\([^a-zA-Z{}]|$)/g, '$1')
+                // Remove LaTeX command remnants like \begin, \end, etc.
+                .replace(/\\[a-zA-Z]+\{([^}]*)\}/g, '$1')
+                .replace(/\\[a-zA-Z]+/g, '');
+            return cleaned
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
+                .replace(/_(.*?)_/g, '<em class="text-slate-300 underline">$1</em>')
+                .replace(/\n/g, '<br>');
         }
 
         function renderDashboard(member) {
@@ -429,10 +403,27 @@
 
             renderProgressChart(member.workouts);
 
-            const todayStr = new Date().toISOString().split('T')[0];
-            const todayWorkout = (member.workouts || []).find(w => w.date === todayStr);
+            // Update dynamic total weeks label in chart section (always update)
+            if (member.workouts && member.workouts.length > 0) {
+                const maxWeek = Math.max(...member.workouts.map(wk => {
+                    const m = wk.id ? wk.id.match(/s(\d+)-/) : null;
+                    return m ? parseInt(m[1]) : 1;
+                }).filter(n => !isNaN(n)));
+                const labelEl = document.getElementById('total-weeks-label');
+                if (labelEl) labelEl.innerText = maxWeek;
+            }
 
-            if (todayWorkout) {
+            // Use LOCAL date (not UTC) to avoid off-by-one day near midnight
+            const localNow = new Date();
+            const todayStr = `${localNow.getFullYear()}-${String(localNow.getMonth() + 1).padStart(2, '0')}-${String(localNow.getDate()).padStart(2, '0')}`;
+            // Collect all workouts for today's date
+            const todayWorkouts = (member.workouts || []).filter(w => w.date === todayStr);
+
+            if (todayWorkouts.length > 0) {
+                // Prefer plan workouts (s1-, s2-, etc.) over off-day/rest workouts
+                const planWorkouts = todayWorkouts.filter(w => /^s\d+-/.test(w.id));
+                const todayWorkout = planWorkouts.length > 0 ? planWorkouts[0] : todayWorkouts[0];
+
                 CURRENT_WORKOUT_ID = todayWorkout.id;
                 renderWorkout(todayWorkout);
             } else {
@@ -480,13 +471,35 @@
         function renderProgressChart(workouts) {
             const ctx = document.getElementById('progressChart').getContext('2d');
 
+            // Determine the actual number of weeks from workout IDs
+            let maxWeek = 12; // default
+            if (workouts && workouts.length > 0) {
+                const weekNumbers = workouts
+                    .map(wk => wk.id ? parseInt(wk.id.match(/s(\d+)-/) ? wk.id.match(/s(\d+)-/)[1] : 1) : 1)
+                    .filter(n => !isNaN(n) && n > 0);
+                if (weekNumbers.length > 0) {
+                    maxWeek = Math.max(...weekNumbers);
+                }
+            }
+
+            // Include week 0 (Bloque 0) if any workouts have s0- IDs
+            const minWeek = workouts && workouts.length > 0
+                ? Math.min(...workouts.map(wk => {
+                    const m = wk.id ? wk.id.match(/s(\d+)-/) : null;
+                    return m ? parseInt(m[1]) : 1;
+                }).filter(n => !isNaN(n)))
+                : 1;
+            const startWeek = Math.min(minWeek, 1);
+
             const weeklyCompleted = [];
             const weeklyTotal = [];
-            for (let w = 1; w <= 12; w++) {
+            const labels = [];
+            for (let w = startWeek; w <= maxWeek; w++) {
                 const wkst = workouts.filter(wk => wk.id && wk.id.startsWith(`s${w}-`));
                 const comp = wkst.filter(wk => wk.completed).length;
                 weeklyCompleted.push(comp);
                 weeklyTotal.push(wkst.length);
+                labels.push(`S${w}`);
             }
 
             if (progressChartInstance) {
@@ -496,7 +509,7 @@
             progressChartInstance = new Chart(ctx, {
                 type: 'bar',
                 data: {
-                    labels: Array.from({length: 12}, (_, i) => `S${i+1}`),
+                    labels: labels,
                     datasets: [
                         {
                             label: 'Completadas',
@@ -539,18 +552,11 @@
             });
         }
 
-        function formatMarkdownText(text) {
-            if (!text) return '';
-            return text
-                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
-                .replace(/_(.*?)_/g, '<span class="underline text-teal-300">$1</span>')
-                .replace(/\n/g, '<br>');
-        }
-
         function renderMethodology(text) {
             if (!text) return;
 
-            const sections = text.split(/(?=##\s+)/).map(s => s.trim()).filter(Boolean);
+            // Fix: only split on "## " at line start, not "### Bloque" subsections
+            const sections = text.split(/\n(?=##\s+)/).map(s => s.trim()).filter(Boolean);
 
             let p1Text = "", p2Text = "", p3Text = "";
             let detailedHtml = "";
@@ -561,11 +567,32 @@
                 const titleLine = lines[0].replace(/^##\s*/, '').trim();
                 const bodyText = lines.slice(1).join('\n').trim();
 
-                if (titleLine.startsWith('1.') || titleLine.toLowerCase().includes('punto de partida')) {
+                const tLower = titleLine.toLowerCase();
+                // Skip training blocks or calendar headers
+                if (tLower.includes('bloque') || tLower.includes('semana') || tLower.includes('calendario') || tLower.includes('plan')) {
+                    return;
+                }
+
+                // Handle numbered methodology points (1., 2., 3., etc.) - including Bloque 0
+                const numMatch = titleLine.match(/(\d+)[.:]\s*(.*)/);
+                if (numMatch) {
+                    const num = numMatch[1];
+                    const title = numMatch[2].toLowerCase();
+                    if (num === '0' || num === '1' || title.includes('punto de partida')) {
+                        p1Text = bodyText;
+                    } else if (num === '2' || title.includes('cómo vas a entrenar') || title.includes('como vas a entrenar')) {
+                        p2Text = bodyText;
+                    } else if (num === '3' || title.includes('calendario semanal')) {
+                        p3Text = bodyText;
+                    } else {
+                        detailedHtml += renderDetailedCard(titleLine, bodyText, detailedIdx);
+                        detailedIdx++;
+                    }
+                } else if (tLower.includes('punto de partida')) {
                     p1Text = bodyText;
-                } else if (titleLine.startsWith('2.') || titleLine.toLowerCase().includes('cómo vas a entrenar') || titleLine.toLowerCase().includes('como vas a entrenar')) {
+                } else if (tLower.includes('cómo vas a entrenar') || tLower.includes('como vas a entrenar')) {
                     p2Text = bodyText;
-                } else if (titleLine.startsWith('3.') || titleLine.toLowerCase().includes('calendario semanal')) {
+                } else if (tLower.includes('calendario semanal')) {
                     p3Text = bodyText;
                 } else {
                     detailedHtml += renderDetailedCard(titleLine, bodyText, detailedIdx);
@@ -579,8 +606,12 @@
                 const p2Node = gridEl.children[1]?.querySelector('p');
                 const p3Node = gridEl.children[2]?.querySelector('p');
 
-                if (p1Node && p1Text) p1Node.innerHTML = formatMarkdownText(p1Text);
-                if (p2Node && p2Text) p2Node.innerHTML = formatMarkdownText(p2Text);
+                if (p1Node) {
+                    p1Node.innerHTML = p1Text ? renderMarkdown(p1Text) : '<span class="text-slate-500 italic">Sin información</span>';
+                }
+                if (p2Node) {
+                    p2Node.innerHTML = p2Text ? renderMarkdown(p2Text) : '<span class="text-slate-500 italic">Sin información</span>';
+                }
                 if (p3Node) {
                     p3Node.innerHTML = '<em class="text-teal-400 font-medium">Plan mostrado en la sección anterior</em>';
                 }
@@ -608,7 +639,15 @@
                     }
                     let content = line.substring(2)
                         .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
-                        .replace(/_(.*?)_/g, '<em class="text-slate-300 underline">$1</em>');
+                        .replace(/_(.*?)_/g, '<em class="text-slate-300 underline">$1</em>')
+                        .replace(/\\text\{([^}]*)\}/g, '$1')
+                        .replace(/\$([^$]*)\$/g, '$1')
+                        .replace(/\\\$([^$]*)\\\$/g, '$1')
+                        .replace(/\\%/g, '%')
+                        .replace(/\\#/g, '#')
+                        .replace(/\\([^a-zA-Z{}]|$)/g, '$1')
+                        .replace(/\\[a-zA-Z]+\{([^}]*)\}/g, '$1')
+                        .replace(/\\[a-zA-Z]+/g, '');
                     bodyHtml += `<li>${content}</li>`;
                 } else {
                     if (inList) {
@@ -617,12 +656,27 @@
                     }
 
                     if (line.startsWith('**Rutina') || (line.startsWith('**') && line.endsWith('**') && line.length < 60)) {
-                        let subTitle = line.replace(/\*\*/g, '');
+                        let subTitle = line.replace(/\*\*/g, '')
+                            .replace(/\\text\{([^}]*)\}/g, '$1')
+                            .replace(/\$([^$]*)\$/g, '$1')
+                        .replace(/\\\$([^$]*)\\\$/g, '$1')
+                            .replace(/\\%/g, '%')
+                            .replace(/\\#/g, '#')
+                            .replace(/\\([^a-zA-Z{}]|$)/g, '$1')
+                            .replace(/\\[a-zA-Z]+\{([^}]*)\}/g, '$1')
+                            .replace(/\\[a-zA-Z]+/g, '');
                         bodyHtml += `<div class="bg-slate-900 p-3.5 rounded-lg border border-slate-700/80 my-3"><span class="text-teal-300 font-bold text-xs uppercase tracking-wide block mb-1">${subTitle}</span>`;
                     } else {
                         let content = line
                             .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
-                            .replace(/_(.*?)_/g, '<em class="text-slate-300 underline">$1</em>');
+                            .replace(/_(.*?)_/g, '<em class="text-slate-300 underline">$1</em>')
+                            .replace(/\\text\{([^}]*)\}/g, '$1')
+                            .replace(/\$([^$]*)\$/g, '$1')
+                            .replace(/\\%/g, '%')
+                            .replace(/\\#/g, '#')
+                            .replace(/\\([^a-zA-Z{}]|$)/g, '$1')
+                            .replace(/\\[a-zA-Z]+\{([^}]*)\}/g, '$1')
+                            .replace(/\\[a-zA-Z]+/g, '');
                         bodyHtml += `<p class="text-slate-300 text-xs leading-relaxed mb-2">${content}</p>`;
                     }
                 }
@@ -639,14 +693,6 @@
                     <div class="space-y-2">${bodyHtml}</div>
                 </div>
             `;
-        }
-
-        function renderMarkdown(text) {
-            if (!text) return '';
-            return text
-                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-teal-300 font-bold">$1</strong>')
-                .replace(/_(.*?)_/g, '<em class="text-slate-300 underline">$1</em>')
-                .replace(/\n/g, '<br>');
         }
 
         function renderWorkout(workout) {
@@ -705,7 +751,8 @@
                 const diffDays = Math.floor((now - start) / (1000 * 60 * 60 * 24));
                 if (diffDays < 0) return 1;
                 const weekNum = Math.floor(diffDays / 7) + 1;
-                return Math.max(1, Math.min(12, weekNum));
+                // Don't cap at 12 - allow any number of weeks
+                return Math.max(1, weekNum);
             } catch (e) {
                 return 1;
             }
@@ -743,11 +790,21 @@
             }
 
             if (weekWorkouts.length === 0 && allWorkouts.length > 0) {
-                const startIdx = (activeWeek - 1) * 7;
+                const startIdx = Math.max(0, (activeWeek - 1) * 7);
                 weekWorkouts = allWorkouts.slice(startIdx, startIdx + 7);
             }
 
             weekWorkouts.sort((a, b) => (a.date > b.date ? 1 : -1));
+
+            // Total weeks = highest week number present in workout IDs (not length/7)
+            let totalWeeks = 12;
+            if (allWorkouts.length > 0) {
+                const wNums = allWorkouts.map(wk => {
+                    const mm = wk.id ? wk.id.match(/^s(\d+)-/) : null;
+                    return mm ? parseInt(mm[1]) : null;
+                }).filter(n => n !== null && !isNaN(n));
+                if (wNums.length > 0) totalWeeks = Math.max(...wNums);
+            }
 
             let html = `
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 pb-3 border-b border-slate-800 gap-2">
@@ -755,14 +812,14 @@
                         <h4 class="text-xl text-teal-400 font-bold">Semana ${activeWeek} en Curso — Sesiones de Lunes a Domingo</h4>
                         <p class="text-xs text-slate-400">${weekRangeText || 'Calendario exclusivo de la semana actual'} (Metodología A Tu Marca)</p>
                     </div>
-                    <span class="text-xs bg-teal-950 text-teal-300 border border-teal-500/40 px-3 py-1 rounded font-bold uppercase">Semana ${activeWeek} / 12</span>
+                    <span class="text-xs bg-teal-950 text-teal-300 border border-teal-500/40 px-3 py-1 rounded font-bold uppercase">Semana ${activeWeek} / ${totalWeeks}</span>
                 </div>
             `;
 
             if (weekWorkouts.length === 0) {
                 html += `<p class="text-sm text-slate-500 py-4 text-center italic">No hay entrenamientos registrados para la Semana ${activeWeek}.</p>`;
             } else {
-                const dayNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+                const dayNames = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
                 html += `
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
@@ -781,7 +838,10 @@
                     try {
                         const dObj = new Date(w.date + 'T00:00:00');
                         if (!isNaN(dObj.getTime())) {
-                            dayLabel = `${dayNames[dObj.getDay()]} ${dObj.getDate()}/${dObj.getMonth()+1}`;
+                            // Adjust day index: JS getDay() returns 0=Sun, 1=Mon... our array is 0=Mon, 1=Tue...
+                            const jsDay = dObj.getDay();
+                            const arrayIndex = jsDay === 0 ? 6 : jsDay - 1;
+                            dayLabel = `${dayNames[arrayIndex]} ${dObj.getDate()}/${dObj.getMonth()+1}`;
                         }
                     } catch (e) {}
 
@@ -856,15 +916,21 @@
 
         function renderFullCycleView() {
             const container = document.getElementById('full-cycle-container');
+            const allWorkouts = currentMemberData ? (currentMemberData.workouts || []) : [];
+            const allWeekNums = allWorkouts.map(wk => {
+                const mm = wk.id ? wk.id.match(/^s(\d+)-/) : null;
+                return mm ? parseInt(mm[1]) : null;
+            }).filter(n => n !== null && !isNaN(n));
+            const maxWeek = allWeekNums.length > 0 ? Math.max(...allWeekNums) : 12;
             let html = `
                 <div class="mb-4 pb-3 border-b border-slate-800">
-                    <h4 class="text-xl text-amber-400 font-bold">Ciclo Completo de 12 Semanas (Año / Periodización)</h4>
+                    <h4 class="text-xl text-amber-400 font-bold">Ciclo Completo del Plan (Año / Periodización)</h4>
                     <p class="text-xs text-slate-400">Vista general de todas las semanas del plan de entrenamiento</p>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             `;
 
-            for (let w = 1; w <= 12; w++) {
+            for (let w = 1; w <= maxWeek; w++) {
                 const weekWkst = currentMemberData.workouts.filter(wk => wk.id && wk.id.startsWith(`s${w}-`));
                 const completedCount = weekWkst.filter(wk => wk.completed).length;
                 html += `

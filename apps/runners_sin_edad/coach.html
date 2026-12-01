@@ -92,11 +92,11 @@
         <div id="module-1" class="space-y-6">
             <div class="card p-6 md:p-8 rounded-xl shadow-2xl border-t-4 border-amber-400">
                 <h2 class="text-2xl mb-2 text-amber-400">Módulo 1: Crear Nuevo Atleta desde Markdown</h2>
-                <p class="text-xs text-slate-400 mb-6">Pega el MD completo con los datos del corredor y su plan de 12 semanas. El sistema registrará automáticamente su perfil, programará todas las sesiones y configurará el estatus de pago pendiente.</p>
+                <p class="text-xs text-slate-400 mb-6">Pega el MD completo con los datos del corredor y su plan de entrenamiento (ej: 12 semanas). El sistema registrará automáticamente su perfil, programará todas las sesiones y configurará el estatus de pago pendiente.</p>
 
                 <div class="space-y-4">
                     <div>
-                        <label class="block text-xs text-slate-300 mb-2 font-bold uppercase">Contenido Markdown (Perfil y Plan 12 Semanas):</label>
+                        <label class="block text-xs text-slate-300 mb-2 font-bold uppercase">Contenido Markdown (Perfil y Plan de Entrenamiento):</label>
                         <textarea id="md-profile-content" rows="10" class="w-full bg-slate-900 border-2 border-amber-400/60 text-white p-4 rounded-lg metric-font text-xs shadow-inner" placeholder="# Plan 5K/10K · Nombre Atleta
 DATOS DEL CORREDOR
 - Nombre: ...
@@ -105,7 +105,7 @@ DATOS DEL CORREDOR
 ..."></textarea>
                     </div>
                     <button onclick="createNewAthleteFromMarkdown()" class="w-full bg-amber-500 hover:bg-amber-600 text-navy font-bold py-3.5 rounded-lg transition-colors uppercase text-sm shadow-lg">
-                        Crear Atleta y Sincronizar Plan de 12 Semanas
+                        Crear Atleta y Sincronizar Plan
                     </button>
                 </div>
             </div>
@@ -117,7 +117,7 @@ DATOS DEL CORREDOR
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 pb-4 border-b border-slate-800 gap-4">
                     <div>
                         <h2 class="text-2xl text-teal-400">Módulo 2: Plan Histórico de Atletas, Correcciones & Hoy</h2>
-                        <p class="text-slate-400 text-xs">Visualiza el historial de 12 semanas, corrige entrenamientos con celdas de alta visibilidad y revisa la sesión de hoy</p>
+                        <p class="text-slate-400 text-xs">Visualiza el historial del plan, corrige entrenamientos con celdas de alta visibilidad y revisa la sesión de hoy</p>
                     </div>
                     <div>
                         <select id="m2-athlete-select" onchange="selectAthleteForHistory(this.value)" class="bg-navy border-2 border-teal-500 text-teal-300 p-2.5 rounded text-xs font-bold uppercase shadow">
@@ -160,13 +160,13 @@ DATOS DEL CORREDOR
                         <button onclick="resetSuiteIframe()" class="bg-slate-800 hover:bg-slate-700 text-teal-300 font-bold px-3 py-2.5 rounded text-xs uppercase border border-teal-500/40 transition-colors shadow">
                             🏠 Inicio Suite
                         </button>
-                        <a href="http://127.0.0.1:8000/planes-entreno/index.html" target="_blank" class="bg-amber-500 hover:bg-amber-600 text-navy font-bold px-4 py-2.5 rounded text-xs uppercase transition-colors shadow">
+                        <a href="/planes-entreno/index.html" target="_blank" class="bg-amber-500 hover:bg-amber-600 text-navy font-bold px-4 py-2.5 rounded text-xs uppercase transition-colors shadow">
                             Abrir Pestaña Nueva ↗
                         </a>
                     </div>
                 </div>
                 <div class="bg-slate-900 rounded-xl border border-slate-700 overflow-hidden h-[700px] shadow-inner">
-                    <iframe id="suite-iframe" src="http://127.0.0.1:8000/planes-entreno/index.html" class="w-full h-full border-0"></iframe>
+                    <iframe id="suite-iframe" src="/planes-entreno/index.html" class="w-full h-full border-0"></iframe>
                 </div>
             </div>
         </div>
@@ -191,7 +191,7 @@ DATOS DEL CORREDOR
     </div>
 
     <script>
-        const API_BASE = "http://127.0.0.1:8000";
+        const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://127.0.0.1:8000' : '';
 
         function switchModule(modNum) {
             [1, 2, 3, 4].forEach(m => {
@@ -310,9 +310,27 @@ DATOS DEL CORREDOR
             loadAthletesForModule2();
         });
 
+        function stripLatex(text) {
+            if (!text) return '';
+            return String(text)
+                .replace(/\\text\{([^}]*)\}/g, '$1')
+                .replace(/\\mathrm\{([^}]*)\}/g, '$1')
+                .replace(/\$([^$]*)\$/g, '$1')
+                .replace(/\\\((.*?)\\\)/g, '$1')
+                .replace(/\\\[(.*?)\\\]/g, '$1')
+                .replace(/\\%/g, '%')
+                .replace(/\\#/g, '#')
+                .replace(/\\([^a-zA-Z{}]|$)/g, '$1')
+                .replace(/\\[a-zA-Z]+\{([^}]*)\}/g, '$1')
+                .replace(/\\[a-zA-Z]+/g, '')
+                .replace(/\s{2,}/g, ' ')
+                .trim();
+        }
+
         function renderMarkdown(text) {
             if (!text) return '';
-            return text
+            let cleaned = stripLatex(text);
+            return cleaned
                 .replace(/\*\*(.*?)\*\*/g, '<strong class="text-teal-300 font-bold">$1</strong>')
                 .replace(/_(.*?)_/g, '<em class="text-slate-300 underline">$1</em>')
                 .replace(/\n/g, '<br>');
@@ -335,7 +353,7 @@ DATOS DEL CORREDOR
             const container = document.getElementById('m2-history-container');
             if (!container) return;
             if (!memberId) {
-                container.innerHTML = '<p class="text-slate-500 text-sm italic">Selecciona un atleta en la parte superior para ver su historial de 12 semanas y realizar correcciones.</p>';
+                container.innerHTML = '<p class="text-slate-500 text-sm italic">Selecciona un atleta en la parte superior para ver su historial por bloques y realizar correcciones.</p>';
                 return;
             }
             try {
@@ -380,47 +398,82 @@ DATOS DEL CORREDOR
                         ` : `<p class="text-xs text-slate-500 italic">No hay sesión programada para hoy según el plan oficial.</p>`}
                     </div>
 
-                    <h4 class="text-lg font-bold text-teal-300 mb-3">Historial de 12 Semanas & Correcciones</h4>
+                    <h4 class="text-lg font-bold text-teal-300 mb-3">Historial Completo del Plan por Bloques & Correcciones</h4>
                     <div class="space-y-6">
                 `;
 
-                for (let w = 1; w <= 12; w++) {
-                    const weekWorkouts = m.workouts.filter(wk => wk.id && wk.id.startsWith(`s${w}-`));
+                // Determine total weeks dynamically from workout IDs (supports >12 weeks and Bloque 0)
+                const allWeekNums = (m.workouts || []).map(wk => {
+                    const mm = wk.id ? wk.id.match(/^s(\d+)-/) : null;
+                    return mm ? parseInt(mm[1]) : null;
+                }).filter(n => n !== null && !isNaN(n));
+                const maxPlanWeek = allWeekNums.length > 0 ? Math.max(...allWeekNums) : 12;
+                const minPlanWeek = allWeekNums.length > 0 ? Math.min(1, ...allWeekNums) : 1;
+
+                const blocksDef = [
+                    { name: "Bloque 0: Preparación Técnica CaCo", weeks: [1, 2] },
+                    { name: "Bloque 1: Despertar Aeróbico y Continuidad", weeks: [3, 4, 5, 6] },
+                    { name: "Bloque 2: Construcción de Resistencia", weeks: [7, 8, 9, 10] },
+                    { name: "Bloque 3: Consolidación 5K", weeks: [11, 12, 13, 14] }
+                ];
+
+                blocksDef.forEach(block => {
+                    const blockWeeks = block.weeks.filter(w => w >= minPlanWeek && w <= maxPlanWeek);
+                    if (blockWeeks.length === 0) return;
+
                     html += `
-                        <div class="card p-4 rounded-lg bg-navy border border-slate-800">
-                            <h4 class="text-md font-bold text-teal-300 mb-3 pb-2 border-b border-slate-800">Semana ${w} (${weekWorkouts.length} sesiones)</h4>
+                        <div class="card p-5 rounded-xl bg-navy border-2 border-slate-700 space-y-4 shadow-xl">
+                            <h4 class="text-xl font-bold text-amber-400 border-b border-slate-700 pb-2 flex items-center justify-between">
+                                <span>📦 ${block.name}</span>
+                                <span class="text-xs bg-slate-800 text-teal-300 px-3 py-1 rounded">Semanas: ${blockWeeks.join(', ')}</span>
+                            </h4>
                     `;
-                    if (weekWorkouts.length === 0) {
-                        html += `<p class="text-xs text-slate-500 italic">Sin entrenamientos asignados en esta semana.</p>`;
-                    } else {
-                        html += `<div class="space-y-3">`;
-                        weekWorkouts.forEach(wk => {
-                            html += `
-                                <div class="bg-slate-900 p-3 rounded border border-slate-700 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs">
-                                    <div class="w-full md:w-auto flex-1">
-                                        <span class="metric-font text-teal-300 font-bold block mb-1">${wk.date}</span>
-                                        <input type="text" id="desc-${wk.id}" value="${wk.description}" class="bg-slate-900 border-2 border-teal-500 text-white p-2.5 rounded w-full text-xs font-medium shadow-inner">
-                                    </div>
-                                    <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end">
-                                        <div>
-                                            <label class="text-[10px] text-slate-400 block">RPE:</label>
-                                            <input type="number" id="rpe-${wk.id}" value="${wk.target_rpe}" min="1" max="10" class="bg-slate-900 border-2 border-amber-500 text-amber-300 p-2.5 rounded w-16 metric-font text-center font-bold text-xs shadow-inner">
+
+                    blockWeeks.forEach(w => {
+                        const weekWorkouts = m.workouts.filter(wk => wk.id && wk.id.startsWith(`s${w}-`));
+                        if (weekWorkouts.length === 0 && !allWeekNums.includes(w)) return;
+                        html += `
+                            <div class="bg-slate-900/80 p-4 rounded-lg border border-slate-800 space-y-3">
+                                <h5 class="text-md font-bold text-teal-300 flex items-center justify-between border-b border-slate-800/60 pb-2">
+                                    <span>Semana ${w}</span>
+                                    <span class="text-xs text-slate-400">(${weekWorkouts.length} sesiones)</span>
+                                </h5>
+                        `;
+
+                        if (weekWorkouts.length === 0) {
+                            html += `<p class="text-xs text-slate-500 italic">Sin entrenamientos asignados en esta semana.</p>`;
+                        } else {
+                            html += `<div class="space-y-3">`;
+                            weekWorkouts.forEach(wk => {
+                                html += `
+                                    <div class="bg-navy p-3 rounded border border-slate-700 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs">
+                                        <div class="w-full md:w-auto flex-1">
+                                            <span class="metric-font text-teal-300 font-bold block mb-1">${wk.date}</span>
+                                            <input type="text" id="desc-${wk.id}" value="${stripLatex(wk.description)}" class="bg-slate-900 border-2 border-teal-500 text-white p-2.5 rounded w-full text-xs font-medium shadow-inner">
                                         </div>
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 block">Estado:</span>
-                                            <span class="px-2 py-1 rounded text-[10px] ${wk.completed ? 'bg-green-900 text-green-300 font-bold' : 'bg-slate-800 text-slate-400'}">${wk.completed ? 'Completado' : 'Pendiente'}</span>
+                                        <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end">
+                                            <div>
+                                                <label class="text-[10px] text-slate-400 block">RPE:</label>
+                                                <input type="number" id="rpe-${wk.id}" value="${wk.target_rpe}" min="1" max="10" class="bg-slate-900 border-2 border-amber-500 text-amber-300 p-2.5 rounded w-16 metric-font text-center font-bold text-xs shadow-inner">
+                                            </div>
+                                            <div>
+                                                <span class="text-[10px] text-slate-400 block">Estado:</span>
+                                                <span class="px-2 py-1 rounded text-[10px] ${wk.completed ? 'bg-green-900 text-green-300 font-bold' : 'bg-slate-800 text-slate-400'}">${wk.completed ? 'Completado' : 'Pendiente'}</span>
+                                            </div>
+                                            <button onclick="saveWorkoutCorrection('${wk.id}', '${m.id}')" class="bg-teal-500 hover:bg-teal-600 text-navy font-bold py-2.5 px-3.5 rounded uppercase text-[10px] transition-colors mt-3 md:mt-0 shadow">
+                                                Guardar
+                                            </button>
                                         </div>
-                                        <button onclick="saveWorkoutCorrection('${wk.id}', '${m.id}')" class="bg-teal-500 hover:bg-teal-600 text-navy font-bold py-2.5 px-3.5 rounded uppercase text-[10px] transition-colors mt-3 md:mt-0 shadow">
-                                            Guardar
-                                        </button>
                                     </div>
-                                </div>
-                            `;
-                        });
+                                `;
+                            });
+                            html += `</div>`;
+                        }
                         html += `</div>`;
-                    }
+                    });
+
                     html += `</div>`;
-                }
+                });
 
                 html += `</div>`;
                 document.getElementById('m2-history-container').innerHTML = html;
@@ -633,7 +686,7 @@ DATOS DEL CORREDOR
                 if (!res.ok) throw new Error("Error al procesar la importación Markdown en el servidor");
                 const data = await res.json();
 
-                alert(`¡Atleta "${data.name}" creado con éxito! Se sincronizaron ${data.workouts_count} sesiones (12 semanas alineadas a lunes).`);
+                alert(`¡Atleta "${data.name}" creado con éxito! Se sincronizaron ${data.workouts_count} sesiones (alineadas a lunes según el plan).`);
                 document.getElementById('md-profile-content').value = '';
                 switchModule(2);
                 loadAthletesForModule2().then(() => {

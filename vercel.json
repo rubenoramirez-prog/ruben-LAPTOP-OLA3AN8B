@@ -1,0 +1,16 @@
+{
+  "name": "runners-sin-edad",
+  "version": 2,
+  "builds": [
+    {
+      "src": "apps/runners_sin_edad/main.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "apps/runners_sin_edad/main.py"
+    }
+  ]
+}

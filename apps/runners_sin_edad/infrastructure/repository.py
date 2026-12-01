@@ -1,14 +1,26 @@
 import sqlite3
 import json
+import os
 from datetime import date
 from typing import List, Optional
-from apps.runners_sin_edad.domain.models import Member, Workout, TrainingPhase, Metric
-from apps.runners_sin_edad.application.services import MemberRepository
+from ..domain.models import Member, Workout, TrainingPhase, Metric
+from ..application.services import MemberRepository
 
 class SQLiteMemberRepository(MemberRepository):
     """Adapter: SQLite implementation of the MemberRepository port."""
 
-    def __init__(self, db_path: str = "runners_sin_edad.db"):
+    def __init__(self, db_path: str = None):
+        if db_path is None:
+            if os.environ.get("VERCEL") or os.access("/tmp", os.W_OK):
+                db_path = "/tmp/runners_sin_edad.db"
+                if not os.path.exists(db_path):
+                    for candidate in ["runners_sin_edad.db", "apps/runners_sin_edad/runners_sin_edad.db"]:
+                        if os.path.exists(candidate):
+                            import shutil
+                            shutil.copy(candidate, db_path)
+                            break
+            else:
+                db_path = "runners_sin_edad.db"
         self.db_path = db_path
         self._init_db()
 

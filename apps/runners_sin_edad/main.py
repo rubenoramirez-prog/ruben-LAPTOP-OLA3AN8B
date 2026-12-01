@@ -13,6 +13,8 @@ from datetime import date, timedelta
 import uuid
 import os
 import json
+import re
+import sqlite3
 
 # Add the skills directory to sys.path to import the humanizer logic
 import sys
@@ -54,9 +56,16 @@ def align_member_plan_to_monday(member: Member):
     elif member.start_date.weekday() != 0:
         member.start_date = member.start_date - timedelta(days=member.start_date.weekday())
 
-    member.end_date = member.start_date + timedelta(days=84)
-
     day_map = {"lunes": 0, "martes": 1, "miércoles": 2, "miercoles": 2, "jueves": 3, "viernes": 4, "sábado": 5, "sabado": 5, "domingo": 6}
+
+    # Determine highest week number in the plan (supports >12 weeks and Bloque 0)
+    max_week = 1
+    for w in member.workouts:
+        m = re.match(r'^s(\d+)-', w.id.lower())
+        if m:
+            max_week = max(max_week, int(m.group(1)))
+    member.end_date = member.start_date + timedelta(weeks=max_week, days=6)
+
     for idx, w in enumerate(member.workouts):
         w_id = w.id.lower()
         week_num = 1
@@ -336,6 +345,13 @@ def complete_workout(member_id: str, workout_id: str, request: CompleteWorkoutRe
 @app.get("/members/", response_model=List[MemberSchema])
 def list_members():
     return repo.list_all()
+
+@app.delete("/members/{member_id}")
+def delete_member(member_id: str):
+    ok = repo.delete(member_id)
+    if not ok:
+        raise HTTPException(status_code=404, detail="Member not found")
+    return {"status": "deleted", "member_id": member_id}
 
 @app.post("/api/auth/login")
 def login_coach(req: LoginRequest):
@@ -685,7 +701,6 @@ def import_member_from_markdown(req: MarkdownImportSchema):
     today = date.today()
     day_offset = today.weekday()
     base_start_date = today - timedelta(days=day_offset)
-    end_date = base_start_date + timedelta(days=84)
 
     day_offsets = {
         "lunes": 0, "martes": 1, "miércoles": 2, "miercoles": 2,
@@ -745,6 +760,18 @@ def import_member_from_markdown(req: MarkdownImportSchema):
                         completed=False
                     ))
 
+    # Compute end_date dynamically from the highest week number present in the plan
+    max_week = 1
+    if workouts:
+        week_nums = []
+        for w in workouts:
+            mm = re.match(r'^s(\d+)-', w.id)
+            if mm:
+                week_nums.append(int(mm.group(1)))
+        if week_nums:
+            max_week = max(week_nums)
+    end_date = base_start_date + timedelta(weeks=max_week, days=6)
+
     meth_lines = []
     for line in mdText.split('\n'):
         if line.startswith('## ') and not any(k in line.lower() for k in ['calendario', 'semana']):
@@ -769,6 +796,28 @@ def import_member_from_markdown(req: MarkdownImportSchema):
     repo.save(member)
     return {"status": "Member imported successfully", "member_id": member_id, "name": name, "workouts_count": len(workouts)}
 
+def strip_latex(text: str) -> str:
+    """Remove LaTeX math commands and delimiters from text."""
+    if not text:
+        return ''
+    import re
+    cleaned = text
+    # Remove $...$ inline math delimiters (e.g. $5.0\text{ km/h}$)
+    cleaned = re.sub(r'\$([^$]*)\$', r'\1', cleaned)
+    # Remove \(...\) math delimiters
+    cleaned = re.sub(r'\\\(.*?\)', '', cleaned)
+    # Remove \[...\] display math delimiters
+    cleaned = re.sub(r'\\\[.*?\\\]', '', cleaned)
+    # Remove \text{content}, \mathrm{content} etc.
+    cleaned = re.sub(r'\\[a-zA-Z]+\{([^}]*)\}', r'\1', cleaned)
+    # Remove remaining backslash commands: \%, \#, \^, etc.
+    cleaned = re.sub(r'\\[a-zA-Z]+', '', cleaned)
+    # Remove any stray backslashes
+    cleaned = cleaned.replace('\\', '')
+    # Clean up extra whitespace
+    cleaned = re.sub(r'\s+', ' ', cleaned).strip()
+    return cleaned
+
 @app.get("/api/members/{member_id}/whatsapp-export")
 def whatsapp_export(member_id: str):
     member = repo.find_by_id(member_id)
@@ -780,7 +829,7 @@ def whatsapp_export(member_id: str):
 
     # Calculate current week number (1 to 12)
     delta_days = (today - start_date).days
-    current_week = max(1, min(12, (delta_days // 7) + 1))
+    current_week = max(1, (delta_days // 7) + 1)
 
     # Week start (Monday) and end (Sunday)
     week_start = start_date + timedelta(weeks=current_week - 1)
@@ -812,7 +861,7 @@ def whatsapp_export(member_id: str):
             status = "✅" if w.completed else "⏳"
             day_name = w.date.strftime('%A')
             day_es = day_names_es.get(day_name, day_name)
-            msg += f"{status} *{day_es} {w.date.strftime('%d/%m')}* — {w.description} (RPE Obj: {w.target_rpe})\n"
+            msg += f"{status} *{day_es} {w.date.strftime('%d/%m')}* — {strip_latex(w.description)} (RPE Obj: {w.target_rpe})\n"
 
     msg += f"\n¡Mucho éxito en tus entrenamientos! Recuerda registrar tu RPE al terminar cada sesión. 🔥"
     return {"whatsapp_text": msg, "current_week": current_week, "week_start": str(week_start), "week_end": str(week_end)}
