@@ -1,0 +1,46 @@
+- generic [active] [ref=f2e1]:
+  - link "Skip to content":
+    - /url: "#geist-skip-nav"
+  - generic [ref=f2e3]:
+    - banner [ref=f2e4]:
+      - link "Vercel logo":
+        - /url: /home
+        - button [ref=f2e5] [cursor=pointer]:
+          - img "Vercel Logo" [ref=f2e6]
+      - navigation [ref=f2e8]:
+        - navigation [ref=f2e9]:
+          - link [ref=f2e10] [cursor=pointer]:
+            - /url: /signup?next=%2Fsso-api%3Furl%3Dhttps%253A%252F%252Ffleet-saffron-ysrka9n-7nimhup99-rubenoramirez-8896.vercel.app%252F%26nonce%3D3cc9529575aa76c31ab3e1b0b2c7ebe6d8dadef092e517b2a602d3e8899bb9e9
+            - paragraph [ref=f2e12]: Sign Up
+    - main [ref=f2e13]:
+      - generic [ref=f2e15]:
+        - heading "Log in to Vercel" [level=1] [ref=f2e18]
+        - generic [ref=f2e19]:
+          - generic [ref=f2e20]:
+            - textbox "Email Address" [ref=f2e23]
+            - button "Continue with Email" [ref=f2e26] [cursor=pointer]
+          - generic [ref=f2e29]:
+            - button "Continue with Google" [ref=f2e30] [cursor=pointer]:
+              - generic [ref=f2e34]:
+                - generic [ref=f2e35]: Continue with
+                - text: Google
+            - button "Continue with GitHub" [ref=f2e36] [cursor=pointer]:
+              - generic [ref=f2e40]:
+                - generic [ref=f2e41]: Continue with
+                - text: GitHub
+            - button "Continue with ChatGPT" [ref=f2e42] [cursor=pointer]:
+              - generic [ref=f2e46]:
+                - generic [ref=f2e47]: Continue with
+                - text: ChatGPT
+            - button "Continue with SAML SSO" [ref=f2e49] [cursor=pointer]
+            - button "Continue with Passkey" [ref=f2e54] [cursor=pointer]
+            - button "Show other options" [ref=f2e59] [cursor=pointer]
+        - paragraph [ref=f2e62]:
+          - text: Don't have an account?
+          - link "Sign Up" [ref=f2e63] [cursor=pointer]:
+            - /url: /signup?next=%2Fsso-api%3Furl%3Dhttps%253A%252F%252Ffleet-saffron-ysrka9n-7nimhup99-rubenoramirez-8896.vercel.app%252F%26nonce%3D3cc9529575aa76c31ab3e1b0b2c7ebe6d8dadef092e517b2a602d3e8899bb9e9
+      - generic [ref=f2e66]:
+        - link "Terms" [ref=f2e67] [cursor=pointer]:
+          - /url: /legal/terms
+        - link "Privacy Policy" [ref=f2e68] [cursor=pointer]:
+          - /url: /legal/privacy-notice

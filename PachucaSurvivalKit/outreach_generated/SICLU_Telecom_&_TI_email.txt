@@ -1,0 +1,18 @@
+Asunto: CDMX Linux L3 — Data center e IaaS. IaaS, servidores virtuales, NOC/SOC y mesa de ayuda....
+
+Hola SICLU,
+
+Me comunico con usted porque noté que SICLU Telecom &amp; TI está trabajando en: Data center e IaaS. IaaS, servidores virtuales, NOC/SOC y mesa de ayuda..
+
+Los entornos Linux L3 enfrentan desafíos operativos únicos.
+
+Mi runbook de hardening CIS RHEL 9 basado en Ansible automatiza más de 85 controles en menos de una hora, entregando evidencias audit-ready listas para auditoría.
+
+Un cliente reciente redujo el MTTR en un 80% y generó evidencias SOC2/PCI-DSS por release.
+
+¿Podríamos agendar una llamada de 15 minutos la próxima semana para validar si esto encaja en su roadmap? Sin pitch de ventas, solo una evaluación técnica.
+
+Saludos,
+Ruben Ramírez
+Linux L3 Specialist | RR_LinuxSupport
++52 55 13726858 | rubeno.ramirez@gmail.com

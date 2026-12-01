@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directorio B2B — 30 Prospectos Pachuca</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0a192f',
+                        charcoal: '#112240',
+                        slate: '#8892b0',
+                        amber: { 400: '#ffbf00', 500: '#f59e0b' },
+                        teal: { 400: '#00ced1', 500: '#14b8a6' }
+                    },
+                    fontFamily: {
+                        oswald: ['Oswald', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0a192f; color: #f1f5f9; font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+        .card { background-color: #112240; border: 1px solid #233554; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+    </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen">
+    <div class="max-w-7xl mx-auto space-y-8">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center pb-6 border-b border-slate-800 gap-4">
+            <div>
+                <span class="bg-teal-400 text-navy font-mono text-xs px-2.5 py-1 rounded font-bold uppercase">Operación B2B Pachuca</span>
+                <h1 class="text-3xl md:text-4xl font-bold tracking-tight mt-2 text-white">Directorio de 30 Prospectos Calificados</h1>
+                <p class="text-slate-400 text-sm mt-1">Zona Plateada, Valle de San Javier y Centro • Oportunidad de rescate digital ($1,000 MXN c/u)</p>
+            </div>
+            <div class="flex gap-3">
+                <input type="text" id="search" onkeyup="filterTable()" placeholder="Buscar negocio, zona o categoría..." class="card p-3 rounded-xl text-sm w-72 focus:outline-none focus:border-teal-400 mono">
+                <button onclick="window.print()" class="card hover:bg-slate-800 text-amber-300 px-4 py-2 rounded-xl text-xs font-bold uppercase border border-amber-500/40 transition-colors">
+                    🖨️ Imprimir
+                </button>
+            </div>
+        </header>
+
+        <!-- Table Container -->
+        <div class="card rounded-2xl overflow-hidden shadow-2xl">
+            <div class="overflow-x-auto">
+                <table id="prospects-table" class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900/60 border-b border-slate-800 text-slate-400 font-mono text-xs uppercase">
+                            <th class="p-4">#</th>
+                            <th class="p-4">Negocio / Categoría</th>
+                            <th class="p-4">Zona</th>
+                            <th class="p-4">WhatsApp / Teléfono</th>
+                            <th class="p-4">Brecha Digital / Oportunidad</th>
+                            <th class="p-4 text-center">Acción Rápida</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-sm">
+                        <!-- 1 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">01</td>
+                            <td class="p-4 font-bold text-white">Ortodontica Boutique <span class="block text-xs font-normal text-teal-400">Clínica Dental</span></td>
+                            <td class="p-4 text-slate-300">Zona Plateada (Vía Dorada)</td>
+                            <td class="p-4 mono text-amber-400">+52 771 163 3004</td>
+                            <td class="p-4 text-slate-300 text-xs">Sin botón de reserva rápida directa en dispositivos móviles.</td>
+                            <td class="p-4 text-center">
+                                <a href="https://wa.me/527711633004" target="_blank" class="bg-teal-500/20 hover:bg-teal-500/40 text-teal-300 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors inline-block">WhatsApp</a>
+                            </td>
+                        </tr>
+                        <!-- 2 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">02</td>
+                            <td class="p-4 font-bold text-white">Dra. Gabriela Vidal <span class="block text-xs font-normal text-teal-400">Rehabilitación Oral</span></td>
+                            <td class="p-4 text-slate-300">Zona Plateada</td>
+                            <td class="p-4 mono text-amber-400">+52 771 221 6188</td>
+                            <td class="p-4 text-slate-300 text-xs">Web estática sin CTA de WhatsApp para conversión de pacientes.</td>
+                            <td class="p-4 text-center">
+                                <a href="https://wa.me/527712216188" target="_blank" class="bg-teal-500/20 hover:bg-teal-500/40 text-teal-300 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors inline-block">WhatsApp</a>
+                            </td>
+                        </tr>
+                        <!-- 3 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">03</td>
+                            <td class="p-4 font-bold text-white">Dental Más (Pachuca Select) <span class="block text-xs font-normal text-teal-400">Clínica Dental</span></td>
+                            <td class="p-4 text-slate-300">Ferrocarril Central, Zona Plateada</td>
+                            <td class="p-4 mono text-amber-400">+52 55 3587 2711</td>
+                            <td class="p-4 text-slate-300 text-xs">Centralizado en matriz; requiere landing local para pacientes de Plateada.</td>
+                            <td class="p-4 text-center">
+                                <a href="https://wa.me/525535872711" target="_blank" class="bg-teal-500/20 hover:bg-teal-500/40 text-teal-300 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors inline-block">WhatsApp</a>
+                            </td>
+                        </tr>
+                        <!-- 4 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">04</td>
+                            <td class="p-4 font-bold text-white">Centro Dental e Implantología <span class="block text-xs font-normal text-teal-400">Implantes / Urgencias</span></td>
+                            <td class="p-4 text-slate-300">Real de la Plata</td>
+                            <td class="p-4 mono text-amber-400">+52 771 793 7207</td>
+                            <td class="p-4 text-slate-300 text-xs">Presencia digital básica en mapas; requiere optimización de urgencias.</td>
+                            <td class="p-4 text-center">
+                                <a href="https://wa.me/527717937207" target="_blank" class="bg-teal-500/20 hover:bg-teal-500/40 text-teal-300 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors inline-block">WhatsApp</a>
+                            </td>
+                        </tr>
+                        <!-- 5 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">05</td>
+                            <td class="p-4 font-bold text-white">Sonrisas Hidalguenses <span class="block text-xs font-normal text-teal-400">Consultorio Dental</span></td>
+                            <td class="p-4 text-slate-300">Centro, Pachuca</td>
+                            <td class="p-4 mono text-amber-400">771 715 0000</td>
+                            <td class="p-4 text-slate-300 text-xs">Cero presencia web propia; dependen 100% de transeúntes.</td>
+                            <td class="p-4 text-center">
+                                <span class="text-xs text-slate-500">Llamar / Visitar</span>
+                            </td>
+                        </tr>
+                        <!-- 6 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">06</td>
+                            <td class="p-4 font-bold text-white">Ortodoncia e Implantes Centro <span class="block text-xs font-normal text-teal-400">Odontología</span></td>
+                            <td class="p-4 text-slate-300">Centro Histórico</td>
+                            <td class="p-4 mono text-amber-400">Redes Sociales</td>
+                            <td class="p-4 text-slate-300 text-xs">Respuestas lentas por DM; necesitan enlace directo a WhatsApp Business.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">IG / FB</span></td>
+                        </tr>
+                        <!-- 7 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">07</td>
+                            <td class="p-4 font-bold text-white">Fisioterapia Integral <span class="block text-xs font-normal text-teal-400">Rehabilitación</span></td>
+                            <td class="p-4 text-slate-300">Zona Plateada</td>
+                            <td class="p-4 mono text-amber-400">Directorio Local</td>
+                            <td class="p-4 text-slate-300 text-xs">Sin sitio web de aterrizaje para pacientes con lesiones deportivas.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">Maps</span></td>
+                        </tr>
+                        <!-- 8 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">08</td>
+                            <td class="p-4 font-bold text-white">Podología Cuidado del Pie <span class="block text-xs font-normal text-teal-400">Salud</span></td>
+                            <td class="p-4 text-slate-300">Centro</td>
+                            <td class="p-4 mono text-amber-400">Google Maps</td>
+                            <td class="p-4 text-slate-300 text-xs">Horarios y servicios desactualizados en su perfil de mapas.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">Maps</span></td>
+                        </tr>
+                        <!-- 9 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">09</td>
+                            <td class="p-4 font-bold text-white">Óptica Centro <span class="block text-xs font-normal text-teal-400">Comercio</span></td>
+                            <td class="p-4 text-slate-300">Calle Guerrero, Centro</td>
+                            <td class="p-4 mono text-amber-400">Teléfono Local</td>
+                            <td class="p-4 text-slate-300 text-xs">Sin catálogo digital de armazones ni sistema de citas previas.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">Local</span></td>
+                        </tr>
+                        <!-- 10 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">10</td>
+                            <td class="p-4 font-bold text-white">Laboratorio San Judas <span class="block text-xs font-normal text-teal-400">Análisis Clínicos</span></td>
+                            <td class="p-4 text-slate-300">Centro</td>
+                            <td class="p-4 mono text-amber-400">Mostrador</td>
+                            <td class="p-4 text-slate-300 text-xs">Resultados en PDF pesado que no abren bien en celulares.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">Local</span></td>
+                        </tr>
+                        <!-- 11 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">11</td>
+                            <td class="p-4 font-bold text-white">One Fit Center <span class="block text-xs font-normal text-teal-400">Gimnasio / Fitness</span></td>
+                            <td class="p-4 text-slate-300">Vía Dorada (Zona Plateada)</td>
+                            <td class="p-4 mono text-amber-400">+52 771 360 4054</td>
+                            <td class="p-4 text-slate-300 text-xs">Automatización de inscripción y costos de clases grupales.</td>
+                            <td class="p-4 text-center">
+                                <a href="https://wa.me/527713604054" target="_blank" class="bg-teal-500/20 hover:bg-teal-500/40 text-teal-300 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors inline-block">WhatsApp</a>
+                            </td>
+                        </tr>
+                        <!-- 12 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">12</td>
+                            <td class="p-4 font-bold text-white">Be Elite Fitness <span class="block text-xs font-normal text-teal-400">Gimnasio Boutique</span></td>
+                            <td class="p-4 text-slate-300">Real Plaza (Zona Plateada)</td>
+                            <td class="p-4 mono text-amber-400">771 236 8650</td>
+                            <td class="p-4 text-slate-300 text-xs">Optimización de landing de membresías y spa.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">Teléfono</span></td>
+                        </tr>
+                        <!-- 13 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">13</td>
+                            <td class="p-4 font-bold text-white">BOX23 Studio <span class="block text-xs font-normal text-teal-400">Box Fitness</span></td>
+                            <td class="p-4 text-slate-300">Zona Plateada</td>
+                            <td class="p-4 mono text-amber-400">Redes Sociales</td>
+                            <td class="p-4 text-slate-300 text-xs">Horarios de clases confinados a historias destacadas.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">IG</span></td>
+                        </tr>
+                        <!-- 14 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">14</td>
+                            <td class="p-4 font-bold text-white">Padel 52 <span class="block text-xs font-normal text-teal-400">Deportes / Padel</span></td>
+                            <td class="p-4 text-slate-300">Zona Plateada</td>
+                            <td class="p-4 mono text-amber-400">App / WhatsApp</td>
+                            <td class="p-4 text-slate-300 text-xs">Landing page para torneos relámpago corporativos.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">App</span></td>
+                        </tr>
+                        <!-- 15 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">15</td>
+                            <td class="p-4 font-bold text-white">CrossFit Pachuca Center <span class="block text-xs font-normal text-teal-400">Fitness</span></td>
+                            <td class="p-4 text-slate-300">Camino Real de la Plata</td>
+                            <td class="p-4 mono text-amber-400">WhatsApp</td>
+                            <td class="p-4 text-slate-300 text-xs">Página web caída o desactualizada.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">WhatsApp</span></td>
+                        </tr>
+                        <!-- 16 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">16</td>
+                            <td class="p-4 font-bold text-white">Studio Pilates Pachuca <span class="block text-xs font-normal text-teal-400">Fitness</span></td>
+                            <td class="p-4 text-slate-300">Zona Plateada</td>
+                            <td class="p-4 mono text-amber-400">Teléfono / IG</td>
+                            <td class="p-4 text-slate-300 text-xs">Sin pasarela de contacto directo por WhatsApp flotante.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">IG</span></td>
+                        </tr>
+                        <!-- 17 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">17</td>
+                            <td class="p-4 font-bold text-white">Escuela de Natación Hidalguense <span class="block text-xs font-normal text-teal-400">Deportes</span></td>
+                            <td class="p-4 text-slate-300">Coscotitlán</td>
+                            <td class="p-4 mono text-amber-400">Teléfono Local</td>
+                            <td class="p-4 text-slate-300 text-xs">Costos y horarios infantiles inaccesibles sin llamar.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">Teléfono</span></td>
+                        </tr>
+                        <!-- 18 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">18</td>
+                            <td class="p-4 font-bold text-white">Gimnasio Iron Gym <span class="block text-xs font-normal text-teal-400">Fitness</span></td>
+                            <td class="p-4 text-slate-300">Centro</td>
+                            <td class="p-4 mono text-amber-400">Mostrador</td>
+                            <td class="p-4 text-slate-300 text-xs">Cero presencia digital; folleto digital interactivo por $1,000 MXN.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">Local</span></td>
+                        </tr>
+                        <!-- 19 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">19</td>
+                            <td class="p-4 font-bold text-white">Artes Marciales Samurai <span class="block text-xs font-normal text-teal-400">Deportes</span></td>
+                            <td class="p-4 text-slate-300">Centro</td>
+                            <td class="p-4 mono text-amber-400">Teléfono</td>
+                            <td class="p-4 text-slate-300 text-xs">Sin información de categorías y costos en Google.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">Teléfono</span></td>
+                        </tr>
+                        <!-- 20 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">20</td>
+                            <td class="p-4 font-bold text-white">Yoga & Mindfulness <span class="block text-xs font-normal text-teal-400">Bienestar</span></td>
+                            <td class="p-4 text-slate-300">Zona Plateada</td>
+                            <td class="p-4 mono text-amber-400">WhatsApp</td>
+                            <td class="p-4 text-slate-300 text-xs">Requieren landing de reservas para talleres de fin de semana.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">WhatsApp</span></td>
+                        </tr>
+                        <!-- 21 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">21</td>
+                            <td class="p-4 font-bold text-white">Oniria Café <span class="block text-xs font-normal text-teal-400">Cafetería Pet-Friendly</span></td>
+                            <td class="p-4 text-slate-300">Felipe Ángeles (Periodistas)</td>
+                            <td class="p-4 mono text-amber-400">+52 771 290 0312</td>
+                            <td class="p-4 text-slate-300 text-xs">Optimización de menú digital interactivo para mesas.</td>
+                            <td class="p-4 text-center">
+                                <a href="https://wa.me/527712900312" target="_blank" class="bg-teal-500/20 hover:bg-teal-500/40 text-teal-300 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors inline-block">WhatsApp</a>
+                            </td>
+                        </tr>
+                        <!-- 22 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">22</td>
+                            <td class="p-4 font-bold text-white">Coffee Park <span class="block text-xs font-normal text-teal-400">Cafetería</span></td>
+                            <td class="p-4 text-slate-300">Ignacio Allende, Centro</td>
+                            <td class="p-4 mono text-amber-400">Google Maps</td>
+                            <td class="p-4 text-slate-300 text-xs">Menú en PDF estático difícil de leer en smartphones.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">Maps</span></td>
+                        </tr>
+                        <!-- 23 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">23</td>
+                            <td class="p-4 font-bold text-white">Café Violeta <span class="block text-xs font-normal text-teal-400">Cafetería Temática</span></td>
+                            <td class="p-4 text-slate-300">Ignacio Allende, Centro</td>
+                            <td class="p-4 mono text-amber-400">Redes Sociales</td>
+                            <td class="p-4 text-slate-300 text-xs">Sin sistema de reservaciones o pedidos para llevar por WhatsApp.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">IG</span></td>
+                        </tr>
+                        <!-- 24 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">24</td>
+                            <td class="p-4 font-bold text-white">Espresso Central <span class="block text-xs font-normal text-teal-400">Cafetería</span></td>
+                            <td class="p-4 text-slate-300">Centro Histórico</td>
+                            <td class="p-4 mono text-amber-400">Mostrador</td>
+                            <td class="p-4 text-slate-300 text-xs">Sin carta en línea para entrega a domicilio o pick-up.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">Local</span></td>
+                        </tr>
+                        <!-- 25 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">25</td>
+                            <td class="p-4 font-bold text-white">Nevería El Portal <span class="block text-xs font-normal text-teal-400">Nevería Artesanal</span></td>
+                            <td class="p-4 text-slate-300">Plaza Independencia (Reloj)</td>
+                            <td class="p-4 mono text-amber-400">Local Físico</td>
+                            <td class="p-4 text-slate-300 text-xs">No aparece con opciones de pedido en Google Maps.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">Local</span></td>
+                        </tr>
+                        <!-- 26 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">26</td>
+                            <td class="p-4 font-bold text-white">Pastes Los Portales <span class="block text-xs font-normal text-teal-400">Alimentos</span></td>
+                            <td class="p-4 text-slate-300">Centro</td>
+                            <td class="p-4 mono text-amber-400">Teléfono</td>
+                            <td class="p-4 text-slate-300 text-xs">Carecen de landing de pedidos corporativos o mayoreo por WhatsApp.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">Teléfono</span></td>
+                        </tr>
+                        <!-- 27 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">27</td>
+                            <td class="p-4 font-bold text-white">Antojitos Doña Lucha <span class="block text-xs font-normal text-teal-400">Comida Tradicional</span></td>
+                            <td class="p-4 text-slate-300">Centro</td>
+                            <td class="p-4 mono text-amber-400">WhatsApp Local</td>
+                            <td class="p-4 text-slate-300 text-xs">Sin menú digital con precios actualizados.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">WhatsApp</span></td>
+                        </tr>
+                        <!-- 28 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">28</td>
+                            <td class="p-4 font-bold text-white">Hamburguesas al Carbón <span class="block text-xs font-normal text-teal-400">Restaurante</span></td>
+                            <td class="p-4 text-slate-300">Zona Plateada</td>
+                            <td class="p-4 mono text-amber-400">IG / WhatsApp</td>
+                            <td class="p-4 text-slate-300 text-xs">Requieren botón de "Pedir a domicilio" directo por WhatsApp.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">WhatsApp</span></td>
+                        </tr>
+                        <!-- 29 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">29</td>
+                            <td class="p-4 font-bold text-white">Barbacoa El Primo <span class="block text-xs font-normal text-teal-400">Alimentos</span></td>
+                            <td class="p-4 text-slate-300">Salida Actopan</td>
+                            <td class="p-4 mono text-amber-400">Teléfono</td>
+                            <td class="p-4 text-slate-300 text-xs">Negocio dominical con alta demanda sin catálogo de preventa.</td>
+                            <td class="p-4 text-center"><span class="text-xs text-slate-500">Teléfono</span></td>
+                        </tr>
+                        <!-- 30 -->
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="p-4 font-mono text-slate-500">30</td>
+                            <td class="p-4 font-bold text-white">Sweet Pachuca <span class="block text-xs font-normal text-teal-400">Repostería / Postres</span></td>
+                            <td class="p-4 text-slate-300">Zona Plateada</td>
+                            <td class="p-4 mono text-amber-400">WhatsApp</td>
+                            <td class="p-4 text-slate-300 text-xs">Catálogo de pasteles disperso en fotos de Instagram.</td>
+                            <td class="p-4 text-center">
+                                <a href="https://wa.me/527710000000" target="_blank" class="bg-teal-500/20 hover:bg-teal-500/40 text-teal-300 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors inline-block">WhatsApp</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function filterTable() {
+            let input = document.getElementById('search').value.toLowerCase();
+            let table = document.getElementById('prospects-table');
+            let tr = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < tr.length; i++) {
+                let tdName = tr[i].getElementsByTagName('td')[1];
+                let tdZone = tr[i].getElementsByTagName('td')[2];
+                let tdBreach = tr[i].getElementsByTagName('td')[4];
+                if (tdName || tdZone || tdBreach) {
+                    let txtName = tdName ? tdName.textContent.toLowerCase() : '';
+                    let txtZone = tdZone ? tdZone.textContent.toLowerCase() : '';
+                    let txtBreach = tdBreach ? tdBreach.textContent.toLowerCase() : '';
+                    if (txtName.includes(input) || txtZone.includes(input) || txtBreach.includes(input)) {
+                        tr[i].style.display = '';
+                    } else {
+                        tr[i].style.display = 'none';
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>

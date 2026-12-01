@@ -1,0 +1,15 @@
+- generic [active] [ref=f1e1]:
+  - main [ref=f1e2]:
+    - region "This page doesn’t exist" [ref=f1e3]:
+      - heading "This page doesn’t exist" [level=1] [ref=f1e4]
+      - paragraph [ref=f1e5]: It may have been moved, removed, or never existed.
+      - generic "HTTP status, error code, and request ID" [ref=f1e6]:
+        - paragraph [ref=f1e7]: 404 DEPLOYMENT_NOT_FOUND
+        - paragraph [ref=f1e8]: sfo1::6rs7t-1795715353653-2633f6f2e0da
+  - generic "Documentation, logs, and debugging actions" [ref=f1e9]:
+    - link "View DEPLOYMENT_NOT_FOUND documentation" [ref=f1e10] [cursor=pointer]:
+      - /url: https://vercel.com/docs/errors/deployment_not_found
+      - generic [ref=f1e11]: View Documentation
+    - button "Copy DEPLOYMENT_NOT_FOUND debugging instructions to clipboard" [ref=f1e14] [cursor=pointer]:
+      - generic [ref=f1e15]: Copy Debug Prompt
+    - status [ref=f1e16]
