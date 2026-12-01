@@ -2,7 +2,11 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Runners Sin Edad">
+    <meta name="theme-color" content="#0a192f">
     <title>Runners Sin Edad - Dashboard y Seguimiento</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -15,10 +19,20 @@
             --teal: #14b8a6;
             --slate: #8892b0;
         }
+        html {
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
         body {
             background-color: var(--navy);
             color: white;
             font-family: 'Inter', sans-serif;
+            padding-bottom: calc(env(safe-area-inset-bottom) + 80px);
+        }
+        @media (min-width: 768px) {
+            body {
+                padding-bottom: 2rem;
+            }
         }
         h1, h2, h3, h4 {
             font-family: 'Oswald', sans-serif;
@@ -45,9 +59,13 @@
         .phase-strength { background-color: var(--amber); }
         .phase-speed { background-color: #ff4500; }
         .phase-taper { background-color: #adff2f; }
+        /* Mobile touch optimization */
+        button, input, select {
+            min-height: 44px;
+        }
     </style>
 </head>
-<body class="p-4 md:p-8">
+<body class="p-3 sm:p-4 md:p-8">
     <!-- Payment Block Overlay -->
     <div id="payment-block-overlay" class="fixed inset-0 bg-navy/95 z-40 hidden flex items-center justify-center p-4">
         <div class="card p-8 rounded-xl shadow-2xl max-w-lg w-full text-center border-2 border-red-500/60">
@@ -1053,5 +1071,25 @@
             }
         }
     </script>
+
+    <!-- Mobile Bottom Navigation Bar (iOS & Android Native App Feel) -->
+    <nav aria-label="Navegación móvil" class="fixed bottom-0 left-0 right-0 bg-[#0a192f]/95 backdrop-blur-md border-t border-slate-800 p-2 flex justify-around items-center z-30 md:hidden shadow-2xl">
+        <a href="#workout-card" class="flex flex-col items-center text-teal-400 hover:text-white p-2 text-[11px] font-bold uppercase transition-colors">
+            <span class="text-lg">🏃</span>
+            <span>Hoy</span>
+        </a>
+        <a href="#view-week-container" class="flex flex-col items-center text-slate-400 hover:text-white p-2 text-[11px] font-bold uppercase transition-colors">
+            <span class="text-lg">📅</span>
+            <span>Calendario</span>
+        </a>
+        <a href="#ai-feedback-container" class="flex flex-col items-center text-amber-400 hover:text-white p-2 text-[11px] font-bold uppercase transition-colors">
+            <span class="text-lg">🤖</span>
+            <span>IA Coach</span>
+        </a>
+        <a href="#dynamic-methodology-content" class="flex flex-col items-center text-slate-400 hover:text-white p-2 text-[11px] font-bold uppercase transition-colors">
+            <span class="text-lg">📖</span>
+            <span>Guía</span>
+        </a>
+    </nav>
 </body>
 </html>
