@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrusel IG: Entrena tu 21K sin lesionarte</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --track-red: #78290F;
+            --bg-dark: #0B132B;
+            --bg-card: rgba(28, 37, 65, 0.85);
+            --accent-amber: #FFB703;
+            --accent-teal: #219EBC;
+            --text-main: #FFFFFF;
+            --text-muted: #8D99AE;
+            --border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #05070D;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .controls {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background: #1C2541;
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        button {
+            background: var(--accent-teal);
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .counter {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Instagram 1080x1350 container */
+        .carousel-container {
+            width: 1080px;
+            height: 1350px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            border-radius: 8px;
+            transform: scale(0.5);
+            transform-origin: top center;
+            margin-bottom: -650px;
+        }
+
+        @media (max-width: 1100px) {
+            .carousel-container {
+                transform: scale(0.35);
+                margin-bottom: -850px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .carousel-container {
+                transform: scale(0.25);
+                margin-bottom: -980px;
+            }
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 100px 80px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease-in-out;
+
+            /* Running Track Background Texture */
+            background-color: #0B132B;
+            background-image:
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 120px,
+                    rgba(255, 255, 255, 0.04) 120px,
+                    rgba(255, 255, 255, 0.04) 124px
+                ),
+                radial-gradient(circle at 50% 30%, rgba(120, 41, 15, 0.75) 0%, rgba(11, 19, 43, 0.92) 85%);
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Slide Header */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 24px;
+            background: rgba(11, 19, 43, 0.4);
+            padding-left: 20px;
+            padding-right: 20px;
+            border-radius: 12px;
+        }
+
+        .brand {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent-amber);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .slide-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 20px;
+            color: var(--text-muted);
+        }
+
+        /* Slide Body */
+        .slide-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex-grow: 1;
+            gap: 32px;
+            background: var(--bg-card);
+            padding: 60px;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        h1.slide-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 72px;
+            line-height: 1.05;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+
+        h1.slide-title span {
+            color: var(--accent-amber);
+        }
+
+        p.slide-subtitle {
+            font-size: 34px;
+            line-height: 1.4;
+            color: var(--text-muted);
+        }
+
+        .highlight-box {
+            background: rgba(33, 158, 188, 0.15);
+            border-left: 6px solid var(--accent-teal);
+            padding: 32px;
+            border-radius: 0 16px 16px 0;
+            font-size: 32px;
+            line-height: 1.4;
+            color: var(--text-main);
+        }
+
+        /* Slide Footer */
+        .slide-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid var(--border-color);
+            padding: 20px;
+            background: rgba(11, 19, 43, 0.4);
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 22px;
+            color: var(--text-muted);
+        }
+
+        .cta-btn {
+            background: var(--accent-amber);
+            color: #0B132B;
+            padding: 24px 40px;
+            border-radius: 16px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 38px;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-align: center;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 25px rgba(255, 183, 3, 0.35);
+        }
+
+        /* Cover specific styling */
+        .cover-badge {
+            display: inline-block;
+            background: rgba(255, 183, 3, 0.2);
+            color: var(--accent-amber);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 24px;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+            width: fit-content;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 183, 3, 0.3);
+        }
+
+        /* Recap list */
+        .recap-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .recap-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 26px;
+            background: rgba(11, 19, 43, 0.6);
+            padding: 16px 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .recap-num {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--accent-teal);
+            color: white;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <button id="prevBtn" onclick="changeSlide(-1)">Anterior</button>
+        <span class="counter" id="slideCounter">Slide 1 de 9</span>
+        <button id="nextBtn" onclick="changeSlide(1)">Siguiente</button>
+        <button style="background: var(--accent-amber); color: #0B132B;" onclick="window.print()">Exportar PDF / Imprimir</button>
+    </div>
+
+    <div class="carousel-container">
+
+        <!-- SLIDE 1: COVER -->
+        <div class="slide active" data-slide="1">
+            <div class="slide-header">
+                <span class="brand">RUNNERS SIN EDAD</span>
+                <span class="slide-number">01/09</span>
+            </div>
+            <div class="slide-body">
+                <div>
+                    <span class="cover-badge">Programa 12 Semanas</span>
+                    <h1 class="slide-title" style="font-size: 84px;">¿VAS A CORRER EL 21K<br><span style="color: var(--accent-teal);">PERO ENTRENAS A CIEGAS?</span></h1>
+                </div>
+                <p class="slide-subtitle">Guía esencial para adultos 35+ que buscan cruzar la meta sin lesionarse en el intento.</p>
+            </div>
+            <div class="slide-footer">
+                <span>@CoachRubenRamirez</span>
+                <span>Desliza ➔</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: STAKE -->
+        <div class="slide" data-slide="2">
+            <div class="slide-header">
+                <span class="brand">RUNNERS SIN EDAD</span>
+                <span class="slide-number">02/09</span>
+            </div>
+            <div class="slide-body">
+                <h1 class="slide-title">EL PELIGRO DE IMPROVISAR</h1>
+                <div class="highlight-box">
+                    Entrenar sin un plan estructurado destruye tus tendones en tres semanas. A los 35+, los músculos responden rápido, pero el tejido conectivo exige método y paciencia.
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>@CoachRubenRamirez</span>
+                <span>02</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: STEP 1 -->
+        <div class="slide" data-slide="3">
+            <div class="slide-header">
+                <span class="brand">RUNNERS SIN EDAD</span>
+                <span class="slide-number">03/09</span>
+            </div>
+            <div class="slide-body">
+                <span class="cover-badge">Paso 01</span>
+                <h1 class="slide-title">CONSTRUYE<br><span style="color: var(--accent-amber);">BASE AERÓBICA</span></h1>
+                <p class="slide-subtitle">El 80% de tus entrenamientos deben ser a ritmo suave (Zona 2). Sin base aeróbica sólida, no hay resistencia real para 21 kilómetros.</p>
+            </div>
+            <div class="slide-footer">
+                <span>@CoachRubenRamirez</span>
+                <span>03</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: STEP 2 -->
+        <div class="slide" data-slide="4">
+            <div class="slide-header">
+                <span class="brand">RUNNERS SIN EDAD</span>
+                <span class="slide-number">04/09</span>
+            </div>
+            <div class="slide-body">
+                <span class="cover-badge">Paso 02</span>
+                <h1 class="slide-title">BLOQUES DE<br><span style="color: var(--accent-amber);">PROGRESIÓN</span></h1>
+                <p class="slide-subtitle">Alterna volumen e intervalos controlados. Jamás dupliques tu kilometraje semanal de golpe; la progresión gradual protege tus rodillas.</p>
+            </div>
+            <div class="slide-footer">
+                <span>@CoachRubenRamirez</span>
+                <span>04</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: STEP 3 -->
+        <div class="slide" data-slide="5">
+            <div class="slide-header">
+                <span class="brand">RUNNERS SIN EDAD</span>
+                <span class="slide-number">05/09</span>
+            </div>
+            <div class="slide-body">
+                <span class="cover-badge">Paso 03</span>
+                <h1 class="slide-title">FUERZA ESPECÍFICA<br><span style="color: var(--accent-amber);">2 DÍAS POR SEMANA</span></h1>
+                <div class="highlight-box">
+                    Trabaja sentadillas, zancadas y core para blindar rodillas, isquiotibiales y tobillos contra el impacto constante del asfalto.
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>@CoachRubenRamirez</span>
+                <span>05</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: STEP 4 -->
+        <div class="slide" data-slide="6">
+            <div class="slide-header">
+                <span class="brand">RUNNERS SIN EDAD</span>
+                <span class="slide-number">06/09</span>
+            </div>
+            <div class="slide-body">
+                <span class="cover-badge">Paso 04</span>
+                <h1 class="slide-title">TIRADAS LARGAS<br><span style="color: var(--accent-amber);">CON CABEZA</span></h1>
+                <p class="slide-subtitle">Suma kilómetros de forma inteligente cada fin de semana. El objetivo es terminar con energía, no arrastrándote ni lesionado.</p>
+            </div>
+            <div class="slide-footer">
+                <span>@CoachRubenRamirez</span>
+                <span>06</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: STEP 5 -->
+        <div class="slide" data-slide="7">
+            <div class="slide-header">
+                <span class="brand">RUNNERS SIN EDAD</span>
+                <span class="slide-number">07/09</span>
+            </div>
+            <div class="slide-body">
+                <span class="cover-badge">Paso 05</span>
+                <h1 class="slide-title">RESPETA LAS<br><span style="color: var(--accent-amber);">12 SEMANAS</span></h1>
+                <div class="highlight-box">
+                    Tus tendones tardan tres meses en adaptarse al esfuerzo continuo. Un programa estructurado de 12 semanas es el puente exacto hacia tu mejor marca.
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>@CoachRubenRamirez</span>
+                <span>07</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: RECAP -->
+        <div class="slide" data-slide="8">
+            <div class="slide-header">
+                <span class="brand">RUNNERS SIN EDAD</span>
+                <span class="slide-number">08/09</span>
+            </div>
+            <div class="slide-body">
+                <h1 class="slide-title" style="font-size: 58px; margin-bottom: 5px;">RESUMEN (GUARDA ESTE POST)</h1>
+                <div class="recap-list">
+                    <div class="recap-item"><div class="recap-num">1</div> Construye base aeróbica (80% suave)</div>
+                    <div class="recap-item"><div class="recap-num">2</div> Progresión gradual sin doblar de golpe</div>
+                    <div class="recap-item"><div class="recap-num">3</div> Fuerza específica 2 días por semana</div>
+                    <div class="recap-item"><div class="recap-num">4</div> Tiradas largas inteligentes</div>
+                    <div class="recap-item"><div class="recap-num">5</div> Respeta el ciclo de 12 semanas</div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>@CoachRubenRamirez</span>
+                <span>08</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: CTA -->
+        <div class="slide" data-slide="9">
+            <div class="slide-header">
+                <span class="brand">RUNNERS SIN EDAD</span>
+                <span class="slide-number">09/09</span>
+            </div>
+            <div class="slide-body" style="align-items: center; text-align: center;">
+                <h1 class="slide-title" style="font-size: 80px;">¿LISTO PARA TU<br>PRÓXIMO 21K?</h1>
+                <p class="slide-subtitle" style="max-width: 800px;">No entrenes a ciegas. Diseñamos tu programa personalizado de 12 semanas paso a paso.</p>
+                <div class="cta-btn">
+                    COMENTA "BASE"<br>Y TE ENVÍO EL PLAN
+                </div>
+            </div>
+            <div class="slide-footer" style="width: 100%;">
+                <span>@CoachRubenRamirez</span>
+                <span>Guarda y Comparte ↗</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const total_slides = 9;
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide > total_slides) currentSlide = 1;
+            if (currentSlide < 1) currentSlide = total_slides;
+            updateSlides();
+        }
+
+        function updateSlides() {
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+                if (parseInt(slide.getAttribute('data-slide')) === currentSlide) {
+                    slide.classList.add('active');
+                }
+            });
+            document.getElementById('slideCounter').innerText = `Slide ${currentSlide} de ${total_slides}`;
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === total_slides;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        updateSlides();
+    </script>
+</body>
+</html>
