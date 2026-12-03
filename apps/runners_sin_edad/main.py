@@ -500,23 +500,25 @@ def get_member_analytics(member_id: str):
 
     current_vo2 = vo2_history[-1]["vo2max"]
 
-    # Calculate 5K time in minutes and seconds
-    total_mins_5k = 25 - (current_vo2 - 35) * 0.4
-    mins_5k = int(total_mins_5k)
-    secs_5k = int(round((total_mins_5k - mins_5k) * 60))
-    if secs_5k == 60:
-        mins_5k += 1
-        secs_5k = 0
-    pred_5k = f"{mins_5k}:{secs_5k:02d} min"
+    # Calculate 5K time in hours, minutes, and seconds
+    total_seconds_5k = int(round((25 - (current_vo2 - 35) * 0.4) * 60))
+    hours_5k = total_seconds_5k // 3600
+    mins_5k = (total_seconds_5k % 3600) // 60
+    secs_5k = total_seconds_5k % 60
+    if hours_5k > 0:
+        pred_5k = f"{hours_5k}:{mins_5k:02d}:{secs_5k:02d} hrs"
+    else:
+        pred_5k = f"{mins_5k}:{secs_5k:02d} min"
 
-    # Calculate 10K time in minutes and seconds
-    total_mins_10k = 53 - (current_vo2 - 35) * 0.8
-    mins_10k = int(total_mins_10k)
-    secs_10k = int(round((total_mins_10k - mins_10k) * 60))
-    if secs_10k == 60:
-        mins_10k += 1
-        secs_10k = 0
-    pred_10k = f"{mins_10k}:{secs_10k:02d} min"
+    # Calculate 10K time in hours, minutes, and seconds
+    total_seconds_10k = int(round((53 - (current_vo2 - 35) * 0.8) * 60))
+    hours_10k = total_seconds_10k // 3600
+    mins_10k = (total_seconds_10k % 3600) // 60
+    secs_10k = total_seconds_10k % 60
+    if hours_10k > 0:
+        pred_10k = f"{hours_10k}:{mins_10k:02d}:{secs_10k:02d} hrs"
+    else:
+        pred_10k = f"{mins_10k}:{secs_10k:02d} min"
 
     return {
         "member_id": member_id,
