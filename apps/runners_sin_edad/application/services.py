@@ -1,6 +1,9 @@
 from abc import ABC, abstractmethod
 from typing import List, Optional
-from ..domain.models import Member, Workout, TrainingPhase, Metric
+try:
+    from domain.models import Member, Workout, TrainingPhase, Metric
+except ImportError:
+    from ..domain.models import Member, Workout, TrainingPhase, Metric
 
 class MemberRepository(ABC):
     """Port: Interface for member data persistence."""

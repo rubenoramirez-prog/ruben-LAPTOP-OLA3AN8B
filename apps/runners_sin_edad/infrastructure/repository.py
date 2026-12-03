@@ -3,8 +3,12 @@ import json
 import os
 from datetime import date
 from typing import List, Optional
-from ..domain.models import Member, Workout, TrainingPhase, Metric
-from ..application.services import MemberRepository
+try:
+    from domain.models import Member, Workout, TrainingPhase, Metric
+    from application.services import MemberRepository
+except ImportError:
+    from ..domain.models import Member, Workout, TrainingPhase, Metric
+    from ..application.services import MemberRepository
 
 class SQLiteMemberRepository(MemberRepository):
     """Adapter: SQLite implementation of the MemberRepository port."""

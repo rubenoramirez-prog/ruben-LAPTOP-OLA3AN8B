@@ -30,9 +30,14 @@ try:
 except ImportError as e:
     print(f"Error importing humanizer tools: {e}")
 
-from .domain.models import Member, Workout, TrainingPhase, Metric
-from .application.services import TrainingPlanService
-from .infrastructure.repository import SQLiteMemberRepository
+try:
+    from domain.models import Member, Workout, TrainingPhase, Metric
+    from application.services import TrainingPlanService
+    from infrastructure.repository import SQLiteMemberRepository
+except ImportError:
+    from .domain.models import Member, Workout, TrainingPhase, Metric
+    from .application.services import TrainingPlanService
+    from .infrastructure.repository import SQLiteMemberRepository
 
 app = FastAPI(title="Runners Sin Edad API")
 
@@ -942,7 +947,7 @@ def whatsapp_export(member_id: str):
 @app.get("/coach")
 @app.get("/coach.html")
 def serve_coach():
-    coach_path = os.path.join(PROJECT_ROOT, "apps", "runners_sin_edad", "coach.html")
+    coach_path = os.path.join(PROJECT_ROOT, "coach.html")
     if not os.path.exists(coach_path):
         raise HTTPException(status_code=404, detail="Coach panel not found")
     return FileResponse(coach_path)
@@ -950,19 +955,19 @@ def serve_coach():
 @app.get("/dashboard")
 @app.get("/dashboard.html")
 def serve_dashboard():
-    dashboard_path = os.path.join(PROJECT_ROOT, "apps", "runners_sin_edad", "dashboard.html")
+    dashboard_path = os.path.join(PROJECT_ROOT, "dashboard.html")
     if not os.path.exists(dashboard_path):
         raise HTTPException(status_code=404, detail="Dashboard not found")
     return FileResponse(dashboard_path)
 
 @app.get("/manifest.json")
 def serve_manifest():
-    p = os.path.join(PROJECT_ROOT, "apps", "runners_sin_edad", "manifest.json")
+    p = os.path.join(PROJECT_ROOT, "manifest.json")
     return FileResponse(p, media_type="application/json")
 
 @app.get("/sw.js")
 def serve_sw():
-    p = os.path.join(PROJECT_ROOT, "apps", "runners_sin_edad", "sw.js")
+    p = os.path.join(PROJECT_ROOT, "sw.js")
     return FileResponse(p, media_type="application/javascript")
 
 @app.get("/planes-entreno/{file_name}")
@@ -978,7 +983,11 @@ def serve_planes_entreno(file_name: str):
     if file_name not in allowed_files:
         raise HTTPException(status_code=404, detail="File not found")
 
-    file_path = os.path.join(PROJECT_ROOT, "PlanesEntreno", file_name)
+    repo_root = os.path.dirname(os.path.dirname(PROJECT_ROOT))
+    file_path = os.path.join(repo_root, "PlanesEntreno", file_name)
+    if not os.path.exists(file_path):
+        # Fallback to local apps/runners_sin_edad/PlanesEntreno if exists
+        file_path = os.path.join(PROJECT_ROOT, "PlanesEntreno", file_name)
     if not os.path.exists(file_path):
         raise HTTPException(status_code=404, detail="File not found")
 
