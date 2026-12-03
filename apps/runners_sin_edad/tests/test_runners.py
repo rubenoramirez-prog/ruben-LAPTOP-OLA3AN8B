@@ -2,10 +2,10 @@ import pytest
 from datetime import date, timedelta
 from fastapi.testclient import TestClient
 
-from apps.runners_sin_edad.domain.models import Member, Workout, TrainingPhase, Metric
-from apps.runners_sin_edad.application.services import TrainingPlanService
-from apps.runners_sin_edad.infrastructure.repository import SQLiteMemberRepository
-from apps.runners_sin_edad.main import app, repo
+from domain.models import Member, Workout, TrainingPhase, Metric
+from application.services import TrainingPlanService
+from infrastructure.repository import SQLiteMemberRepository
+from main import app, repo, startup_event
 
 client = TestClient(app)
 
@@ -79,6 +79,7 @@ def test_service_and_repository(tmp_path):
         service.complete_workout("missing-member", "wo-1", completed=True, rpe=5)
 
 def test_api_endpoints():
+    startup_event()
     # Root endpoint
     response = client.get("/")
     assert response.status_code == 200
