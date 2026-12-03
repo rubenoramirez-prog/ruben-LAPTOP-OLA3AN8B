@@ -1,0 +1,234 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - heading "Runners Sin Edad" [level=1] [ref=e5]
+      - paragraph [ref=e6]: Metodología A Tu Marca · Plan Personalizado
+    - generic [ref=e7]:
+      - generic [ref=e8]: lunes, 23 de noviembre de 2026
+      - generic [ref=e9]:
+        - generic [ref=e10]: "Atleta: Edith Montalvo Chavez"
+        - combobox [ref=e11] [cursor=pointer]:
+          - option "Edith Montalvo Chavez (edith-montalvo-chavez)" [selected]
+          - option "Emilio Raid Ramirez Valle (emilio-raid-ramirez-valle)"
+          - option "Israel Mendoza (israel-mendoza)"
+          - option "Renata Ramirez (renata-ramirez)"
+          - option "Ruben Omar Ramirez (ruben-omar-ramirez)"
+          - option "Ruben Demo (runner-demo)"
+  - generic [ref=e12]:
+    - generic [ref=e13]:
+      - heading "🏃 Periodización y Calendario" [level=2] [ref=e14]:
+        - generic [ref=e15]: 🏃
+        - text: Periodización y Calendario
+      - generic [ref=e16]: "Ciclo Mensual Pagado (15-14): 15 nov 2026 → 14 dic 2026"
+    - generic [ref=e17]:
+      - generic [ref=e18]: Base (Sem 1-3)
+      - generic [ref=e19]: Fuerza (Sem 4-6)
+      - generic [ref=e20]: Velocidad (Sem 7-9)
+      - generic [ref=e21]: Taper (Sem 10-12)
+    - paragraph [ref=e24]: "Fase 1: Construcción de Base Aeróbica (Semanas 1 a 3)."
+  - generic [ref=e25]:
+    - generic [ref=e27]:
+      - heading "Entrenamiento de Hoy Hoy" [level=3] [ref=e28]:
+        - generic [ref=e29]: Entrenamiento de Hoy
+        - generic [ref=e30]: Hoy
+      - generic [ref=e31]:
+        - generic [ref=e32]:
+          - paragraph [ref=e33]: "Caminata inclinada (Sin impacto): 5 min caminata plana ($5.0 km/h$) + 25 min caminata vigorosa ($5.2 km/h$ con inclinación $2.5% - 3.0%$ para activar glúteo sin impactar rodilla) + 5 min enfriamiento"
+          - generic [ref=e34]:
+            - generic [ref=e35]: "RPE Objetivo: 4"
+            - generic [ref=e36]: Pendiente
+        - generic [ref=e37]:
+          - generic [ref=e38]:
+            - checkbox "✅ Entrenamiento realizado" [ref=e39] [cursor=pointer]
+            - generic [ref=e40] [cursor=pointer]: ✅ Entrenamiento realizado
+          - generic [ref=e41]:
+            - spinbutton "RPE Real (1-10)" [ref=e42]
+            - textbox "Notas breves (opcional)" [ref=e43]
+            - button "Registrar Sesión" [ref=e44] [cursor=pointer]
+    - generic [ref=e46]:
+      - heading "Métricas y Avances" [level=3] [ref=e47]
+      - paragraph [ref=e49]: No hay métricas registradas aún.
+      - paragraph [ref=e51]: Progreso de Sesiones (Semanas 1 a 14)
+  - generic [ref=e54]:
+    - generic [ref=e55]:
+      - generic [ref=e56]:
+        - heading "Analítica Fisiológica & Asistente IA" [level=2] [ref=e57]
+        - paragraph [ref=e58]: Monitoreo de VO2max, estado de fatiga y recomendaciones automáticas de entrenamiento
+      - button "🤖 Generar Feedback Semanal IA" [ref=e59] [cursor=pointer]
+    - generic [ref=e60]:
+      - heading "Evolución de VO2max & Prueba de Cooper" [level=3] [ref=e62]
+      - generic [ref=e65]:
+        - heading "Estado de Carga y Fatiga" [level=3] [ref=e66]
+        - generic [ref=e67]:
+          - text: •
+          - strong [ref=e68]: "Estado de Carga:"
+          - text: "Alerta: Baja adherencia al plan•"
+          - strong [ref=e69]: "Adherencia:"
+          - text: 0%
+        - heading "Predicciones de Carrera (IA)" [level=3] [ref=e70]
+        - generic [ref=e71]:
+          - generic [ref=e72]:
+            - generic [ref=e73]: Pronóstico 5K
+            - text: 21.8 mins
+          - generic [ref=e74]:
+            - generic [ref=e75]: Pronóstico 10K
+            - text: 46.6 mins
+  - generic [ref=e76]:
+    - generic [ref=e78]:
+      - heading "3. Calendario Semanal en Curso" [level=2] [ref=e79]
+      - paragraph [ref=e80]: Sesiones programadas de lunes a domingo para la semana actual de entrenamiento (Metodología A Tu Marca)
+    - generic [ref=e82]:
+      - generic [ref=e83]:
+        - generic [ref=e84]:
+          - heading "Semana 1 en Curso — Sesiones de Lunes a Domingo" [level=4] [ref=e85]
+          - paragraph [ref=e86]: Del 23 nov al 29 nov (Metodología A Tu Marca)
+        - generic [ref=e87]: Semana 1 / 14
+      - table [ref=e89]:
+        - rowgroup [ref=e90]:
+          - row [ref=e91]:
+            - columnheader "Día / Fecha" [ref=e92]
+            - columnheader "Sesión / Detalle" [ref=e93]
+            - columnheader "Objetivo RPE" [ref=e94]
+            - columnheader "Estado" [ref=e95]
+        - rowgroup [ref=e96]:
+          - row [ref=e97]:
+            - cell "Lunes 23/11" [ref=e98]
+            - 'cell "Intervalos CaCo + Fuerza: 6 min caminata ($5.0 km/h$, inc. $1%$) + 7 x (1 min trote suave a $7.2 km/h$ / 2 min caminata a $5.0 km/h$, inc. $1%$) + 5 min enfriamiento + Rutina 1 de gimnasio (18 min)" [ref=e99]'
+            - cell "5" [ref=e100]
+            - cell "Pendiente" [ref=e101]:
+              - generic [ref=e102] [cursor=pointer]:
+                - checkbox "Pendiente" [ref=e103]
+                - generic [ref=e104]: Pendiente
+          - row [ref=e105]:
+            - cell "Martes 24/11" [ref=e106]
+            - 'cell "Caminata inclinada (Sin impacto): 5 min caminata plana ($5.0 km/h$) + 25 min caminata vigorosa ($5.2 km/h$ con inclinación $2.5% - 3.0%$ para activar glúteo sin impactar rodilla) + 5 min enfriamiento" [ref=e107]'
+            - cell "4" [ref=e108]
+            - cell "Pendiente" [ref=e109]:
+              - generic [ref=e110] [cursor=pointer]:
+                - checkbox "Pendiente" [ref=e111]
+                - generic [ref=e112]: Pendiente
+          - row [ref=e113]:
+            - cell "Miércoles 25/11" [ref=e114]
+            - 'cell "Intervalos CaCo + Fuerza: 6 min caminata ($5.0 km/h$, inc. $1%$) + 8 x (1 min trote suave a $7.2 km/h$ / 2 min caminata a $5.0 km/h$, inc. $1%$) + 5 min enfriamiento + Rutina 2 de gimnasio (18 min)" [ref=e115]'
+            - cell "5" [ref=e116]
+            - cell "Pendiente" [ref=e117]:
+              - generic [ref=e118] [cursor=pointer]:
+                - checkbox "Pendiente" [ref=e119]
+                - generic [ref=e120]: Pendiente
+          - row [ref=e121]:
+            - cell "Jueves 26/11" [ref=e122]
+            - 'cell "Intervalos suaves de base: 6 min caminata ($5.0 km/h$) + 6 x (1.5 min trote suave a $7.2 km/h$ / 2 min caminata a $5.0 km/h$, inc. $1%$) + 5 min enfriamiento" [ref=e123]'
+            - cell "5" [ref=e124]
+            - cell "Pendiente" [ref=e125]:
+              - generic [ref=e126] [cursor=pointer]:
+                - checkbox "Pendiente" [ref=e127]
+                - generic [ref=e128]: Pendiente
+          - row [ref=e129]:
+            - cell "Viernes 27/11" [ref=e130]
+            - 'cell "Descanso total: Recuperación completa de tejidos y tendón rotuliano" [ref=e131]'
+            - cell "1" [ref=e132]
+            - cell "Pendiente" [ref=e133]:
+              - generic [ref=e134] [cursor=pointer]:
+                - checkbox "Pendiente" [ref=e135]
+                - generic [ref=e136]: Pendiente
+    - generic [ref=e137]:
+      - button "Mes 1" [ref=e138] [cursor=pointer]
+      - button "Mes 2" [ref=e139] [cursor=pointer]
+      - button "Mes 3" [ref=e140] [cursor=pointer]
+  - generic [ref=e141]:
+    - heading "Guía Metodológica · Los 8 Puntos Clave" [level=2] [ref=e142]
+    - paragraph [ref=e143]: Fundamentos del plan oficial de 12 semanas (Metodología A Tu Marca)
+    - generic [ref=e144]:
+      - generic [ref=e145]:
+        - strong [ref=e146]: 1. Tu Punto de Partida
+        - paragraph [ref=e147]:
+          - strong [ref=e148]: "Semana 3: Progresión de bloques de trote"
+          - strong [ref=e149]: "Semana 4: Alargando el tiempo continuo"
+          - strong [ref=e150]: "Semana 5: Transición al trote continuo"
+          - strong [ref=e151]: "Semana 6: Descarga y Prueba de control de 15 minutos"
+          - text: "#"
+      - generic [ref=e152]:
+        - strong [ref=e153]: 2. Cómo Vas a Entrenar
+        - paragraph [ref=e154]:
+          - strong [ref=e155]: "Semana 7: Consolidando la carrera continua"
+          - strong [ref=e156]: "Semana 8: Alargamiento de bloques continuos"
+          - strong [ref=e157]: "Semana 9: Pico de resistencia media"
+          - strong [ref=e158]: "Semana 10: Descarga y Test de control de 25 minutos"
+          - text: "#"
+      - generic [ref=e159]:
+        - strong [ref=e160]: 3. Calendario Semanal
+        - paragraph [ref=e161]:
+          - emphasis [ref=e162]: Plan mostrado en la sección anterior
+    - generic [ref=e164]:
+      - strong [ref=e165]: 4. Fuerza y movilidad
+      - generic [ref=e166]:
+        - paragraph [ref=e167]:
+          - text: Aprovechando tu acceso a
+          - strong [ref=e168]: gimnasio completo
+          - text: ", realiza estas rutinas dos veces por semana (lunes y jueves) al terminar tus sesiones de caminadora (descansa 45-60 segundos entre series). Están diseñadas específicamente para fortalecer y blindar el"
+          - strong [ref=e169]: tendón rotuliano
+          - text: ", estabilizar la cadera y proteger tus rodillas ante los 81 kg de carga corporal. *Regla de oro:* Durante cualquier ejercicio de pierna, la molestia en la rodilla nunca debe superar un 3/10."
+        - generic [ref=e170]:
+          - generic [ref=e171]: "Rutina 1: Blindaje del Tendón Rotuliano y Piernas (Lunes)"
+          - list [ref=e172]:
+            - listitem [ref=e173]:
+              - strong [ref=e174]: "Sentadilla isométrica en pared (Wall Sit):"
+              - text: 3 series de 30 a 40 segundos (espalda apoyada en la pared, rodillas flexionadas entre 60° y 80° sin dolor; fortalece y desinflama el tendón rotuliano).
+            - listitem [ref=e175]:
+              - strong [ref=e176]: "Extensión de pierna en máquina (Enfoque excéntrico controlado):"
+              - text: 3 series de 10 repeticiones con peso ligero-moderado (sube el peso en 1 segundo con ambas piernas y
+              - strong [ref=e177]: baja muy lento en 4 segundos
+              - text: ; este movimiento repara las fibras del tendón).
+            - listitem [ref=e178]:
+              - strong [ref=e179]: "Prensa de pierna (Leg Press) con pies altos:"
+              - text: 3 series de 12 repeticiones (coloca los pies un poco más arriba en la plataforma para activar más el glúteo y quitar presión directa a la rótula).
+            - listitem [ref=e180]:
+              - strong [ref=e181]: "Elevación de talones de pie en escalón o máquina (pantorrillas):"
+              - text: 3 series de 15 repeticiones (sube en 1 seg, baja lento en 3 seg).
+          - generic [ref=e182]:
+            - generic [ref=e183]: "Rutina 2: Estabilidad de Cadera, Glúteo y Core (Jueves)"
+            - list [ref=e184]:
+              - listitem [ref=e185]:
+                - strong [ref=e186]: "Abducción de cadera en máquina (o patada de glúteo en polea):"
+                - text: 3 series de 12-15 repeticiones por lado (fortalece el glúteo medio para evitar que la rodilla se meta hacia adentro al correr).
+              - listitem [ref=e187]:
+                - strong [ref=e188]: "Puente de glúteo en el piso (o Hip Thrust ligero):"
+                - text: 3 series de 15 repeticiones (aprieta glúteos arriba por 2 segundos).
+              - listitem [ref=e189]:
+                - strong [ref=e190]: "Plancha frontal sobre antebrazos:"
+                - text: 3 series de 25 a 35 segundos (abdomen firme, espalda recta y cadera alineada).
+              - listitem [ref=e191]:
+                - strong [ref=e192]: "Bird-Dog (perro de caza en cuatro puntos) + Movilidad:"
+                - text: 3 series de 8 repeticiones por lado + 3 minutos de movilidad suave de cadera y tobillos.
+        - generic [ref=e193]:
+          - strong [ref=e194]: 5. Hidratación, sueño y alimentación general
+          - list [ref=e196]:
+            - listitem [ref=e197]: Mantén una hidratación constante con agua natural durante todo el día, llevando siempre tu botella al gimnasio (en interiores la sudoración suele ser mayor por falta de viento).
+            - listitem [ref=e198]: Procura dormir entre 7 y 9 horas cada noche; el descanso nocturno es fundamental para que el tendón rotuliano y los músculos reparen los micro-impactos.
+            - listitem [ref=e199]: Realiza una comida ligera rica en carbohidratos fáciles de digerir (como una fruta, avena o un pan tostado) entre 60 y 90 minutos antes de entrenar.
+            - listitem [ref=e200]: Evita comidas muy grasosas, irritantes o pesadas justo antes de subirte a la caminadora para prevenir reflujo o pesadez estomacal.
+            - listitem [ref=e201]: Incluye alimentos naturales y variados en tus comidas principales (frutas, verduras, cereales integrales y fuentes de proteína magra) para favorecer la recuperación muscular.
+        - generic [ref=e202]:
+          - strong [ref=e203]: "6. Señales de alto: cuándo parar y consultar"
+          - generic [ref=e204]:
+            - paragraph [ref=e205]: "Detén de inmediato tu entrenamiento y acude a valoración con un médico o fisioterapeuta si presentas cualquiera de estas señales:"
+            - list [ref=e206]:
+              - listitem [ref=e207]: Dolor agudo, punzante o que aumente progresivamente (por encima de 3/10) debajo de la rótula o en cualquier articulación.
+              - listitem [ref=e208]: Inflamación visible, calor local en la rodilla o rigidez que te haga cojear al bajar de la caminadora.
+              - listitem [ref=e209]: Mareos, sensación de desmayo o visión nublada durante o después del esfuerzo.
+              - listitem [ref=e210]: Dolor, opresión o pinchazos en el pecho, o falta de aire anormal que no mejora al caminar.
+              - listitem [ref=e211]: Cualquier molestia en la rodilla o pierna que persista o empeore después de 48 horas de reposo.
+        - generic [ref=e212]:
+          - strong [ref=e213]: 7. Día de carrera o prueba final
+          - paragraph [ref=e215]:
+            - text: El sábado de la Semana 14 realizarás tu
+            - strong [ref=e216]: Prueba Final de 5K
+            - text: "en caminadora (manteniendo la inclinación base del $1.0%$) o en una ruta exterior plana. Haz tu calentamiento completo de 8 minutos caminando a paso vivo ($5.0 - 5.5 km/h$) y haciendo movilidad articular; nunca arranques corriendo rápido desde el primer minuto. Tu estrategia será la paciencia: durante los primeros 10 minutos (primeros $1.2 - 1.5 km$) mantén un paso conservador de $7.5 - 7.7 km/h$ para controlar tu respiración y calentar bien el tendón rotuliano. En la parte media estabiliza tu ritmo en $7.8 - 8.2 km/h$ (esfuerzo 7, donde puedes decir frases cortas), y solo si en el último kilómetro te sientes fuerte y sin molestias en la rodilla, sube gradualmente a $8.4 - 8.6 km/h$ hasta completar los 5.0 km. Evita estrenar tenis o calcetines ese día."
+        - generic [ref=e217]:
+          - strong [ref=e218]: 8. Tu siguiente paso
+          - generic [ref=e219]:
+            - paragraph [ref=e220]:
+              - text: Al terminar estas 14 semanas y completar tus
+              - strong [ref=e221]: 5K
+              - text: ", tómate de 4 a 5 días de descarga con caminatas suaves y estiramientos para celebrar tu logro y permitir que tus tendones y músculos asimilen todo el trabajo. Posteriormente, evaluaremos cómo respondió tu rodilla y cómo te sentiste en la prueba final para definir tu siguiente ciclo: ya sea buscar mejorar gradualmente tu marca de tiempo en los 5K o iniciar una progresión segura hacia tus primeros 8K o 10K."
+            - paragraph [ref=e222]: "Nota final: \"Este plan es una guía general de entrenamiento y no sustituye la valoración de un profesional de la salud. Detente ante cualquier síntoma preocupante.\""

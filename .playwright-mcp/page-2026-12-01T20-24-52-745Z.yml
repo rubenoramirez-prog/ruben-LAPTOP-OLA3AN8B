@@ -1,0 +1,245 @@
+- generic [active] [ref=f4e1]:
+  - generic [ref=f4e2]:
+    - banner [ref=f4e3]:
+      - generic [ref=f4e4]:
+        - heading "Runners Sin Edad" [level=1] [ref=f4e5]
+        - paragraph [ref=f4e6]: Metodología A Tu Marca · Plan Personalizado
+      - generic [ref=f4e7]:
+        - generic [ref=f4e8]: martes, 1 de diciembre de 2026
+        - generic [ref=f4e9]: "Atleta: TEST Ruben Omar"
+    - generic [ref=f4e10]:
+      - generic [ref=f4e11]:
+        - heading "🏃 Periodización y Calendario" [level=2] [ref=f4e12]:
+          - generic [ref=f4e13]: 🏃
+          - text: Periodización y Calendario
+        - generic [ref=f4e14]: "Ciclo Mensual Pagado (15-14): 15 nov 2026 → 14 dic 2026"
+      - generic [ref=f4e15]:
+        - generic [ref=f4e16]: Base (Sem 1-3)
+        - generic [ref=f4e17]: Fuerza (Sem 4-6)
+        - generic [ref=f4e18]: Velocidad (Sem 7-9)
+        - generic [ref=f4e19]: Taper (Sem 10-12)
+      - paragraph [ref=f4e22]: "Fase 1: Construcción de Base Aeróbica (Semanas 1 a 3)."
+    - generic [ref=f4e23]:
+      - generic [ref=f4e25]:
+        - heading "Entrenamiento de Hoy Hoy" [level=3] [ref=f4e26]:
+          - generic [ref=f4e27]: Entrenamiento de Hoy
+          - generic [ref=f4e28]: Hoy
+        - generic [ref=f4e29]:
+          - generic [ref=f4e30]:
+            - paragraph [ref=f4e31]: "Pista: Series medias: 10 min calentamiento + 4 rectas de 80m + 6 x (600m a ritmo 4:50-5:00/km / 2 min recuperación suave) + 8 min enfriamiento"
+            - generic [ref=f4e32]:
+              - generic [ref=f4e33]: "RPE Objetivo: 7"
+              - generic [ref=f4e34]: Pendiente
+          - generic [ref=f4e35]:
+            - generic [ref=f4e36]:
+              - checkbox "✅ Entrenamiento realizado" [ref=f4e37] [cursor=pointer]
+              - generic [ref=f4e38] [cursor=pointer]: ✅ Entrenamiento realizado
+            - generic [ref=f4e39]:
+              - spinbutton "RPE Real (1-10)" [ref=f4e40]
+              - textbox "Notas breves (opcional)" [ref=f4e41]
+              - button "Registrar Sesión" [ref=f4e42] [cursor=pointer]
+      - generic [ref=f4e44]:
+        - heading "Métricas y Avances" [level=3] [ref=f4e45]
+        - paragraph [ref=f4e47]: No hay métricas registradas aún.
+        - paragraph [ref=f4e49]: Progreso de Sesiones (Semanas 1 a 12)
+    - generic [ref=f4e52]:
+      - generic [ref=f4e53]:
+        - generic [ref=f4e54]:
+          - heading "Analítica Fisiológica & Asistente IA" [level=2] [ref=f4e55]
+          - paragraph [ref=f4e56]: Monitoreo de VO2max, estado de fatiga y recomendaciones automáticas de entrenamiento
+        - button "🤖 Generar Feedback Semanal IA" [ref=f4e57] [cursor=pointer]
+      - generic [ref=f4e58]:
+        - heading "Evolución de VO2max & Prueba de Cooper" [level=3] [ref=f4e60]
+        - generic [ref=f4e63]:
+          - heading "Estado de Carga y Fatiga" [level=3] [ref=f4e64]
+          - generic [ref=f4e65]:
+            - text: •
+            - strong [ref=f4e66]: "Estado de Carga:"
+            - text: "Alerta: Baja adherencia al plan•"
+            - strong [ref=f4e67]: "Adherencia:"
+            - text: 3%
+          - heading "Predicciones de Carrera (IA)" [level=3] [ref=f4e68]
+          - generic [ref=f4e69]:
+            - generic [ref=f4e70]:
+              - generic [ref=f4e71]: Pronóstico 5K
+              - text: 21.8 mins
+            - generic [ref=f4e72]:
+              - generic [ref=f4e73]: Pronóstico 10K
+              - text: 46.6 mins
+    - generic [ref=f4e74]:
+      - generic [ref=f4e76]:
+        - heading "3. Calendario Semanal en Curso" [level=2] [ref=f4e77]
+        - paragraph [ref=f4e78]: Sesiones programadas de lunes a domingo para la semana actual de entrenamiento (Metodología A Tu Marca)
+      - generic [ref=f4e80]:
+        - generic [ref=f4e81]:
+          - generic [ref=f4e82]:
+            - heading "Semana 2 en Curso — Sesiones de Lunes a Domingo" [level=4] [ref=f4e83]
+            - paragraph [ref=f4e84]: Del 30 nov al 6 dic (Metodología A Tu Marca)
+          - generic [ref=f4e85]: Semana 2 / 12
+        - table [ref=f4e87]:
+          - rowgroup [ref=f4e88]:
+            - row [ref=f4e89]:
+              - columnheader "Día / Fecha" [ref=f4e90]
+              - columnheader "Sesión / Detalle" [ref=f4e91]
+              - columnheader "Objetivo RPE" [ref=f4e92]
+              - columnheader "Estado" [ref=f4e93]
+          - rowgroup [ref=f4e94]:
+            - row [ref=f4e95]:
+              - cell "Lunes 30/11" [ref=f4e96]
+              - 'cell "Descanso total: Recuperación muscular sin impacto" [ref=f4e97]'
+              - cell "1" [ref=f4e98]
+              - cell "Pendiente" [ref=f4e99]:
+                - generic [ref=f4e100] [cursor=pointer]:
+                  - checkbox "Pendiente" [ref=f4e101]
+                  - generic [ref=f4e102]: Pendiente
+            - row [ref=f4e103]:
+              - cell "Martes 1/12" [ref=f4e104]
+              - 'cell "Pista: Series medias: 10 min calentamiento + 4 rectas de 80m + 6 x (600m a ritmo 4:50-5:00/km / 2 min recuperación suave) + 8 min enfriamiento" [ref=f4e105]'
+              - cell "7" [ref=f4e106]
+              - cell "Pendiente" [ref=f4e107]:
+                - generic [ref=f4e108] [cursor=pointer]:
+                  - checkbox "Pendiente" [ref=f4e109]
+                  - generic [ref=f4e110]: Pendiente
+            - row [ref=f4e111]:
+              - cell "Miércoles 2/12" [ref=f4e112]
+              - 'cell "Descanso total: Recuperación muscular sin impacto" [ref=f4e113]'
+              - cell "1" [ref=f4e114]
+              - cell "Pendiente" [ref=f4e115]:
+                - generic [ref=f4e116] [cursor=pointer]:
+                  - checkbox "Pendiente" [ref=f4e117]
+                  - generic [ref=f4e118]: Pendiente
+            - row [ref=f4e119]:
+              - cell "Jueves 3/12" [ref=f4e120]
+              - 'cell "Rodaje controlado + Fuerza: 8 min calentamiento + 35 min trote cómodo + 5 min enfriamiento + Rutina 2 de gimnasio (25 min)" [ref=f4e121]'
+              - cell "6" [ref=f4e122]
+              - cell "Pendiente" [ref=f4e123]:
+                - generic [ref=f4e124] [cursor=pointer]:
+                  - checkbox "Pendiente" [ref=f4e125]
+                  - generic [ref=f4e126]: Pendiente
+            - row [ref=f4e127]:
+              - cell "Viernes 4/12" [ref=f4e128]
+              - 'cell "Tirada larga (Fondo base): 8 min calentamiento + 60 min trote continuo suave (aprox. 10 km) + 5 min enfriamiento" [ref=f4e129]'
+              - cell "5" [ref=f4e130]
+              - cell "Pendiente" [ref=f4e131]:
+                - generic [ref=f4e132] [cursor=pointer]:
+                  - checkbox "Pendiente" [ref=f4e133]
+                  - generic [ref=f4e134]: Pendiente
+            - row [ref=f4e135]:
+              - cell "Domingo 6/12" [ref=f4e136]
+              - 'cell "Rodaje aeróbico + Fuerza: 8 min calentamiento + 40 min trote suave continuo + 5 min enfriamiento + Rutina 1 de gimnasio (25 min)" [ref=f4e137]'
+              - cell "5" [ref=f4e138]
+              - cell "Pendiente" [ref=f4e139]:
+                - generic [ref=f4e140] [cursor=pointer]:
+                  - checkbox "Pendiente" [ref=f4e141]
+                  - generic [ref=f4e142]: Pendiente
+    - generic [ref=f4e143]:
+      - heading "Guía Metodológica · Los 8 Puntos Clave" [level=2] [ref=f4e144]
+      - paragraph [ref=f4e145]: Fundamentos del plan oficial de 12 semanas (Metodología A Tu Marca)
+      - generic [ref=f4e146]:
+        - generic [ref=f4e147]:
+          - strong [ref=f4e148]: 1. Tu Punto de Partida
+          - paragraph [ref=f4e149]:
+            - text: Eres un corredor
+            - strong [ref=f4e150]: NIVEL 3 (Intermedio)
+            - text: con una excelente base de velocidad (23:05 en 5 km, ritmo de 4:37 min/km) y enfoque en conquistar tu meta de
+            - strong [ref=f4e151]: 21K
+            - text: el 25 de febrero bajo la periodización de Coach Ruben Ramírez. *Supuestos:* Entrenando en Pachuca (altitud) por las tardes en pista y contando con gimnasio completo, enfocaremos estas 12 semanas en desarrollar la resistencia aeróbica específica y el blindaje articular (clave para tus 97 kg), adaptándonos a tus 4 días disponibles y a sesiones de 60 a 90 minutos.
+        - generic [ref=f4e152]:
+          - strong [ref=f4e153]: 2. Cómo Vas a Entrenar
+          - paragraph [ref=f4e154]:
+            - text: Nos guiaremos por tus sensaciones usando una escala de esfuerzo del 1 al 10 combinada con ritmos orientativos (como referencia, no obligación) derivados de tu marca de 5K. En los rodajes suaves y fondos largos el esfuerzo será de
+            - strong [ref=f4e155]: 5 a 6
+            - text: (ritmo aprox. 5:55 - 6:20 min/km), donde debes pasar la "prueba del habla" (poder decir una frase completa sin ahogarte). En los días de series en pista o ritmo controlado (Tempo), el esfuerzo subirá a
+            - strong [ref=f4e156]: 7 - 8
+            - text: (ritmo aprox. 4:45 - 5:20 min/km), donde solo podrás decir palabras cortas.
+        - generic [ref=f4e157]:
+          - strong [ref=f4e158]: 3. Calendario Semanal
+          - paragraph [ref=f4e159]:
+            - emphasis [ref=f4e160]: Plan mostrado en la sección anterior
+      - generic [ref=f4e162]:
+        - strong [ref=f4e163]: 4. Fuerza y movilidad
+        - generic [ref=f4e164]:
+          - paragraph [ref=f4e165]:
+            - text: Aprovechando tu acceso a
+            - strong [ref=f4e166]: gimnasio completo
+            - text: ", realiza estas rutinas dos veces por semana (lunes y viernes) al terminar tus sesiones de carrera. Con tus 97 kg y 185 cm, este trabajo es tu \"blindaje articular\" para proteger rodillas, tobillos y espalda baja ante el impacto acumulado del medio maratón. Descansa 60 segundos entre series."
+          - generic [ref=f4e167]:
+            - generic [ref=f4e168]: "Rutina 1: Tren inferior y blindaje articular (Lunes)"
+            - list [ref=f4e169]:
+              - listitem [ref=f4e170]:
+                - strong [ref=f4e171]: "Prensa de pierna o Sentadilla en máquina/barra (controlada):"
+                - text: 3 series de 10-12 repeticiones (enfócate en bajar lento en 3 segundos y subir firme).
+              - listitem [ref=f4e172]:
+                - strong [ref=f4e173]: "Peso muerto rumano con barra o mancuernas:"
+                - text: 3 series de 10 repeticiones (fortalece isquiotibiales y glúteos para dar potencia a la zancada).
+              - listitem [ref=f4e174]:
+                - strong [ref=f4e175]: "Sentadilla isométrica en pared (Wall Sit):"
+                - text: 3 series de 40 segundos (excelente para blindar el tendón rotuliano).
+              - listitem [ref=f4e176]:
+                - strong [ref=f4e177]: "Elevación de talones de pie en máquina o escalón (pantorrillas):"
+                - text: 3 series de 15 repeticiones (sube en 1 seg, baja lento en 3 seg).
+            - generic [ref=f4e178]:
+              - generic [ref=f4e179]: "Rutina 2: Core, estabilidad de cadera y postura (Viernes)"
+              - list [ref=f4e180]:
+                - listitem [ref=f4e181]:
+                  - strong [ref=f4e182]: "Remo sentado en polea o jalón al pecho:"
+                  - text: 3 series de 12 repeticiones (mantiene la espalda erguida cuando aparece la fatiga después del km 15).
+                - listitem [ref=f4e183]:
+                  - strong [ref=f4e184]: "Abducción de cadera en máquina o patada de glúteo:"
+                  - text: 3 series de 12 repeticiones por lado (evita que la cadera caiga en cada pisada).
+                - listitem [ref=f4e185]:
+                  - strong [ref=f4e186]: "Plancha frontal sobre antebrazos:"
+                  - text: 3 series de 35 a 45 segundos (abdomen firme, sin hundir la cadera).
+                - listitem [ref=f4e187]:
+                  - strong [ref=f4e188]: "Press Pallof en polea (core anti-rotacional):"
+                  - text: 3 series de 10 repeticiones por lado + 3 minutos de movilidad de cadera y tobillos.
+          - generic [ref=f4e189]:
+            - strong [ref=f4e190]: 5. Hidratación, sueño y alimentación general
+            - list [ref=f4e192]:
+              - listitem [ref=f4e193]: Mantén una hidratación constante con agua natural durante todo el día, especialmente entrenando por la tarde en altitud.
+              - listitem [ref=f4e194]: En las tiradas largas mayores a 75 minutos (a partir de la Semana 7), practica tu estrategia de hidratación y reposición energética cada 40-45 minutos para acostumbrar a tu estómago antes del 25 de febrero.
+              - listitem [ref=f4e195]: Duerme entre 7 y 9 horas diarias; el descanso nocturno es donde ocurre la reparación muscular y articular tras combinar pista y gimnasio.
+              - listitem [ref=f4e196]: Realiza una comida ligera rica en carbohidratos complejos (avena, arroz, pan integral o fruta) unos 90 minutos antes de entrenar por la tarde.
+              - listitem [ref=f4e197]: Prioriza fuentes de proteína magra (pollo, pescado, huevo, legumbres) después de tus sesiones de fuerza y tiradas largas para optimizar la recuperación.
+          - generic [ref=f4e198]:
+            - strong [ref=f4e199]: "6. Señales de alto: cuándo parar y consultar"
+            - generic [ref=f4e200]:
+              - paragraph [ref=f4e201]: "Detén de inmediato tu entrenamiento y busca valoración médica si presentas cualquiera de estas señales:"
+              - list [ref=f4e202]:
+                - listitem [ref=f4e203]: Dolor agudo o punzante en rodillas, tendón de Aquiles, espinillas o cadera.
+                - listitem [ref=f4e204]: Mareos, aturdimiento o visión borrosa durante o después de las series en pista.
+                - listitem [ref=f4e205]: Dolor, presión o sensación de opresión en el pecho.
+                - listitem [ref=f4e206]: Falta de aire anormal que no se recupera al bajar a caminata.
+                - listitem [ref=f4e207]: Cualquier molestia articular o muscular que altere tu forma de pisar o que persista por más de 48 horas.
+          - generic [ref=f4e208]:
+            - strong [ref=f4e209]: 7. Día de carrera o prueba final
+            - paragraph [ref=f4e211]:
+              - text: Para tu carrera de
+              - strong [ref=f4e212]: 21K el 25 de febrero
+              - text: ", realiza tu calentamiento completo de 10 minutos con caminata rápida y movilidad articular (sin gastar energía corriendo de más antes del disparo). Tu estrategia clave será controlar el ego al inicio: sal a un ritmo conservador durante los primeros 5 kilómetros (alrededor de 5:45 - 5:55 min/km) para regular tu respiración y pulsaciones. Del kilómetro 6 al 16 estabiliza tu paso objetivo cómodo (5:25 - 5:35 min/km) manteniendo la postura erguida, y solo si en los últimos 5 kilómetros te sientes fuerte, acelera de forma progresiva hasta cruzar la meta. No estrenes tenis, calcetines ni alimentos ese día."
+          - generic [ref=f4e213]:
+            - strong [ref=f4e214]: 8. Tu siguiente paso
+            - generic [ref=f4e215]:
+              - paragraph [ref=f4e216]:
+                - text: Al terminar las 12 semanas y cruzar la meta de tus
+                - strong [ref=f4e217]: 21K
+                - text: ", tómate de 4 a 5 días de descarga total o caminatas muy suaves para permitir que tus tendones y articulaciones se recuperen por completo del impacto de la competencia. Posteriormente, analizaremos tus sensaciones, parciales y recuperación para definir tu siguiente ciclo: ya sea buscar mejorar tu marca personal en Medio Maratón o iniciar un bloque específico de velocidad en pista para bajar tu tiempo en 5K y 10K."
+              - paragraph [ref=f4e218]: "---"
+              - paragraph [ref=f4e219]: "Nota final: \"Este plan es una guía general de entrenamiento y no sustituye la valoración de un profesional de la salud. Detente ante cualquier síntoma preocupante.\""
+  - navigation "Navegación móvil" [ref=f4e220]:
+    - link "🏃 Hoy" [ref=f4e221] [cursor=pointer]:
+      - /url: "#workout-card"
+      - generic [ref=f4e222]: 🏃
+      - generic [ref=f4e223]: Hoy
+    - link "📅 Calendario" [ref=f4e224] [cursor=pointer]:
+      - /url: "#view-week-container"
+      - generic [ref=f4e225]: 📅
+      - generic [ref=f4e226]: Calendario
+    - link "🤖 IA Coach" [ref=f4e227] [cursor=pointer]:
+      - /url: "#ai-feedback-container"
+      - generic [ref=f4e228]: 🤖
+      - generic [ref=f4e229]: IA Coach
+    - link "📖 Guía" [ref=f4e230] [cursor=pointer]:
+      - /url: "#dynamic-methodology-content"
+      - generic [ref=f4e231]: 📖
+      - generic [ref=f4e232]: Guía

@@ -1,0 +1,18 @@
+{
+  "match": "r2-m01",
+  "scores": {
+    "a002": {"correctness": 7, "completeness": 7, "specificity": 8, "robustness": 6, "clarity": 9, "fatal": false},
+    "a014": {"correctness": 9, "completeness": 10, "specificity": 9, "robustness": 10, "clarity": 9, "fatal": false}
+  },
+  "winner": "a014",
+  "reason": "a014 successfully incorporated all attacked improvements including flag defaults and precedence, while a002 incorrectly conceded a valid task requirement (--wave W) and dropped it.",
+  "survived": [
+    "omission of flag defaults",
+    "absence of flag precedence rules",
+    "vague judge scoring mechanics"
+  ],
+  "standing": {
+    "a002": ["omission of --wave W flag required by task"],
+    "a014": []
+  }
+}

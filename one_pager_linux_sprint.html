@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One-Pager Técnico — Linux Reliability & Automation Sprint</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, .font-heading { font-family: 'Oswald', sans-serif; letter-spacing: 0.5px; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0f19; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; color: black !important; }
+    }
+  </style>
+</head>
+<body class="bg-[#0b0f19] text-slate-200 min-h-full flex flex-col antialiased selection:bg-cyan-500 selection:text-white">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-gradient-to-r from-blue-950 via-slate-900 to-cyan-950 border-b border-cyan-900/30 py-2 px-4 text-xs font-mono text-center text-cyan-300 no-print flex items-center justify-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+    <span>DISPONIBILIDAD INMEDIATA: SPRINT TÉCNICO DE 48 HORAS • ALCANCE FIJO DE HASTA 10 HOSTS • $1,500 USD</span>
+  </div>
+
+  <!-- Executive Header -->
+  <header class="border-b border-slate-800/80 bg-slate-900/90 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">L3 Enterprise Practice</span>
+          <span class="text-xs text-slate-400 font-mono">RHEL / Rocky / Cloud Híbrida / Ansible</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">Linux Reliability & Automation Sprint</h1>
+      </div>
+      <div class="flex items-center gap-3 no-print">
+        <button onclick="window.print()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Exportar PDF / Imprimir
+        </button>
+        <a href="#contacto" class="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold shadow-lg shadow-cyan-600/25 transition cursor-pointer flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Reservar Sprint ($1,500 USD)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full space-y-10">
+
+    <!-- Value Proposition Hero Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Left Column: Core Spec (7 cols) -->
+      <div class="lg:col-span-7 bg-slate-900/80 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-64 h-64 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-4">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            SLA de Entrega: 48 Horas Garantizadas
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+            Diagnóstico de Confiabilidad, Mitigación de Riesgos y Automatización con Ansible
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base mt-4 leading-relaxed">
+            Intervención técnica de alta especialidad diseñada para CTOs, Directores de TI y líderes de DevOps. Evaluamos la postura real de seguridad y estabilidad de tu infraestructura de servidores Linux sin fricción operativa y sin alterar producción.
+          </p>
+
+          <!-- Key Guarantees Badges -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
+            <div class="bg-slate-950/70 border border-slate-800 p-3 rounded-xl text-center">
+              <div class="text-cyan-400 font-bold text-lg font-heading">0% DOWNTIME</div>
+              <div class="text-slate-400 text-xs">Cero cambios en producción sin autorización explícita</div>
+            </div>
+            <div class="bg-slate-950/70 border border-slate-800 p-3 rounded-xl text-center">
+              <div class="text-emerald-400 font-bold text-lg font-heading">HASTA 10 HOSTS</div>
+              <div class="text-slate-400 text-xs">RHEL, CentOS, Rocky Linux, Ubuntu, Cloud Híbrida</div>
+            </div>
+            <div class="bg-slate-950/70 border border-slate-800 p-3 rounded-xl text-center">
+              <div class="text-purple-400 font-bold text-lg font-heading">AGENTLESS</div>
+              <div class="text-slate-400 text-xs">Auditoría y remediación vía SSH + Ansible estándar</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-slate-800 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-bold text-sm">
+              RR
+            </div>
+            <div>
+              <div class="text-white text-sm font-semibold">Ruben Omar Ramírez Gutiérrez</div>
+              <div class="text-slate-400 text-xs">Ingeniero en Computación (UNAM) | Especialista L3 Enterprise</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-slate-400 uppercase tracking-wider block">Inversión Fija</span>
+            <span class="text-2xl font-extrabold text-white font-heading text-emerald-400">$1,500 <span class="text-xs text-slate-400 font-normal">USD</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Deliverables Card (5 cols) -->
+      <div class="lg:col-span-5 bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl">
+        <div>
+          <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+            Entregables del Sprint (48 Horas)
+          </h3>
+          <p class="text-slate-400 text-xs mb-6">
+            Al concluir las 48 horas recibirás un paquete ejecutivo y técnico completo, listo para implementar por tu equipo o por nuestro servicio de overflow:
+          </p>
+
+          <ul class="space-y-4 text-xs sm:text-sm">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5 font-bold font-mono text-xs border border-cyan-500/30">1</span>
+              <div>
+                <strong class="text-white block font-medium">Dashboard Interactivo de Auditoría (HTML + JSON)</strong>
+                <span class="text-slate-400 text-xs">Evaluación de más de 23 puntos de control críticos (CIS Benchmark Level 1).</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5 font-bold font-mono text-xs border border-cyan-500/30">2</span>
+              <div>
+                <strong class="text-white block font-medium">Matriz de Riesgos y Quick Wins Priorizados</strong>
+                <span class="text-slate-400 text-xs">Separación estricta entre fallas de alto impacto y mejoras operativas de bajo esfuerzo.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5 font-bold font-mono text-xs border border-cyan-500/30">3</span>
+              <div>
+                <strong class="text-white block font-medium">Playbooks de Remediación con Ansible</strong>
+                <span class="text-slate-400 text-xs">Scripts idempotentes y modulares listos para ejecutar bajo demanda en entornos de prueba o producción.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5 font-bold font-mono text-xs border border-cyan-500/30">4</span>
+              <div>
+                <strong class="text-white block font-medium">Roadmap de Estabilidad y Hardening a 30 Días</strong>
+                <span class="text-slate-400 text-xs">Plan táctico escalonado para asegurar cumplimiento normativo y eliminar caídas recurrentes.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-800">
+          <div class="text-xs text-slate-400 flex items-center justify-between">
+            <span>Modalidad de Pago:</span>
+            <span class="text-slate-200 font-mono font-semibold">100% anticipado o 70% / 30% contra entrega</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Demo Section -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+            <span class="text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider">Demo Interactiva en Vivo</span>
+          </div>
+          <h2 class="text-2xl font-bold text-white mt-1">Simulador del Dashboard de Auditoría & Remediación</h2>
+          <p class="text-slate-400 text-xs sm:text-sm">Explora cómo se visualizan los hallazgos técnicos en tiempo real para un cliente enterprise.</p>
+        </div>
+
+        <!-- Environment Switcher -->
+        <div class="flex items-center gap-2 bg-slate-950 p-1.5 rounded-lg border border-slate-800 no-print">
+          <span class="text-xs text-slate-400 px-2 font-mono">Entorno:</span>
+          <button onclick="switchEnv('ecommerce')" id="btn-env-ecommerce" class="px-3 py-1 rounded text-xs font-semibold bg-cyan-600 text-white cursor-pointer transition">RHEL 9 Cluster Web</button>
+          <button onclick="switchEnv('hybrid')" id="btn-env-hybrid" class="px-3 py-1 rounded text-xs font-medium text-slate-400 hover:text-white cursor-pointer transition">Nube Híbrida AWS/DC</button>
+        </div>
+      </div>
+
+      <!-- KPI Metric Cards Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 mb-6">
+        <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-xl text-center">
+          <div class="text-[11px] font-mono uppercase text-slate-400 tracking-wider">Puntaje Seguridad</div>
+          <div id="demo-score" class="text-3xl font-extrabold text-amber-400 mt-1 font-heading">48%</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-xl text-center">
+          <div class="text-[11px] font-mono uppercase text-slate-400 tracking-wider">Fallas Críticas</div>
+          <div id="demo-crit" class="text-3xl font-extrabold text-red-500 mt-1 font-heading">2</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-xl text-center">
+          <div class="text-[11px] font-mono uppercase text-slate-400 tracking-wider">Fallas Altas</div>
+          <div id="demo-high" class="text-3xl font-extrabold text-orange-400 mt-1 font-heading">4</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-xl text-center">
+          <div class="text-[11px] font-mono uppercase text-slate-400 tracking-wider">Fallas Medias</div>
+          <div id="demo-med" class="text-3xl font-extrabold text-amber-300 mt-1 font-heading">3</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-xl text-center col-span-2 sm:col-span-1">
+          <div class="text-[11px] font-mono uppercase text-slate-400 tracking-wider">Controles Aprobados</div>
+          <div id="demo-pass" class="text-3xl font-extrabold text-emerald-400 mt-1 font-heading">14</div>
+        </div>
+      </div>
+
+      <!-- Controls & Filter Bar -->
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-3 mb-4 bg-slate-950/60 p-3 rounded-xl border border-slate-800/80">
+        <div class="relative w-full sm:w-72">
+          <input type="text" id="demo-search" placeholder="Filtrar por SSH, Firewall, SELinux..." class="w-full bg-slate-900 border border-slate-700/80 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap w-full sm:w-auto justify-end">
+          <button onclick="filterFindings('ALL')" class="filter-chip active px-3 py-1 rounded text-xs font-semibold bg-slate-800 text-white border border-slate-700 hover:bg-slate-700 cursor-pointer">Todos</button>
+          <button onclick="filterFindings('CRITICAL')" class="filter-chip px-3 py-1 rounded text-xs font-semibold bg-slate-900 text-red-400 border border-red-500/30 hover:bg-red-950/40 cursor-pointer">Críticos</button>
+          <button onclick="filterFindings('HIGH')" class="filter-chip px-3 py-1 rounded text-xs font-semibold bg-slate-900 text-orange-400 border border-orange-500/30 hover:bg-orange-950/40 cursor-pointer">Altos</button>
+          <button onclick="filterFindings('PASS')" class="filter-chip px-3 py-1 rounded text-xs font-semibold bg-slate-900 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-950/40 cursor-pointer">Aprobados</button>
+        </div>
+      </div>
+
+      <!-- Findings Interactive Table -->
+      <div class="overflow-x-auto border border-slate-800 rounded-xl bg-slate-950">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 font-mono text-[11px] uppercase tracking-wider">
+              <th class="p-3 w-20">Control</th>
+              <th class="p-3 w-24">Módulo</th>
+              <th class="p-3">Hallazgo y Diagnóstico</th>
+              <th class="p-3 w-24">Severidad</th>
+              <th class="p-3 w-24">Estado</th>
+              <th class="p-3">Acción de Remediación Ansible</th>
+            </tr>
+          </thead>
+          <tbody id="demo-tbody" class="divide-y divide-slate-800/60 font-sans">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Remediation Code Drawer Trigger -->
+      <div class="mt-4 flex flex-col sm:flex-row justify-between items-center gap-3 bg-cyan-950/20 border border-cyan-800/30 p-3 rounded-xl text-xs text-cyan-300">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          <span>Todos los hallazgos incluyen playbooks idempotentes listos para aplicar con Ansible sin downtime.</span>
+        </div>
+        <button onclick="showAnsibleSnippetModal()" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-mono text-xs font-semibold transition cursor-pointer">
+          Ver Playbook de Ejemplo (YAML)
+        </button>
+      </div>
+    </section>
+
+    <!-- Comparative ROI Table -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+        <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
+          <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          El Costo Oculto de la Inacción
+        </h3>
+        <p class="text-slate-400 text-xs mb-4">Lo que arriesga una empresa sin una auditoría preventiva independiente:</p>
+        <ul class="space-y-3 text-xs text-slate-300">
+          <li class="flex items-start gap-2 bg-slate-950/50 p-2.5 rounded-lg border border-red-500/10">
+            <span class="text-red-400 font-bold">✕</span>
+            <div><strong>Caídas imprevistas por parches no probados:</strong> Pérdida de reputación, incumplimiento de SLAs y estrés en el equipo de guardia.</div>
+          </li>
+          <li class="flex items-start gap-2 bg-slate-950/50 p-2.5 rounded-lg border border-red-500/10">
+            <span class="text-red-400 font-bold">✕</span>
+            <div><strong>Configuraciones manuales divergentes:</strong> Desalineación entre servidores de staging y producción que tardan días en depurarse.</div>
+          </li>
+          <li class="flex items-start gap-2 bg-slate-950/50 p-2.5 rounded-lg border border-red-500/10">
+            <span class="text-red-400 font-bold">✕</span>
+            <div><strong>Brechas de cumplimiento normativo:</strong> Imposibilidad de pasar auditorías de clientes corporativos o certificaciones de seguridad.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="bg-slate-900 border border-cyan-800/40 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+        <div class="absolute -right-8 -bottom-8 w-40 h-40 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none"></div>
+        <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
+          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Beneficio Inmediato con el Sprint
+        </h3>
+        <p class="text-slate-400 text-xs mb-4">Lo que obtienes en exactamente 48 horas de trabajo técnico L3:</p>
+        <ul class="space-y-3 text-xs text-slate-300">
+          <li class="flex items-start gap-2 bg-slate-950/50 p-2.5 rounded-lg border border-emerald-500/10">
+            <span class="text-emerald-400 font-bold">✓</span>
+            <div><strong>Claridad técnica absoluta:</strong> Saber con precisión matemática qué hosts tienen configuraciones vulnerables y cómo corregirlas.</div>
+          </li>
+          <li class="flex items-start gap-2 bg-slate-950/50 p-2.5 rounded-lg border border-emerald-500/10">
+            <span class="text-emerald-400 font-bold">✓</span>
+            <div><strong>Reducción de horas hombre:</strong> Automatización con Ansible para que una tarea de 4 horas se ejecute en 2 minutos sin error humano.</div>
+          </li>
+          <li class="flex items-start gap-2 bg-slate-950/50 p-2.5 rounded-lg border border-emerald-500/10">
+            <span class="text-emerald-400 font-bold">✓</span>
+            <div><strong>Cero compromiso de largo plazo:</strong> Un servicio de alcance fijo sin contratos forzosos que puedes renovar solo si ves resultados.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ & Requirements Section -->
+    <section class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 sm:p-8">
+      <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+        <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Preguntas Frecuentes y Requisitos de Inicio
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-300">
+        <div>
+          <h4 class="text-white font-bold text-sm mb-1">¿Qué accesos se requieren para iniciar el Sprint?</h4>
+          <p class="text-slate-400 leading-relaxed">
+            Solo un usuario sin privilegios root directos con permisos de ejecución mediante <code class="text-cyan-400">sudo</code> acotado para comandos de lectura, o acceso vía llave SSH pública dedicada. Firmamos un Acuerdo de Confidencialidad (NDA) antes de cualquier conexión.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm mb-1">¿Se modificará algún archivo en producción durante el Sprint?</h4>
+          <p class="text-slate-400 leading-relaxed">
+            <strong>No.</strong> La fase de auditoría es 100% de solo lectura. Los playbooks de remediación se entregan probados y documentados para que tu equipo decida cuándo y en qué ventana de mantenimiento aplicarlos.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm mb-1">¿Qué distribuciones y sistemas están soportados?</h4>
+          <p class="text-slate-400 leading-relaxed">
+            Red Hat Enterprise Linux (RHEL 7, 8, 9), CentOS, Rocky Linux, AlmaLinux, Ubuntu Server, Debian, y entornos UNIX legados como IBM AIX (bajo evaluación previa).
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm mb-1">¿Pueden apoyar con la ejecución de la remediación?</h4>
+          <p class="text-slate-400 leading-relaxed">
+            Sí. El roadmap a 30 días incluye las instrucciones para tu equipo interno, pero si requieres capacidad de overflow o soporte L3 tercerizado, podemos extender el soporte por horas o por sprint.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Booking CTA Section -->
+    <section id="contacto" class="bg-gradient-to-br from-slate-900 via-cyan-950/40 to-slate-900 border border-cyan-500/30 rounded-2xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+      <div class="max-w-3xl mx-auto text-center space-y-4">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 inline-block font-mono">
+          RESERVAS Y CONTACTO DIRECTO
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Asegura la Confiabilidad de tus Servidores en 48 Horas
+        </h2>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Conversemos durante 15 minutos para validar si el sprint hace sentido en tu entorno técnico actual y coordinar los detalles de acceso seguro.
+        </p>
+
+        <!-- Direct Contact Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+          <a href="mailto:ruben.ramirez@example.com?subject=Inter%C3%A9s%20en%20Linux%20Reliability%20Sprint%20(48h)&body=Hola%20Ruben,%20me%20gustar%C3%ADa%20conversar%20sobre%20el%20sprint%20de%2048h%20para%20nuestros%20servidores." class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-sm shadow-xl shadow-cyan-600/30 transition flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            Solicitar Sprint por Correo
+          </a>
+          <button onclick="copyConsultantData()" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+            Copiar Ficha de Contacto
+          </button>
+        </div>
+
+        <div class="pt-6 text-xs text-slate-400 font-mono">
+          Ubicación: Pachuca, Hgo. / CDMX • Cobertura Remota: México, EE.UU. y LATAM
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal for Ansible Playbook Preview -->
+  <div id="ansibleModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative">
+      <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-800">
+        <div>
+          <span class="text-xs text-cyan-400 font-mono">ANSIBLE PLAYBOOK MODULAR</span>
+          <h3 class="text-lg font-bold text-white">Remediación Automática e Idempotente (Ejemplo)</h3>
+        </div>
+        <button onclick="closeAnsibleModal()" class="text-slate-400 hover:text-white p-1 rounded-lg bg-slate-800 hover:bg-slate-700 cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <div class="bg-slate-950 border border-slate-800 rounded-lg p-4 font-mono text-xs text-slate-300 overflow-x-auto max-h-96">
+<pre class="text-emerald-400">---
+# Ansible Hardening Playbook - RHEL / Rocky CIS Level 1
+- name: Remediar Postura de Seguridad en Nodos Linux
+  hosts: linux_sprint_hosts
+  become: yes
+  tasks:
+    - name: Asegurar que FirewallD esté habilitado e iniciado
+      ansible.builtin.systemd:
+        name: firewalld
+        state: started
+        enabled: yes
+
+    - name: Restringir autenticación SSH por contraseña
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?PasswordAuthentication'
+        line: 'PasswordAuthentication no'
+        validate: '/usr/sbin/sshd -t -f %s'
+      notify: Reiniciar sshd
+
+    - name: Habilitar protección TCP SYN Cookies en Kernel
+      ansible.posix.sysctl:
+        name: net.ipv4.tcp_syncookies
+        value: '1'
+        state: present
+        reload: yes
+
+  handlers:
+    - name: Reiniciar sshd
+      ansible.builtin.systemd:
+        name: sshd
+        state: restarted</pre>
+      </div>
+      <div class="mt-4 flex justify-end">
+        <button onclick="closeAnsibleModal()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold cursor-pointer">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-6 text-center text-xs text-slate-500 font-mono">
+    <p>Linux Reliability & Automation Sprint — Diseñado y operado por Ruben Omar Ramírez Gutiérrez (UNAM)</p>
+  </footer>
+
+  <!-- Interactive JavaScript Engine -->
+  <script>
+    // Mock environments
+    const ENVIRONMENTS = {
+      ecommerce: {
+        score: '48%',
+        crit: 2,
+        high: 4,
+        med: 3,
+        pass: 14,
+        findings: [
+          { id: 'NET-01', mod: 'Network', title: 'Sin servicio de Firewall local activo', sev: 'CRITICAL', status: 'FAIL', remed: 'ansible.builtin.systemd: name=firewalld state=started' },
+          { id: 'AUTH-01', mod: 'Access', title: 'Cuentas secundarias con UID 0 detectadas', sev: 'CRITICAL', status: 'FAIL', remed: 'Revocación de UID 0 a usuarios no legítimos' },
+          { id: 'SSH-02', mod: 'SSH', title: 'Autenticación SSH por contraseña habilitada', sev: 'HIGH', status: 'FAIL', remed: 'lineinfile: PasswordAuthentication no en sshd_config' },
+          { id: 'KERN-01', mod: 'Kernel', title: 'ASLR deshabilitado o incompleto', sev: 'HIGH', status: 'FAIL', remed: 'sysctl: kernel.randomize_va_space = 2' },
+          { id: 'MAC-01', mod: 'Security', title: 'SELinux en modo deshabilitado (Disabled)', sev: 'HIGH', status: 'FAIL', remed: 'selinux: policy=targeted state=enforcing' },
+          { id: 'FS-02', mod: 'Filesystem', title: 'Particiones /tmp y /var sin flags noexec/nodev', sev: 'HIGH', status: 'FAIL', remed: 'mount: flags nodev,nosuid,noexec en fstab' },
+          { id: 'UPD-01', mod: 'Updates', title: 'Sistema con parches de seguridad al día', sev: 'PASS', status: 'PASS', remed: 'Verificado: Gestor de paquetes sincronizado' },
+          { id: 'SRV-01', mod: 'Services', title: 'Sin protocolos legados inseguros (Telnet/RSH)', sev: 'PASS', status: 'PASS', remed: 'Verificado: Daemons deshabilitados' }
+        ]
+      },
+      hybrid: {
+        score: '78%',
+        crit: 0,
+        high: 1,
+        med: 4,
+        pass: 18,
+        findings: [
+          { id: 'SSH-03', mod: 'SSH', title: 'MaxAuthTries permisivo (> 4 intentos)', sev: 'HIGH', status: 'FAIL', remed: 'lineinfile: MaxAuthTries 4 en sshd_config' },
+          { id: 'NET-03', mod: 'Network', title: 'TCP SYN Cookies deshabilitado', sev: 'MEDIUM', status: 'FAIL', remed: 'sysctl: net.ipv4.tcp_syncookies = 1' },
+          { id: 'LOG-01', mod: 'Logging', title: 'Servicio auditd sin rotación de logs definida', sev: 'MEDIUM', status: 'FAIL', remed: 'configuración de max_log_file_action en auditd.conf' },
+          { id: 'NET-01', mod: 'Network', title: 'Firewall activo con reglas de ingress acotadas', sev: 'PASS', status: 'PASS', remed: 'Verificado: Solo puertos 443 y 22 permitidos' },
+          { id: 'AUTH-01', mod: 'Access', title: 'Solo root posee UID 0 (Trazabilidad limpia)', sev: 'PASS', status: 'PASS', remed: 'Verificado: Cero cuentas fantasma' },
+          { id: 'UPD-01', mod: 'Updates', title: 'Kernel activo sincronizado con el release', sev: 'PASS', status: 'PASS', remed: 'Verificado: RHEL 9.4 latest' }
+        ]
+      }
+    };
+
+    let currentEnv = 'ecommerce';
+    let currentFilter = 'ALL';
+    let searchQuery = '';
+
+    function switchEnv(env) {
+      currentEnv = env;
+      document.getElementById('btn-env-ecommerce').className = env === 'ecommerce' ? 'px-3 py-1 rounded text-xs font-semibold bg-cyan-600 text-white cursor-pointer transition' : 'px-3 py-1 rounded text-xs font-medium text-slate-400 hover:text-white cursor-pointer transition';
+      document.getElementById('btn-env-hybrid').className = env === 'hybrid' ? 'px-3 py-1 rounded text-xs font-semibold bg-cyan-600 text-white cursor-pointer transition' : 'px-3 py-1 rounded text-xs font-medium text-slate-400 hover:text-white cursor-pointer transition';
+
+      const data = ENVIRONMENTS[env];
+      document.getElementById('demo-score').textContent = data.score;
+      document.getElementById('demo-crit').textContent = data.crit;
+      document.getElementById('demo-high').textContent = data.high;
+      document.getElementById('demo-med').textContent = data.med;
+      document.getElementById('demo-pass').textContent = data.pass;
+
+      renderDemoTable();
+    }
+
+    function renderDemoTable() {
+      const tbody = document.getElementById('demo-tbody');
+      tbody.innerHTML = '';
+      const list = ENVIRONMENTS[currentEnv].findings;
+
+      list.forEach(item => {
+        if (currentFilter === 'CRITICAL' && item.sev !== 'CRITICAL') return;
+        if (currentFilter === 'HIGH' && item.sev !== 'HIGH') return;
+        if (currentFilter === 'PASS' && item.status !== 'PASS') return;
+
+        if (searchQuery) {
+          const str = (item.id + ' ' + item.mod + ' ' + item.title + ' ' + item.remed).toLowerCase();
+          if (!str.includes(searchQuery.toLowerCase())) return;
+        }
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-900/60 transition';
+
+        let sevClass = 'bg-slate-800 text-slate-300 border-slate-700';
+        if (item.sev === 'CRITICAL') sevClass = 'bg-red-500/10 text-red-400 border-red-500/30';
+        if (item.sev === 'HIGH') sevClass = 'bg-orange-500/10 text-orange-400 border-orange-500/30';
+        if (item.sev === 'MEDIUM') sevClass = 'bg-amber-500/10 text-amber-300 border-amber-500/30';
+        if (item.sev === 'PASS') sevClass = 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30';
+
+        let statusBadge = item.status === 'PASS'
+          ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">APROBADO</span>'
+          : '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-red-500/20 text-red-400 border border-red-500/40">FALLA</span>';
+
+        tr.innerHTML = `
+          <td class="p-3 font-mono font-bold text-cyan-400">${item.id}</td>
+          <td class="p-3 font-mono text-slate-400">${item.mod}</td>
+          <td class="p-3 text-slate-200 font-medium">${item.title}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold border ${sevClass}">${item.sev}</span></td>
+          <td class="p-3">${statusBadge}</td>
+          <td class="p-3 font-mono text-[11px] text-slate-400 bg-slate-900/40">${item.remed}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterFindings(type) {
+      currentFilter = type;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.classList.remove('active', 'bg-slate-800', 'text-white');
+        btn.classList.add('bg-slate-900');
+      });
+      event.target.classList.add('active', 'bg-slate-800', 'text-white');
+      renderDemoTable();
+    }
+
+    document.getElementById('demo-search').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderDemoTable();
+    });
+
+    function showAnsibleSnippetModal() {
+      document.getElementById('ansibleModal').classList.remove('hidden');
+    }
+
+    function closeAnsibleModal() {
+      document.getElementById('ansibleModal').classList.add('hidden');
+    }
+
+    function copyConsultantData() {
+      const data = `Ruben Omar Ramírez Gutiérrez\nIngeniero en Computación (UNAM)\nEspecialista L3 en RHEL, AIX, Ansible y Nube Híbrida\nServicio: Linux Reliability & Automation Sprint ($1,500 USD / 48 hrs)\nAlcance: Hasta 10 hosts`;
+      navigator.clipboard.writeText(data).then(() => {
+        alert('Ficha de contacto y especificación técnica copiada al portapapeles.');
+      });
+    }
+
+    // Initialize
+    renderDemoTable();
+  </script>
+</body>
+</html>

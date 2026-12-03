@@ -1,0 +1,20 @@
+{
+  "match": "r3-m02",
+  "scores": {
+    "a014": {"correctness": 10, "completeness": 10, "specificity": 10, "robustness": 10, "clarity": 10, "fatal": false},
+    "a004": {"correctness": 7, "completeness": 10, "specificity": 9, "robustness": 7, "clarity": 7, "fatal": false}
+  },
+  "winner": "a014",
+  "reason": "a014 is impeccably accurate, successfully fixes all attack points with precise technical details, and presents a clean deliverable without process padding, whereas a004 introduces a mathematical calculation error in its revised options matrix and retains meta-methodology preamble.",
+  "survived": [
+    "invocación corregida a comando slash",
+    "eliminación de especulación sobre flags",
+    "inclusión de progresión matemática de brackets"
+  ],
+  "standing": {
+    "a014": [],
+    "a004": [
+      "calculation error in weighted options matrix"
+    ]
+  }
+}

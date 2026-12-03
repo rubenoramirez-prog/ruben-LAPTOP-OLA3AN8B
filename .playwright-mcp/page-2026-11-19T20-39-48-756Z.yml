@@ -1,0 +1,124 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]: A Tu Marca · Suite de Planes
+    - heading "Generador de Plan Semanal" [level=1] [ref=e5]
+    - paragraph [ref=e6]: A Tu Marca — Coaching y Periodización de Running (35+ y Principiantes)
+    - generic [ref=e11]:
+      - generic [ref=e12]:
+        - generic [ref=e13]: Nombre Completo del Atleta
+        - textbox "Nombre Completo del Atleta" [ref=e14]:
+          - /placeholder: Ej. Renata Ramírez
+      - generic [ref=e15]:
+        - generic [ref=e16]:
+          - generic [ref=e17]: Edad
+          - spinbutton "Edad" [ref=e18]
+        - generic [ref=e19]:
+          - generic [ref=e20]: Meta / Objetivo Principal
+          - combobox "Meta / Objetivo Principal" [ref=e21]:
+            - option "Selecciona meta..." [selected]
+            - option "5K"
+            - option "10K"
+            - option "Medio Maratón (21K)"
+            - option "Maratón (42K)"
+            - option "Salud y Condición Física"
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - generic [ref=e24]: Peso (kg)
+          - spinbutton "Peso (kg)" [ref=e25]
+        - generic [ref=e26]:
+          - generic [ref=e27]: Estatura (cm)
+          - spinbutton "Estatura (cm)" [ref=e28]
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - generic [ref=e31]: Fecha Objetivo / Carrera
+          - textbox "Fecha Objetivo / Carrera" [ref=e32]:
+            - /placeholder: Ej. 15 de Diciembre / No indicado
+        - generic [ref=e33]:
+          - generic [ref=e34]: Mejor Marca Reciente
+          - textbox "Mejor Marca Reciente" [ref=e35]:
+            - /placeholder: Ej. 25 min en 5K / No se
+      - generic [ref=e36]:
+        - generic [ref=e37]: Test de Cooper (12 min) & VO2max
+        - paragraph [ref=e38]: Ingresa metros recorridos en 12 minutos para estimar VO2max y nivel aeróbico.
+        - generic [ref=e39]:
+          - spinbutton "Metros (ej. 2400)" [ref=e40]
+          - button "Calcular" [ref=e41] [cursor=pointer]
+      - generic [ref=e42]:
+        - generic [ref=e43]: Nivel y Experiencia Actual
+        - combobox "Nivel y Experiencia Actual" [ref=e44]:
+          - option "Selecciona experiencia..." [selected]
+          - option "Principiante (Corro menos de 20 min seguidos)"
+          - option "Intermedio (6-18 meses corriendo continuo)"
+          - option "Avanzado (18+ meses, rodajes estructurados)"
+      - generic [ref=e45]:
+        - generic [ref=e46]: Kilometraje Semanal Objetivo (km)
+        - spinbutton "Kilometraje Semanal Objetivo (km)" [ref=e47]
+      - generic [ref=e48]:
+        - generic [ref=e49]: Días Disponibles para Entrenar
+        - generic [ref=e50]:
+          - generic [ref=e51]:
+            - checkbox "Lunes" [checked] [ref=e52] [cursor=pointer]
+            - generic [ref=e53] [cursor=pointer]: Lunes
+          - generic [ref=e54]:
+            - checkbox "Martes" [checked] [ref=e55] [cursor=pointer]
+            - generic [ref=e56] [cursor=pointer]: Martes
+          - generic [ref=e57]:
+            - checkbox "Miércoles" [checked] [ref=e58] [cursor=pointer]
+            - generic [ref=e59] [cursor=pointer]: Miércoles
+          - generic [ref=e60]:
+            - checkbox "Jueves" [checked] [ref=e61] [cursor=pointer]
+            - generic [ref=e62] [cursor=pointer]: Jueves
+          - generic [ref=e63]:
+            - checkbox "Viernes" [ref=e64] [cursor=pointer]
+            - generic [ref=e65] [cursor=pointer]: Viernes
+          - generic [ref=e66]:
+            - checkbox "Sábado" [ref=e67] [cursor=pointer]
+            - generic [ref=e68] [cursor=pointer]: Sábado
+          - generic [ref=e69]:
+            - checkbox "Domingo" [ref=e70] [cursor=pointer]
+            - generic [ref=e71] [cursor=pointer]: Domingo
+      - generic [ref=e72]:
+        - generic [ref=e73]: Tiempo por Sesión
+        - combobox "Tiempo por Sesión" [ref=e74]:
+          - option "30 a 45 min"
+          - option "45 a 60 min" [selected]
+          - option "60 a 90 min"
+          - option "90+ min (Avanzado)"
+      - generic [ref=e75]:
+        - generic [ref=e76]: Terreno y Horario Habitual
+        - combobox "Terreno y Horario Habitual" [ref=e77]:
+          - option "Asfalto / Mañana" [selected]
+          - option "Asfalto / Tarde"
+          - option "Pista / Mañana"
+          - option "Pista / Tarde"
+          - option "Mixto (Asfalto y Terracería) / Mañana"
+          - option "Mixto (Asfalto y Terracería) / Tarde"
+          - option "Treadmill (Caminadora) / Interior"
+      - generic [ref=e78]:
+        - generic [ref=e79]: Equipo / Acceso a Pesas o Ligas
+        - combobox "Equipo / Acceso a Pesas o Ligas" [ref=e80]:
+          - option "Nada / Sin acceso a equipo (Peso corporal)" [selected]
+          - option "Ligas de resistencia"
+          - option "Mancuernas ligeras / En casa"
+          - option "Gimnasio completo (Pesas y máquinas)"
+      - generic [ref=e81]:
+        - generic [ref=e82]: Lesiones o Molestias Actuales / Pasadas
+        - combobox "Lesiones o Molestias Actuales / Pasadas" [ref=e83]:
+          - option "Ninguna" [selected]
+          - option "Molestia leve en rodilla / Tendón rotuliano"
+          - option "Fascitis plantar leve"
+          - option "Molestia lumbar ocasional"
+          - option "Recuperación de lesión pasada (controlada)"
+      - generic [ref=e84]:
+        - generic [ref=e85]: Condiciones Médicas Declaradas
+        - combobox "Condiciones Médicas Declaradas" [ref=e86]:
+          - option "Ninguna" [selected]
+          - option "Hipertensión controlada"
+          - option "Asma leve / Controlada"
+          - option "Diabetes tipo 2 controlada"
+          - option "Otra condición médica controlada"
+      - button "GENERAR PLAN 12 SEMANAS (ESTILO GOOGLE FORM)" [ref=e87] [cursor=pointer]
+      - generic [ref=e88]: 💡 Basado en el cuestionario oficial de admisión de "A Tu Marca" — Coach Ruben Ramírez.
+  - contentinfo [ref=e90]:
+    - strong [ref=e91]: A Tu Marca
+    - text: — Coaching para corredores 35+ por Ruben Ramírez

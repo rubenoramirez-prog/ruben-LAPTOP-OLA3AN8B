@@ -1,0 +1,35 @@
+- generic [ref=f6e14]:
+  - banner [ref=f6e15]:
+    - generic [ref=f6e16]:
+      - heading "A Tu Marca | Panel de Coach" [level=1] [ref=f6e17]
+      - paragraph [ref=f6e18]: Metodología Oficial · Gestión de Atletas y Suite de Entrenamiento (Adultos 35+)
+    - generic [ref=f6e19]:
+      - link "Vista Atleta (Demo)" [ref=f6e20] [cursor=pointer]:
+        - /url: dashboard.html?id=runner-demo
+      - button "Cerrar Sesión" [ref=f6e21] [cursor=pointer]
+  - generic [ref=f6e22]:
+    - button "👤 1. Crear Usuarios Nuevos" [ref=f6e23] [cursor=pointer]
+    - button "⚙️ 2. Modificar Planes & Roster" [active] [ref=f6e24] [cursor=pointer]
+    - button "📊 3. Suite de Planes" [ref=f6e25] [cursor=pointer]
+    - button "💰 4. Estado de Pagos & Dashboards" [ref=f6e26] [cursor=pointer]
+  - generic [ref=f6e37]:
+    - generic [ref=f6e38]:
+      - generic [ref=f6e39]:
+        - 'heading "Módulo 2: Plan Histórico de Atletas, Correcciones & Hoy" [level=2] [ref=f6e40]'
+        - paragraph [ref=f6e41]: Visualiza el historial de 12 semanas, corrige entrenamientos con celdas de alta visibilidad y revisa la sesión de hoy
+      - combobox [ref=f6e43]:
+        - option "Selecciona un Atleta..."
+        - option "Edith Montalvo Chavez (edith-montalvo-chavez)"
+        - option "Emilio Raid Ramirez Valle (emilio-raid-ramirez-valle)"
+        - option "Israel Mendoza (israel-mendoza)"
+        - option "Renata Ramirez (renata-ramirez)"
+        - option "Ruben Omar Ramirez (ruben-omar-ramirez)"
+        - option "Ruben Demo (runner-demo)" [selected]
+    - paragraph [ref=f6e45]: Selecciona un atleta en la parte superior para ver su historial completo de 12 semanas, corregir planes y verificar su entrenamiento del día.
+    - generic [ref=f6e46]:
+      - heading "Actualizar Plan o Semana mediante Markdown" [level=3] [ref=f6e47]
+      - paragraph [ref=f6e48]: "Selecciona un atleta arriba, pega el bloque Markdown semanal (ej: **Semana 1** con su tabla) y actualiza automáticamente."
+      - generic [ref=f6e49]:
+        - 'textbox "**Semana 1: Primeros pasos** | Día | Sesión | Detalle | Esfuerzo | | --- | --- | --- | --- | | Lunes | Intervalos | ... | 5 |" [ref=f6e50]':
+          - /placeholder: "**Semana 1: Primeros pasos**\n| Día | Sesión | Detalle | Esfuerzo |\n| --- | --- | --- | --- |\n| Lunes | Intervalos | ... | 5 |"
+        - button "Actualizar Plan / Semana por Markdown" [ref=f6e51] [cursor=pointer]

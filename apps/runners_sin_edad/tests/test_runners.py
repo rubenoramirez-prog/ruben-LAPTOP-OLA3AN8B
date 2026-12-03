@@ -54,23 +54,29 @@ def test_service_and_repository(tmp_path):
     assert updated_member.workouts[0].description == "Trote suave 30m"
 
     # Complete workout success
-    service.complete_workout("test-athlete-1", "wo-1", rpe=6, notes="Me sentí excelente")
+    service.complete_workout("test-athlete-1", "wo-1", completed=True, rpe=6, notes="Me sentí excelente")
     completed_member = repository.find_by_id("test-athlete-1")
     assert completed_member.workouts[0].completed is True
     assert completed_member.workouts[0].actual_rpe == 6
     assert completed_member.workouts[0].notes == "Me sentí excelente"
 
+    # Uncheck/deselect workout success (completed = False)
+    service.complete_workout("test-athlete-1", "wo-1", completed=False, rpe=5, notes="Pendiente")
+    unchecked_member = repository.find_by_id("test-athlete-1")
+    assert unchecked_member.workouts[0].completed is False
+    assert unchecked_member.workouts[0].actual_rpe is None
+
     # Complete workout error: invalid RPE
     with pytest.raises(ValueError):
-        service.complete_workout("test-athlete-1", "wo-1", rpe=12)
+        service.complete_workout("test-athlete-1", "wo-1", completed=True, rpe=12)
 
     # Complete workout error: workout not found
     with pytest.raises(ValueError):
-        service.complete_workout("test-athlete-1", "non-existent", rpe=5)
+        service.complete_workout("test-athlete-1", "non-existent", completed=True, rpe=5)
 
     # Complete workout error: member not found
     with pytest.raises(ValueError):
-        service.complete_workout("missing-member", "wo-1", rpe=5)
+        service.complete_workout("missing-member", "wo-1", completed=True, rpe=5)
 
 def test_api_endpoints():
     # Root endpoint

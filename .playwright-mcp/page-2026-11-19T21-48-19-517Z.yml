@@ -1,0 +1,35 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e3]:
+    - heading "A Tu Marca — Acceso Coach" [level=2] [ref=f1e4]
+    - paragraph [ref=f1e5]: Introduce tus credenciales de coach para acceder al panel administrativo y gestión de atletas.
+    - generic [ref=f1e6]:
+      - generic [ref=f1e7]:
+        - generic [ref=f1e8]: "Usuario / Email:"
+        - textbox "Ej. coach o ruben" [ref=f1e9]
+      - generic [ref=f1e10]:
+        - generic [ref=f1e11]: "Contraseña:"
+        - textbox "••••••••" [ref=f1e12]
+      - button "Entrar al Panel" [ref=f1e13] [cursor=pointer]
+  - generic [ref=f1e14]:
+    - banner [ref=f1e15]:
+      - generic [ref=f1e16]:
+        - heading "A Tu Marca | Panel de Coach" [level=1] [ref=f1e17]
+        - paragraph [ref=f1e18]: Metodología Oficial · Gestión de Atletas y Suite de Entrenamiento (Adultos 35+)
+      - generic [ref=f1e19]:
+        - link "Vista Atleta (Demo)" [ref=f1e20] [cursor=pointer]:
+          - /url: dashboard.html?id=runner-demo
+        - button "Cerrar Sesión" [ref=f1e21] [cursor=pointer]
+    - generic [ref=f1e22]:
+      - button "👤 1. Crear Usuarios Nuevos" [ref=f1e23] [cursor=pointer]
+      - button "⚙️ 2. Modificar Planes & Roster" [ref=f1e24] [cursor=pointer]
+      - button "📊 3. Suite de Planes" [ref=f1e25] [cursor=pointer]
+      - button "💰 4. Estado de Pagos & Dashboards" [ref=f1e26] [cursor=pointer]
+    - generic [ref=f1e28]:
+      - 'heading "Módulo 1: Crear Nuevo Atleta desde Markdown" [level=2] [ref=f1e29]'
+      - paragraph [ref=f1e30]: Pega el MD completo con los datos del corredor y su plan de 12 semanas. El sistema registrará automáticamente su perfil, programará todas las sesiones y configurará el estatus de pago pendiente.
+      - generic [ref=f1e31]:
+        - generic [ref=f1e32]:
+          - generic [ref=f1e33]: "Contenido Markdown (Perfil y Plan 12 Semanas):"
+          - 'textbox "# Plan 5K/10K · Nombre Atleta DATOS DEL CORREDOR - Nombre: ... - Edad: ... - Meta: 5K ..." [ref=f1e34]':
+            - /placeholder: "# Plan 5K/10K · Nombre Atleta\nDATOS DEL CORREDOR\n- Nombre: ...\n- Edad: ...\n- Meta: 5K\n..."
+        - button "Crear Atleta y Sincronizar Plan de 12 Semanas" [ref=f1e35] [cursor=pointer]

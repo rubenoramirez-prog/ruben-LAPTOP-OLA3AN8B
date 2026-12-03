@@ -1,0 +1,665 @@
+- generic [ref=e14]:
+  - banner [ref=e15]:
+    - generic [ref=e16]:
+      - heading "A Tu Marca | Panel de Coach" [level=1] [ref=e17]
+      - paragraph [ref=e18]: Metodología Oficial · Gestión de Atletas y Suite de Entrenamiento (Adultos 35+)
+    - generic [ref=e19]:
+      - link "Vista Atleta (Demo)" [ref=e20] [cursor=pointer]:
+        - /url: dashboard.html?id=runner-demo
+      - button "Cerrar Sesión" [ref=e21] [cursor=pointer]
+  - generic [ref=e22]:
+    - button "👤 1. Crear Usuarios Nuevos" [ref=e23] [cursor=pointer]
+    - button "⚙️ 2. Modificar Planes & Roster" [ref=e24] [cursor=pointer]
+    - button "📊 3. Suite de Planes" [ref=e25] [cursor=pointer]
+    - button "💰 4. Estado de Pagos & Dashboards" [ref=e26] [cursor=pointer]
+  - generic [ref=e38]:
+    - generic [ref=e39]:
+      - generic [ref=e40]:
+        - 'heading "Módulo 2: Plan Histórico de Atletas, Correcciones & Hoy" [level=2] [ref=e41]'
+        - paragraph [ref=e42]: Visualiza el historial de 12 semanas, corrige entrenamientos con celdas de alta visibilidad y revisa la sesión de hoy
+      - combobox [active] [ref=e44]:
+        - option "Selecciona un Atleta..."
+        - option "Edith Montalvo Chavez (edith-montalvo-chavez)" [selected]
+        - option "Emilio Raid Ramirez Valle (emilio-raid-ramirez-valle)"
+        - option "Israel Mendoza (israel-mendoza)"
+        - option "Renata Ramirez (renata-ramirez)"
+        - option "Ruben Omar Ramirez (ruben-omar-ramirez)"
+        - option "Ruben Demo (runner-demo)"
+    - generic [ref=e45]:
+      - generic [ref=e53]:
+        - generic [ref=e54]:
+          - 'heading "Atleta: Edith Montalvo Chavez (edith-montalvo-chavez)" [level=3] [ref=e55]'
+          - paragraph [ref=e56]: "Rango del Plan: 2026-11-23 → 2027-03-07 | Total Sesiones: 56"
+        - generic [ref=e57]: "Fase: Base"
+      - generic [ref=e58]:
+        - heading "Entrenamiento de Hoy (2026-11-24) Vista Coach" [level=4] [ref=e59]:
+          - generic [ref=e60]: Entrenamiento de Hoy (2026-11-24)
+          - generic [ref=e61]: Vista Coach
+        - generic [ref=e62]:
+          - paragraph [ref=e63]: "Descanso total / Movilidad: Recuperación articular sin impacto"
+          - generic [ref=e64]:
+            - generic [ref=e65]:
+              - text: "RPE Objetivo:"
+              - strong [ref=e66]: "1"
+            - generic [ref=e67]: Pendiente
+      - heading "Historial de 12 Semanas & Correcciones" [level=4] [ref=e68]
+      - generic [ref=e69]:
+        - generic [ref=e70]:
+          - heading "Semana 1 (4 sesiones)" [level=4] [ref=e71]
+          - generic [ref=e72]:
+            - generic [ref=e73]:
+              - generic [ref=e74]:
+                - generic [ref=e75]: 2026-11-23
+                - textbox [ref=e76]: "Intervalos CaCo + Fuerza: 6 min caminata rápida ($5.0\\text{ km/h}$) + 8 x (1.5 min trote suave a $7.2\\text{ km/h}$ / 2 min caminata a $5.0\\text{ km/h}$) + 5 min enfriamiento + Rutina A de fuerza (15 min)"
+              - generic [ref=e77]:
+                - generic [ref=e78]:
+                  - generic [ref=e79]: "RPE:"
+                  - spinbutton [ref=e80]: "5"
+                - generic [ref=e81]:
+                  - generic [ref=e82]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e83] [cursor=pointer]
+            - generic [ref=e84]:
+              - generic [ref=e85]:
+                - generic [ref=e86]: 2026-11-24
+                - textbox [ref=e87]: "Descanso total / Movilidad: Recuperación articular sin impacto"
+              - generic [ref=e88]:
+                - generic [ref=e89]:
+                  - generic [ref=e90]: "RPE:"
+                  - spinbutton [ref=e91]: "1"
+                - generic [ref=e92]:
+                  - generic [ref=e93]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e94] [cursor=pointer]
+            - generic [ref=e95]:
+              - generic [ref=e96]:
+                - generic [ref=e97]: 2026-11-28
+                - textbox [ref=e98]: "CaCo Extendido + Fuerza: 6 min caminata rápida + 7 x (2 min trote suave a $7.2\\text{ km/h}$ / 2 min caminata a $5.0\\text{ km/h}$) + 5 min enfriamiento + Rutina B de fuerza (15 min)"
+              - generic [ref=e99]:
+                - generic [ref=e100]:
+                  - generic [ref=e101]: "RPE:"
+                  - spinbutton [ref=e102]: "5"
+                - generic [ref=e103]:
+                  - generic [ref=e104]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e105] [cursor=pointer]
+            - generic [ref=e106]:
+              - generic [ref=e107]:
+                - generic [ref=e108]: 2026-11-29
+                - textbox [ref=e109]: "Descanso total: Recuperación completa"
+              - generic [ref=e110]:
+                - generic [ref=e111]:
+                  - generic [ref=e112]: "RPE:"
+                  - spinbutton [ref=e113]: "1"
+                - generic [ref=e114]:
+                  - generic [ref=e115]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e116] [cursor=pointer]
+        - generic [ref=e117]:
+          - heading "Semana 2 (4 sesiones)" [level=4] [ref=e118]
+          - generic [ref=e119]:
+            - generic [ref=e120]:
+              - generic [ref=e121]:
+                - generic [ref=e122]: 2026-11-30
+                - textbox [ref=e123]: "Intervalos CaCo + Fuerza: 6 min caminata rápida + 6 x (2.5 min trote suave a $7.3\\text{ km/h}$ / 2 min caminata a $5.0\\text{ km/h}$) + 5 min enfriamiento + Rutina A de fuerza (15 min)"
+              - generic [ref=e124]:
+                - generic [ref=e125]:
+                  - generic [ref=e126]: "RPE:"
+                  - spinbutton [ref=e127]: "5"
+                - generic [ref=e128]:
+                  - generic [ref=e129]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e130] [cursor=pointer]
+            - generic [ref=e131]:
+              - generic [ref=e132]:
+                - generic [ref=e133]: 2026-12-01
+                - textbox [ref=e134]: "Descanso total / Movilidad: Recuperación articular sin impacto"
+              - generic [ref=e135]:
+                - generic [ref=e136]:
+                  - generic [ref=e137]: "RPE:"
+                  - spinbutton [ref=e138]: "1"
+                - generic [ref=e139]:
+                  - generic [ref=e140]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e141] [cursor=pointer]
+            - generic [ref=e142]:
+              - generic [ref=e143]:
+                - generic [ref=e144]: 2026-12-05
+                - textbox [ref=e145]: "CaCo Extendido + Fuerza: 6 min caminata rápida + 6 x (3 min trote suave a $7.3\\text{ km/h}$ / 2 min caminata a $5.0\\text{ km/h}$) + 5 min enfriamiento + Rutina B de fuerza (15 min)"
+              - generic [ref=e146]:
+                - generic [ref=e147]:
+                  - generic [ref=e148]: "RPE:"
+                  - spinbutton [ref=e149]: "5"
+                - generic [ref=e150]:
+                  - generic [ref=e151]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e152] [cursor=pointer]
+            - generic [ref=e153]:
+              - generic [ref=e154]:
+                - generic [ref=e155]: 2026-12-06
+                - textbox [ref=e156]: "Descanso total: Recuperación completa"
+              - generic [ref=e157]:
+                - generic [ref=e158]:
+                  - generic [ref=e159]: "RPE:"
+                  - spinbutton [ref=e160]: "1"
+                - generic [ref=e161]:
+                  - generic [ref=e162]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e163] [cursor=pointer]
+        - generic [ref=e164]:
+          - heading "Semana 3 (4 sesiones)" [level=4] [ref=e165]
+          - generic [ref=e166]:
+            - generic [ref=e167]:
+              - generic [ref=e168]:
+                - generic [ref=e169]: 2026-12-07
+                - textbox [ref=e170]: "Intervalos Medios + Fuerza: 6 min caminata rápida + 5 x (4 min trote suave a $7.4\\text{ km/h}$ / 2 min caminata a $5.0\\text{ km/h}$) + 5 min enfriamiento + Rutina A de fuerza (18 min)"
+              - generic [ref=e171]:
+                - generic [ref=e172]:
+                  - generic [ref=e173]: "RPE:"
+                  - spinbutton [ref=e174]: "5"
+                - generic [ref=e175]:
+                  - generic [ref=e176]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e177] [cursor=pointer]
+            - generic [ref=e178]:
+              - generic [ref=e179]:
+                - generic [ref=e180]: 2026-12-08
+                - textbox [ref=e181]: "Descanso total / Movilidad: Recuperación completa"
+              - generic [ref=e182]:
+                - generic [ref=e183]:
+                  - generic [ref=e184]: "RPE:"
+                  - spinbutton [ref=e185]: "1"
+                - generic [ref=e186]:
+                  - generic [ref=e187]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e188] [cursor=pointer]
+            - generic [ref=e189]:
+              - generic [ref=e190]:
+                - generic [ref=e191]: 2026-12-12
+                - textbox [ref=e192]: "Fondo CaCo + Fuerza: 6 min caminata rápida + 4 x (6 min trote suave a $7.3\\text{ km/h}$ / 2 min caminata a $5.0\\text{ km/h}$) + 5 min enfriamiento + Rutina B de fuerza (18 min)"
+              - generic [ref=e193]:
+                - generic [ref=e194]:
+                  - generic [ref=e195]: "RPE:"
+                  - spinbutton [ref=e196]: "5"
+                - generic [ref=e197]:
+                  - generic [ref=e198]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e199] [cursor=pointer]
+            - generic [ref=e200]:
+              - generic [ref=e201]:
+                - generic [ref=e202]: 2026-12-13
+                - textbox [ref=e203]: "Descanso total: Recuperación completa"
+              - generic [ref=e204]:
+                - generic [ref=e205]:
+                  - generic [ref=e206]: "RPE:"
+                  - spinbutton [ref=e207]: "1"
+                - generic [ref=e208]:
+                  - generic [ref=e209]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e210] [cursor=pointer]
+        - generic [ref=e211]:
+          - heading "Semana 4 (4 sesiones)" [level=4] [ref=e212]
+          - generic [ref=e213]:
+            - generic [ref=e214]:
+              - generic [ref=e215]:
+                - generic [ref=e216]: 2026-12-14
+                - textbox [ref=e217]: "Intervalos Largos + Fuerza: 6 min caminata rápida + 3 x (8 min trote suave a $7.4\\text{ km/h}$ / 2 min caminata a $5.0\\text{ km/h}$) + 5 min enfriamiento + Rutina A de fuerza (18 min)"
+              - generic [ref=e218]:
+                - generic [ref=e219]:
+                  - generic [ref=e220]: "RPE:"
+                  - spinbutton [ref=e221]: "6"
+                - generic [ref=e222]:
+                  - generic [ref=e223]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e224] [cursor=pointer]
+            - generic [ref=e225]:
+              - generic [ref=e226]:
+                - generic [ref=e227]: 2026-12-15
+                - textbox [ref=e228]: "Descanso total / Movilidad: Recuperación completa"
+              - generic [ref=e229]:
+                - generic [ref=e230]:
+                  - generic [ref=e231]: "RPE:"
+                  - spinbutton [ref=e232]: "1"
+                - generic [ref=e233]:
+                  - generic [ref=e234]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e235] [cursor=pointer]
+            - generic [ref=e236]:
+              - generic [ref=e237]:
+                - generic [ref=e238]: 2026-12-19
+                - textbox [ref=e239]: "Fondo CaCo + Fuerza: 6 min caminata rápida + 3 x (10 min trote suave a $7.3\\text{ km/h}$ / 2 min caminata a $5.0\\text{ km/h}$) + 5 min enfriamiento + Rutina B de fuerza (18 min)"
+              - generic [ref=e240]:
+                - generic [ref=e241]:
+                  - generic [ref=e242]: "RPE:"
+                  - spinbutton [ref=e243]: "6"
+                - generic [ref=e244]:
+                  - generic [ref=e245]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e246] [cursor=pointer]
+            - generic [ref=e247]:
+              - generic [ref=e248]:
+                - generic [ref=e249]: 2026-12-20
+                - textbox [ref=e250]: "Descanso total: Recuperación completa"
+              - generic [ref=e251]:
+                - generic [ref=e252]:
+                  - generic [ref=e253]: "RPE:"
+                  - spinbutton [ref=e254]: "1"
+                - generic [ref=e255]:
+                  - generic [ref=e256]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e257] [cursor=pointer]
+        - generic [ref=e258]:
+          - heading "Semana 5 (4 sesiones)" [level=4] [ref=e259]
+          - generic [ref=e260]:
+            - generic [ref=e261]:
+              - generic [ref=e262]:
+                - generic [ref=e263]: 2026-12-21
+                - textbox [ref=e264]: "Trote Fraccionado + Fuerza: 6 min caminata rápida + 2 x (14 min trote suave a $7.4\\text{ km/h}$ / 2 min caminata a $5.0\\text{ km/h}$) + 5 min enfriamiento + Rutina A de fuerza (18 min)"
+              - generic [ref=e265]:
+                - generic [ref=e266]:
+                  - generic [ref=e267]: "RPE:"
+                  - spinbutton [ref=e268]: "6"
+                - generic [ref=e269]:
+                  - generic [ref=e270]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e271] [cursor=pointer]
+            - generic [ref=e272]:
+              - generic [ref=e273]:
+                - generic [ref=e274]: 2026-12-22
+                - textbox [ref=e275]: "Descanso total / Movilidad: Recuperación completa"
+              - generic [ref=e276]:
+                - generic [ref=e277]:
+                  - generic [ref=e278]: "RPE:"
+                  - spinbutton [ref=e279]: "1"
+                - generic [ref=e280]:
+                  - generic [ref=e281]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e282] [cursor=pointer]
+            - generic [ref=e283]:
+              - generic [ref=e284]:
+                - generic [ref=e285]: 2026-12-26
+                - textbox [ref=e286]: "Fondo Progresivo + Fuerza: 6 min caminata rápida + 2 x (16 min trote suave a $7.3\\text{ km/h}$ / 2 min caminata a $5.0\\text{ km/h}$) + 5 min enfriamiento + Rutina B de fuerza (18 min)"
+              - generic [ref=e287]:
+                - generic [ref=e288]:
+                  - generic [ref=e289]: "RPE:"
+                  - spinbutton [ref=e290]: "6"
+                - generic [ref=e291]:
+                  - generic [ref=e292]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e293] [cursor=pointer]
+            - generic [ref=e294]:
+              - generic [ref=e295]:
+                - generic [ref=e296]: 2026-12-27
+                - textbox [ref=e297]: "Descanso total: Recuperación completa"
+              - generic [ref=e298]:
+                - generic [ref=e299]:
+                  - generic [ref=e300]: "RPE:"
+                  - spinbutton [ref=e301]: "1"
+                - generic [ref=e302]:
+                  - generic [ref=e303]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e304] [cursor=pointer]
+        - generic [ref=e305]:
+          - heading "Semana 6 (4 sesiones)" [level=4] [ref=e306]
+          - generic [ref=e307]:
+            - generic [ref=e308]:
+              - generic [ref=e309]:
+                - generic [ref=e310]: 2026-12-28
+                - textbox [ref=e311]: "Activación Suave + Fuerza: 6 min caminata rápida + 3 x (5 min trote suave a $7.3\\text{ km/h}$ / 2 min caminata) + 5 min enfriamiento + Rutina A ligera (15 min)"
+              - generic [ref=e312]:
+                - generic [ref=e313]:
+                  - generic [ref=e314]: "RPE:"
+                  - spinbutton [ref=e315]: "5"
+                - generic [ref=e316]:
+                  - generic [ref=e317]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e318] [cursor=pointer]
+            - generic [ref=e319]:
+              - generic [ref=e320]:
+                - generic [ref=e321]: 2026-12-29
+                - textbox [ref=e322]: "Descanso total / Movilidad: Asimilación del bloque"
+              - generic [ref=e323]:
+                - generic [ref=e324]:
+                  - generic [ref=e325]: "RPE:"
+                  - spinbutton [ref=e326]: "1"
+                - generic [ref=e327]:
+                  - generic [ref=e328]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e329] [cursor=pointer]
+            - generic [ref=e330]:
+              - generic [ref=e331]:
+                - generic [ref=e332]: 2027-01-02
+                - textbox [ref=e333]: "**Prueba de Control 1**: 8 min calentamiento + **20 min de trote continuo cómodo** ($7.4\\text{ km/h}$) + 5 min enfriamiento"
+              - generic [ref=e334]:
+                - generic [ref=e335]:
+                  - generic [ref=e336]: "RPE:"
+                  - spinbutton [ref=e337]: "6"
+                - generic [ref=e338]:
+                  - generic [ref=e339]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e340] [cursor=pointer]
+            - generic [ref=e341]:
+              - generic [ref=e342]:
+                - generic [ref=e343]: 2027-01-03
+                - textbox [ref=e344]: "Descanso total: Recuperación completa"
+              - generic [ref=e345]:
+                - generic [ref=e346]:
+                  - generic [ref=e347]: "RPE:"
+                  - spinbutton [ref=e348]: "1"
+                - generic [ref=e349]:
+                  - generic [ref=e350]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e351] [cursor=pointer]
+        - generic [ref=e352]:
+          - heading "Semana 7 (4 sesiones)" [level=4] [ref=e353]
+          - generic [ref=e354]:
+            - generic [ref=e355]:
+              - generic [ref=e356]:
+                - generic [ref=e357]: 2027-01-04
+                - textbox [ref=e358]: "Trote Continuo + Fuerza: 6 min calentamiento + 24 min trote continuo suave ($7.4\\text{ km/h}$) + 5 min enfriamiento + Rutina A de fuerza (20 min)"
+              - generic [ref=e359]:
+                - generic [ref=e360]:
+                  - generic [ref=e361]: "RPE:"
+                  - spinbutton [ref=e362]: "5"
+                - generic [ref=e363]:
+                  - generic [ref=e364]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e365] [cursor=pointer]
+            - generic [ref=e366]:
+              - generic [ref=e367]:
+                - generic [ref=e368]: 2027-01-05
+                - textbox [ref=e369]: "Descanso total / Movilidad: Recuperación completa"
+              - generic [ref=e370]:
+                - generic [ref=e371]:
+                  - generic [ref=e372]: "RPE:"
+                  - spinbutton [ref=e373]: "1"
+                - generic [ref=e374]:
+                  - generic [ref=e375]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e376] [cursor=pointer]
+            - generic [ref=e377]:
+              - generic [ref=e378]:
+                - generic [ref=e379]: 2027-01-09
+                - textbox [ref=e380]: "Fondo Continuo + Fuerza: 6 min calentamiento + 30 min trote continuo suave ($7.3\\text{ km/h}$) + 5 min enfriamiento + Rutina B de fuerza (20 min)"
+              - generic [ref=e381]:
+                - generic [ref=e382]:
+                  - generic [ref=e383]: "RPE:"
+                  - spinbutton [ref=e384]: "5"
+                - generic [ref=e385]:
+                  - generic [ref=e386]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e387] [cursor=pointer]
+            - generic [ref=e388]:
+              - generic [ref=e389]:
+                - generic [ref=e390]: 2027-01-10
+                - textbox [ref=e391]: "Descanso total: Recuperación completa"
+              - generic [ref=e392]:
+                - generic [ref=e393]:
+                  - generic [ref=e394]: "RPE:"
+                  - spinbutton [ref=e395]: "1"
+                - generic [ref=e396]:
+                  - generic [ref=e397]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e398] [cursor=pointer]
+        - generic [ref=e399]:
+          - heading "Semana 8 (4 sesiones)" [level=4] [ref=e400]
+          - generic [ref=e401]:
+            - generic [ref=e402]:
+              - generic [ref=e403]:
+                - generic [ref=e404]: 2027-01-11
+                - textbox [ref=e405]: "Cambios Suaves + Fuerza: 6 min calentamiento + 26 min trote ($7.4\\text{ km/h}$) intercalando 4 bloques de 2 min a $7.9\\text{ km/h}$ + 5 min enfriamiento + Rutina A (20 min)"
+              - generic [ref=e406]:
+                - generic [ref=e407]:
+                  - generic [ref=e408]: "RPE:"
+                  - spinbutton [ref=e409]: "6"
+                - generic [ref=e410]:
+                  - generic [ref=e411]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e412] [cursor=pointer]
+            - generic [ref=e413]:
+              - generic [ref=e414]:
+                - generic [ref=e415]: 2027-01-12
+                - textbox [ref=e416]: "Descanso total / Movilidad: Recuperación completa"
+              - generic [ref=e417]:
+                - generic [ref=e418]:
+                  - generic [ref=e419]: "RPE:"
+                  - spinbutton [ref=e420]: "1"
+                - generic [ref=e421]:
+                  - generic [ref=e422]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e423] [cursor=pointer]
+            - generic [ref=e424]:
+              - generic [ref=e425]:
+                - generic [ref=e426]: 2027-01-16
+                - textbox [ref=e427]: "Fondo Base + Fuerza: 6 min calentamiento + 36 min trote continuo suave ($7.3\\text{ km/h}$) + 5 min enfriamiento + Rutina B (20 min)"
+              - generic [ref=e428]:
+                - generic [ref=e429]:
+                  - generic [ref=e430]: "RPE:"
+                  - spinbutton [ref=e431]: "5"
+                - generic [ref=e432]:
+                  - generic [ref=e433]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e434] [cursor=pointer]
+            - generic [ref=e435]:
+              - generic [ref=e436]:
+                - generic [ref=e437]: 2027-01-17
+                - textbox [ref=e438]: "Descanso total: Recuperación completa"
+              - generic [ref=e439]:
+                - generic [ref=e440]:
+                  - generic [ref=e441]: "RPE:"
+                  - spinbutton [ref=e442]: "1"
+                - generic [ref=e443]:
+                  - generic [ref=e444]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e445] [cursor=pointer]
+        - generic [ref=e446]:
+          - heading "Semana 9 (4 sesiones)" [level=4] [ref=e447]
+          - generic [ref=e448]:
+            - generic [ref=e449]:
+              - generic [ref=e450]:
+                - generic [ref=e451]: 2027-01-18
+                - textbox [ref=e452]: "Ritmo Controlado + Fuerza: 6 min calentamiento + 28 min trote ($7.5\\text{ km/h}$) con 4 bloques de 3 min a $8.0\\text{ km/h}$ + 5 min enfriamiento + Rutina A (20 min)"
+              - generic [ref=e453]:
+                - generic [ref=e454]:
+                  - generic [ref=e455]: "RPE:"
+                  - spinbutton [ref=e456]: "6"
+                - generic [ref=e457]:
+                  - generic [ref=e458]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e459] [cursor=pointer]
+            - generic [ref=e460]:
+              - generic [ref=e461]:
+                - generic [ref=e462]: 2027-01-19
+                - textbox [ref=e463]: "Descanso total / Movilidad: Recuperación completa"
+              - generic [ref=e464]:
+                - generic [ref=e465]:
+                  - generic [ref=e466]: "RPE:"
+                  - spinbutton [ref=e467]: "1"
+                - generic [ref=e468]:
+                  - generic [ref=e469]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e470] [cursor=pointer]
+            - generic [ref=e471]:
+              - generic [ref=e472]:
+                - generic [ref=e473]: 2027-01-23
+                - textbox [ref=e474]: "Fondo Largo + Fuerza: 7 min calentamiento + 42 min trote continuo suave ($7.3\\text{ km/h}$) + 5 min enfriamiento + Rutina B (20 min)"
+              - generic [ref=e475]:
+                - generic [ref=e476]:
+                  - generic [ref=e477]: "RPE:"
+                  - spinbutton [ref=e478]: "6"
+                - generic [ref=e479]:
+                  - generic [ref=e480]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e481] [cursor=pointer]
+            - generic [ref=e482]:
+              - generic [ref=e483]:
+                - generic [ref=e484]: 2027-01-24
+                - textbox [ref=e485]: "Descanso total: Recuperación completa"
+              - generic [ref=e486]:
+                - generic [ref=e487]:
+                  - generic [ref=e488]: "RPE:"
+                  - spinbutton [ref=e489]: "1"
+                - generic [ref=e490]:
+                  - generic [ref=e491]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e492] [cursor=pointer]
+        - generic [ref=e493]:
+          - heading "Semana 10 (4 sesiones)" [level=4] [ref=e494]
+          - generic [ref=e495]:
+            - generic [ref=e496]:
+              - generic [ref=e497]:
+                - generic [ref=e498]: 2027-01-25
+                - textbox [ref=e499]: "Rodaje Ligero + Fuerza: 6 min calentamiento + 20 min trote muy suave ($7.2\\text{ km/h}$) + 5 min enfriamiento + Rutina A ligera (15 min)"
+              - generic [ref=e500]:
+                - generic [ref=e501]:
+                  - generic [ref=e502]: "RPE:"
+                  - spinbutton [ref=e503]: "5"
+                - generic [ref=e504]:
+                  - generic [ref=e505]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e506] [cursor=pointer]
+            - generic [ref=e507]:
+              - generic [ref=e508]:
+                - generic [ref=e509]: 2027-01-26
+                - textbox [ref=e510]: "Descanso total / Movilidad: Asimilación de carga"
+              - generic [ref=e511]:
+                - generic [ref=e512]:
+                  - generic [ref=e513]: "RPE:"
+                  - spinbutton [ref=e514]: "1"
+                - generic [ref=e515]:
+                  - generic [ref=e516]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e517] [cursor=pointer]
+            - generic [ref=e518]:
+              - generic [ref=e519]:
+                - generic [ref=e520]: 2027-01-30
+                - textbox [ref=e521]: "**Prueba de Control 2**: 8 min calentamiento + **38 min de trote continuo cómodo** ($7.5\\text{ km/h}$, aprox. 5K) + 5 min enfriamiento"
+              - generic [ref=e522]:
+                - generic [ref=e523]:
+                  - generic [ref=e524]: "RPE:"
+                  - spinbutton [ref=e525]: "6"
+                - generic [ref=e526]:
+                  - generic [ref=e527]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e528] [cursor=pointer]
+            - generic [ref=e529]:
+              - generic [ref=e530]:
+                - generic [ref=e531]: 2027-01-31
+                - textbox [ref=e532]: "Descanso total: Recuperación completa"
+              - generic [ref=e533]:
+                - generic [ref=e534]:
+                  - generic [ref=e535]: "RPE:"
+                  - spinbutton [ref=e536]: "1"
+                - generic [ref=e537]:
+                  - generic [ref=e538]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e539] [cursor=pointer]
+        - generic [ref=e540]:
+          - heading "Semana 11 (4 sesiones)" [level=4] [ref=e541]
+          - generic [ref=e542]:
+            - generic [ref=e543]:
+              - generic [ref=e544]:
+                - generic [ref=e545]: 2027-02-01
+                - textbox [ref=e546]: "Ritmo Sostenido + Fuerza: 6 min calentamiento + 10 min a $7.4\\text{ km/h}$ + 15 min a $7.8\\text{ km/h}$ + 5 min a $7.2\\text{ km/h}$ + 5 min enfriamiento + Rutina A (18 min)"
+              - generic [ref=e547]:
+                - generic [ref=e548]:
+                  - generic [ref=e549]: "RPE:"
+                  - spinbutton [ref=e550]: "6"
+                - generic [ref=e551]:
+                  - generic [ref=e552]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e553] [cursor=pointer]
+            - generic [ref=e554]:
+              - generic [ref=e555]:
+                - generic [ref=e556]: 2027-02-02
+                - textbox [ref=e557]: "Descanso total / Movilidad: Recuperación completa"
+              - generic [ref=e558]:
+                - generic [ref=e559]:
+                  - generic [ref=e560]: "RPE:"
+                  - spinbutton [ref=e561]: "1"
+                - generic [ref=e562]:
+                  - generic [ref=e563]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e564] [cursor=pointer]
+            - generic [ref=e565]:
+              - generic [ref=e566]:
+                - generic [ref=e567]: 2027-02-06
+                - textbox [ref=e568]: "Fondo Largo 10K: 7 min calentamiento + 48 min trote continuo suave ($7.4\\text{ km/h}$) + 5 min enfriamiento + Rutina B ligera (15 min)"
+              - generic [ref=e569]:
+                - generic [ref=e570]:
+                  - generic [ref=e571]: "RPE:"
+                  - spinbutton [ref=e572]: "6"
+                - generic [ref=e573]:
+                  - generic [ref=e574]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e575] [cursor=pointer]
+            - generic [ref=e576]:
+              - generic [ref=e577]:
+                - generic [ref=e578]: 2027-02-07
+                - textbox [ref=e579]: "Descanso total: Recuperación completa"
+              - generic [ref=e580]:
+                - generic [ref=e581]:
+                  - generic [ref=e582]: "RPE:"
+                  - spinbutton [ref=e583]: "1"
+                - generic [ref=e584]:
+                  - generic [ref=e585]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e586] [cursor=pointer]
+        - generic [ref=e587]:
+          - heading "Semana 12 (4 sesiones)" [level=4] [ref=e588]
+          - generic [ref=e589]:
+            - generic [ref=e590]:
+              - generic [ref=e591]:
+                - generic [ref=e592]: 2027-02-08
+                - textbox [ref=e593]: "Ritmo Controlado + Fuerza: 6 min calentamiento + 3 x (8 min a $7.9\\text{ km/h}$ / 2 min trote suave a $7.0\\text{ km/h}$) + 5 min enfriamiento + Rutina A (18 min)"
+              - generic [ref=e594]:
+                - generic [ref=e595]:
+                  - generic [ref=e596]: "RPE:"
+                  - spinbutton [ref=e597]: "7"
+                - generic [ref=e598]:
+                  - generic [ref=e599]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e600] [cursor=pointer]
+            - generic [ref=e601]:
+              - generic [ref=e602]:
+                - generic [ref=e603]: 2027-02-09
+                - textbox [ref=e604]: "Descanso total / Movilidad: Recuperación completa"
+              - generic [ref=e605]:
+                - generic [ref=e606]:
+                  - generic [ref=e607]: "RPE:"
+                  - spinbutton [ref=e608]: "1"
+                - generic [ref=e609]:
+                  - generic [ref=e610]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e611] [cursor=pointer]
+            - generic [ref=e612]:
+              - generic [ref=e613]:
+                - generic [ref=e614]: 2027-02-13
+                - textbox [ref=e615]: "Fondo Extendido: 7 min calentamiento + 52 min trote continuo suave ($7.4\\text{ km/h}$) + 5 min enfriamiento"
+              - generic [ref=e616]:
+                - generic [ref=e617]:
+                  - generic [ref=e618]: "RPE:"
+                  - spinbutton [ref=e619]: "6"
+                - generic [ref=e620]:
+                  - generic [ref=e621]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e622] [cursor=pointer]
+            - generic [ref=e623]:
+              - generic [ref=e624]:
+                - generic [ref=e625]: 2027-02-14
+                - textbox [ref=e626]: "Descanso total: Recuperación completa"
+              - generic [ref=e627]:
+                - generic [ref=e628]:
+                  - generic [ref=e629]: "RPE:"
+                  - spinbutton [ref=e630]: "1"
+                - generic [ref=e631]:
+                  - generic [ref=e632]: "Estado:"
+                  - text: Pendiente
+                - button "Guardar" [ref=e633] [cursor=pointer]
+    - generic [ref=e47]:
+      - heading "Actualizar Plan o Semana mediante Markdown" [level=3] [ref=e48]
+      - paragraph [ref=e49]: "Selecciona un atleta arriba, pega el bloque Markdown semanal (ej: **Semana 1** con su tabla) y actualiza automáticamente."
+      - generic [ref=e50]:
+        - 'textbox "**Semana 1: Primeros pasos** | Día | Sesión | Detalle | Esfuerzo | | --- | --- | --- | --- | | Lunes | Intervalos | ... | 5 |" [ref=e51]':
+          - /placeholder: "**Semana 1: Primeros pasos**\n| Día | Sesión | Detalle | Esfuerzo |\n| --- | --- | --- | --- |\n| Lunes | Intervalos | ... | 5 |"
+        - button "Actualizar Plan / Semana por Markdown" [ref=e52] [cursor=pointer]

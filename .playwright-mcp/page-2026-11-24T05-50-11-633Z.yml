@@ -1,0 +1,74 @@
+- generic [ref=f17e2]:
+  - banner [ref=f17e3]:
+    - generic [ref=f17e4]:
+      - heading "Runners Sin Edad" [level=1] [ref=f17e5]
+      - paragraph [ref=f17e6]: Metodología A Tu Marca · Plan Personalizado
+    - generic [ref=f17e8]:
+      - generic [ref=f17e9]: Cargando...
+      - combobox [ref=f17e10] [cursor=pointer]:
+        - option "Edith Montalvo Chavez (edith-montalvo-chavez)" [selected]
+        - option "Emilio Raid Ramirez Valle (emilio-raid-ramirez-valle)"
+        - option "Israel Mendoza (israel-mendoza)"
+        - option "Renata Ramirez (renata-ramirez)"
+        - option "Ruben Omar Ramirez (ruben-omar-ramirez)"
+        - option "Ruben Demo (runner-demo)"
+  - generic [ref=f17e11]:
+    - generic [ref=f17e12]:
+      - heading "🏃 Periodización y Calendario" [level=2] [ref=f17e13]:
+        - generic [ref=f17e14]: 🏃
+        - text: Periodización y Calendario
+      - generic [ref=f17e15]: "Plan: -- → --"
+    - generic [ref=f17e16]:
+      - generic [ref=f17e17]: Base (Sem 1-3)
+      - generic [ref=f17e18]: Fuerza (Sem 4-6)
+      - generic [ref=f17e19]: Velocidad (Sem 7-9)
+      - generic [ref=f17e20]: Taper (Sem 10-12)
+    - paragraph [ref=f17e23]: "Fase 1: Construcción de Base Aeróbica."
+  - generic [ref=f17e24]:
+    - generic [ref=f17e26]:
+      - heading "Entrenamiento de Hoy Hoy" [level=3] [ref=f17e27]:
+        - generic [ref=f17e28]: Entrenamiento de Hoy
+        - generic [ref=f17e29]: Hoy
+      - generic [ref=f17e31]:
+        - paragraph [ref=f17e32]: Cargando sesión...
+        - generic [ref=f17e33]:
+          - generic [ref=f17e34]: "RPE Objetivo: --"
+          - generic [ref=f17e35]: Pendiente
+    - generic [ref=f17e37]:
+      - heading "Métricas y Avances" [level=3] [ref=f17e38]
+      - paragraph [ref=f17e40]: Progreso de Sesiones (Semanas 1 a 12)
+  - generic [ref=f17e43]:
+    - generic [ref=f17e44]:
+      - generic [ref=f17e45]:
+        - heading "Analítica Fisiológica & Asistente IA" [level=2] [ref=f17e46]
+        - paragraph [ref=f17e47]: Monitoreo de VO2max, estado de fatiga y recomendaciones automáticas de entrenamiento
+      - button "🤖 Generar Feedback Semanal IA" [ref=f17e48] [cursor=pointer]
+    - generic [ref=f17e49]:
+      - heading "Evolución de VO2max & Prueba de Cooper" [level=3] [ref=f17e51]
+      - generic [ref=f17e54]:
+        - heading "Estado de Carga y Fatiga" [level=3] [ref=f17e55]
+        - generic [ref=f17e56]: Cargando estado de fatiga...
+        - heading "Predicciones de Carrera (IA)" [level=3] [ref=f17e57]
+        - generic [ref=f17e58]:
+          - generic [ref=f17e59]:
+            - generic [ref=f17e60]: Pronóstico 5K
+            - text: "--:--"
+          - generic [ref=f17e61]:
+            - generic [ref=f17e62]: Pronóstico 10K
+            - text: "--:--"
+  - generic [ref=f17e65]:
+    - heading "3. Calendario Semanal en Curso" [level=2] [ref=f17e66]
+    - paragraph [ref=f17e67]: Sesiones programadas de lunes a domingo para la semana actual de entrenamiento (Metodología A Tu Marca)
+  - generic [ref=f17e70]:
+    - heading "Guía Metodológica · Los 8 Puntos Clave" [level=2] [ref=f17e71]
+    - paragraph [ref=f17e72]: Fundamentos del plan oficial de 12 semanas (Metodología A Tu Marca)
+    - generic [ref=f17e73]:
+      - generic [ref=f17e74]:
+        - strong [ref=f17e75]: 1. Tu Punto de Partida
+        - paragraph [ref=f17e76]: Nivel 1 (menos de 20 min continuos). Enfoque en base aeróbica para 5K sin equipo, terreno mixto y consideración de altitud de Pachuca.
+      - generic [ref=f17e77]:
+        - strong [ref=f17e78]: 2. Cómo Vas a Entrenar
+        - paragraph [ref=f17e79]: "Escala de esfuerzo RPE 1-10 (3-4 caminata, 5-6 trote suave). Prueba del habla obligatoria: poder decir frases completas sin ahogarse."
+      - generic [ref=f17e80]:
+        - strong [ref=f17e81]: 3. Calendario Semanal
+        - paragraph [ref=f17e82]: "3 bloques periodizados: Adaptación (1-4), Construcción de resistencia (5-8) y Consolidación 5K (9-12)."

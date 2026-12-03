@@ -743,6 +743,7 @@
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
+                        completed: completed,
                         rpe: completed ? (rpeVal || 5) : 5,
                         notes: notesVal
                     })

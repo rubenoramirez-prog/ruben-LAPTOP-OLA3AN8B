@@ -1,0 +1,38 @@
+- generic [ref=f1e1]:
+  - generic [ref=f1e3]:
+    - heading "Acceso Corredor" [level=2] [ref=f1e4]
+    - paragraph [ref=f1e5]: Ingresa tu ID de miembro para cargar tu plan.
+    - 'textbox "Ej: runner-demo" [active] [ref=f1e6]'
+    - button "Entrar al Plan" [ref=f1e7] [cursor=pointer]
+  - generic [ref=f1e8]:
+    - banner [ref=f1e9]:
+      - generic [ref=f1e10]:
+        - heading "Runners Sin Edad" [level=1] [ref=f1e11]
+        - paragraph [ref=f1e12]: Plan Personalizado | Atleta
+      - generic [ref=f1e13]:
+        - link "Panel Coach" [ref=f1e14] [cursor=pointer]:
+          - /url: coach.html
+        - generic [ref=f1e15]: Cargando...
+    - generic [ref=f1e17]:
+      - heading "🏃 Estado de Periodización" [level=2] [ref=f1e18]:
+        - generic [ref=f1e19]: 🏃
+        - text: Estado de Periodización
+      - generic [ref=f1e20]:
+        - generic [ref=f1e21]: Base
+        - generic [ref=f1e22]: Fuerza
+        - generic [ref=f1e23]: Velocidad
+        - generic [ref=f1e24]: Taper
+      - paragraph [ref=f1e26]: Sincronizando con el Coach...
+    - generic [ref=f1e27]:
+      - generic [ref=f1e28]:
+        - heading "Entrenamiento de Hoy" [level=3] [ref=f1e29]
+        - generic [ref=f1e31]:
+          - paragraph [ref=f1e32]: Cargando sesión...
+          - generic [ref=f1e33]:
+            - generic [ref=f1e34]: "RPE Objetivo: --"
+            - generic [ref=f1e35]: Pendiente
+      - generic [ref=f1e36]:
+        - heading "Progreso y Métricas" [level=3] [ref=f1e37]
+        - button "Exportar JSON de Progreso" [ref=f1e38] [cursor=pointer]
+        - link "Suite de Planes" [ref=f1e39] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/planes-entreno/index.html

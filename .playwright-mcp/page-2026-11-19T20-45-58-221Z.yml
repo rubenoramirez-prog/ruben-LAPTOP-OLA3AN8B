@@ -1,0 +1,124 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e2]:
+    - generic [ref=f2e3]: A Tu Marca · Suite de Planes
+    - heading "Generador de Plan Semanal" [level=1] [ref=f2e5]
+    - paragraph [ref=f2e6]: A Tu Marca — Coaching y Periodización de Running (35+ y Principiantes)
+    - generic [ref=f2e11]:
+      - generic [ref=f2e12]:
+        - generic [ref=f2e13]: Nombre Completo del Atleta
+        - textbox "Nombre Completo del Atleta" [ref=f2e14]:
+          - /placeholder: Ej. Renata Ramírez
+      - generic [ref=f2e15]:
+        - generic [ref=f2e16]:
+          - generic [ref=f2e17]: Edad
+          - spinbutton "Edad" [ref=f2e18]
+        - generic [ref=f2e19]:
+          - generic [ref=f2e20]: Meta / Objetivo Principal
+          - combobox "Meta / Objetivo Principal" [ref=f2e21]:
+            - option "Selecciona meta..." [selected]
+            - option "5K"
+            - option "10K"
+            - option "Medio Maratón (21K)"
+            - option "Maratón (42K)"
+            - option "Salud y Condición Física"
+      - generic [ref=f2e22]:
+        - generic [ref=f2e23]:
+          - generic [ref=f2e24]: Peso (kg)
+          - spinbutton "Peso (kg)" [ref=f2e25]
+        - generic [ref=f2e26]:
+          - generic [ref=f2e27]: Estatura (cm)
+          - spinbutton "Estatura (cm)" [ref=f2e28]
+      - generic [ref=f2e29]:
+        - generic [ref=f2e30]:
+          - generic [ref=f2e31]: Fecha Objetivo / Carrera
+          - textbox "Fecha Objetivo / Carrera" [ref=f2e32]:
+            - /placeholder: Ej. 15 de Diciembre / No indicado
+        - generic [ref=f2e33]:
+          - generic [ref=f2e34]: Mejor Marca Reciente
+          - textbox "Mejor Marca Reciente" [ref=f2e35]:
+            - /placeholder: Ej. 25 min en 5K / No se
+      - generic [ref=f2e36]:
+        - generic [ref=f2e37]: Test de Cooper (12 min) & VO2max
+        - paragraph [ref=f2e38]: Ingresa metros recorridos en 12 minutos para estimar VO2max y nivel aeróbico.
+        - generic [ref=f2e39]:
+          - spinbutton "Metros (ej. 2400)" [ref=f2e40]
+          - button "Calcular" [ref=f2e41] [cursor=pointer]
+      - generic [ref=f2e42]:
+        - generic [ref=f2e43]: Nivel y Experiencia Actual
+        - combobox "Nivel y Experiencia Actual" [ref=f2e44]:
+          - option "Selecciona experiencia..." [selected]
+          - option "Principiante (Corro menos de 20 min seguidos)"
+          - option "Intermedio (6-18 meses corriendo continuo)"
+          - option "Avanzado (18+ meses, rodajes estructurados)"
+      - generic [ref=f2e45]:
+        - generic [ref=f2e46]: Kilometraje Semanal Objetivo (km)
+        - spinbutton "Kilometraje Semanal Objetivo (km)" [ref=f2e47]
+      - generic [ref=f2e48]:
+        - generic [ref=f2e49]: Días Disponibles para Entrenar
+        - generic [ref=f2e50]:
+          - generic [ref=f2e51]:
+            - checkbox "Lunes" [checked] [ref=f2e52] [cursor=pointer]
+            - generic [ref=f2e53] [cursor=pointer]: Lunes
+          - generic [ref=f2e54]:
+            - checkbox "Martes" [checked] [ref=f2e55] [cursor=pointer]
+            - generic [ref=f2e56] [cursor=pointer]: Martes
+          - generic [ref=f2e57]:
+            - checkbox "Miércoles" [checked] [ref=f2e58] [cursor=pointer]
+            - generic [ref=f2e59] [cursor=pointer]: Miércoles
+          - generic [ref=f2e60]:
+            - checkbox "Jueves" [checked] [ref=f2e61] [cursor=pointer]
+            - generic [ref=f2e62] [cursor=pointer]: Jueves
+          - generic [ref=f2e63]:
+            - checkbox "Viernes" [ref=f2e64] [cursor=pointer]
+            - generic [ref=f2e65] [cursor=pointer]: Viernes
+          - generic [ref=f2e66]:
+            - checkbox "Sábado" [ref=f2e67] [cursor=pointer]
+            - generic [ref=f2e68] [cursor=pointer]: Sábado
+          - generic [ref=f2e69]:
+            - checkbox "Domingo" [ref=f2e70] [cursor=pointer]
+            - generic [ref=f2e71] [cursor=pointer]: Domingo
+      - generic [ref=f2e72]:
+        - generic [ref=f2e73]: Tiempo por Sesión
+        - combobox "Tiempo por Sesión" [ref=f2e74]:
+          - option "30 a 45 min"
+          - option "45 a 60 min" [selected]
+          - option "60 a 90 min"
+          - option "90+ min (Avanzado)"
+      - generic [ref=f2e75]:
+        - generic [ref=f2e76]: Terreno y Horario Habitual
+        - combobox "Terreno y Horario Habitual" [ref=f2e77]:
+          - option "Asfalto / Mañana" [selected]
+          - option "Asfalto / Tarde"
+          - option "Pista / Mañana"
+          - option "Pista / Tarde"
+          - option "Mixto (Asfalto y Terracería) / Mañana"
+          - option "Mixto (Asfalto y Terracería) / Tarde"
+          - option "Treadmill (Caminadora) / Interior"
+      - generic [ref=f2e78]:
+        - generic [ref=f2e79]: Equipo / Acceso a Pesas o Ligas
+        - combobox "Equipo / Acceso a Pesas o Ligas" [ref=f2e80]:
+          - option "Nada / Sin acceso a equipo (Peso corporal)" [selected]
+          - option "Ligas de resistencia"
+          - option "Mancuernas ligeras / En casa"
+          - option "Gimnasio completo (Pesas y máquinas)"
+      - generic [ref=f2e81]:
+        - generic [ref=f2e82]: Lesiones o Molestias Actuales / Pasadas
+        - combobox "Lesiones o Molestias Actuales / Pasadas" [ref=f2e83]:
+          - option "Ninguna" [selected]
+          - option "Molestia leve en rodilla / Tendón rotuliano"
+          - option "Fascitis plantar leve"
+          - option "Molestia lumbar ocasional"
+          - option "Recuperación de lesión pasada (controlada)"
+      - generic [ref=f2e84]:
+        - generic [ref=f2e85]: Condiciones Médicas Declaradas
+        - combobox "Condiciones Médicas Declaradas" [ref=f2e86]:
+          - option "Ninguna" [selected]
+          - option "Hipertensión controlada"
+          - option "Asma leve / Controlada"
+          - option "Diabetes tipo 2 controlada"
+          - option "Otra condición médica controlada"
+      - button "GENERAR PLAN 12 SEMANAS (ESTILO GOOGLE FORM)" [ref=f2e87] [cursor=pointer]
+      - generic [ref=f2e88]: 💡 Basado en el cuestionario oficial de admisión de "A Tu Marca" — Coach Ruben Ramírez.
+  - contentinfo [ref=f2e90]:
+    - strong [ref=f2e91]: A Tu Marca
+    - text: — Coaching para corredores 35+ por Ruben Ramírez

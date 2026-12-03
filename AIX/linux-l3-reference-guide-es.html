@@ -1,0 +1,1572 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Guía de Referencia L3 Linux – RHEL / SUSE (Estilo AIX)</title>
+    <style>
+        html {background:#0d1117;}
+        body {background:#0d1117; color:#e6edf3; font-family:'Inter', sans-serif; margin:0;}
+        p, li, td, dl, dd {color:#e6edf3;}
+        strong {color:#e6edf3;}
+        a {color:#58a6ff;}
+        h1 {font-family: 'Oswald', sans-serif; color:#f0883e; border-bottom:2px solid #f0883e; padding-bottom:8px; font-size:2rem;}
+        h2 {font-family: 'Oswald', sans-serif; color:#3fb950; border-left:4px solid #3fb950; padding-left:12px; margin-top:40px; font-size:1.5rem;}
+        h3 {font-family: 'Oswald', sans-serif; color:#58a6ff; margin-top:24px; font-size:1.2rem;}
+        h4 {color:#8b949e; margin-top:16px;}
+        code {background:#161b22; color:#f0883e; padding:2px 6px; border-radius:4px; font-size:0.9em;}
+        pre {background:#161b22; border:1px solid #30363d; padding:12px; border-radius:6px; overflow-x:auto; margin:10px 0;}
+        pre code {background:none; color:#e6edf3; padding:0; font-size:0.85em;}
+        table {border-collapse:collapse; width:100%; margin:12px 0; font-size:0.85em;}
+        th, td {border:1px solid #30363d; padding:8px 10px; text-align:left;}
+        th {background:#161b22; color:#f0883e; font-weight:600;}
+        tr:nth-child(even) td {background:#161b22;}
+        .note {background:#1f3a5f; border-left:4px solid #58a6ff; padding:10px 14px; margin:12px 0; border-radius:0 6px 6px 0;}
+        .warn {background:#5f3a1f; border-left:4px solid #f0883e; padding:10px 14px; margin:12px 0; border-radius:0 6px 6px 0;}
+        .tip {background:#1f5f3a; border-left:4px solid #3fb950; padding:10px 14px; margin:12px 0; border-radius:0 6px 6px 0;}
+        .cmd-rhel {color:#ee4d2d;}
+        .cmd-suse {color:#3fb950;}
+        .section {margin-bottom:40px;}
+
+
+        .toc {width: 280px; min-width: 280px; position: sticky; top: 0; height: 100vh; background:#161b22; border-right:1px solid #30363d; padding: 20px 15px; box-sizing: border-box; overflow-y:auto; z-index: 100;}
+        main {flex: 1; padding: 30px 40px; max-width: calc(100% - 280px); box-sizing: border-box; overflow-x: auto;}
+
+        .toc a {color:#58a6ff; text-decoration:none; display:block; padding:4px 0; font-size:0.9em; border-bottom:1px solid #21262d;}
+        .toc a:hover {color:#f0883e;}
+        .toc h3 {margin:0 0 8px; font-size:1rem; color:#f0883e;}
+        @media (max-width: 768px) {.toc {position:static; max-height:none; margin-bottom:20px;}}
+        .kpi {display:inline-block; background:#161b22; border:1px solid #30363d; padding:4px 10px; border-radius:4px; margin:2px; font-size:0.8em; color:#a5d6ff;}
+    </style>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="frame-container" style="display: flex; flex-direction: row;">
+
+<nav class="toc">
+    <h3>📋 Tabla de Contenidos</h3>
+    <a href="#pkg">1. Gestión de Paquetes</a>
+    <a href="#svc">2. Systemd y Servicios</a>
+    <a href="#storage">3. Almacenamiento (LVM, FS, RAID)</a>
+    <a href="#net">4. Red y Firewall</a>
+    <a href="#kernel">5. Kernel y Arranque</a>
+    <a href="#perf">6. Rendimiento y Afinación</a>
+    <a href="#sec">7. Hardening y Seguridad</a>
+    <a href="#logs">8. Logs, Auditoría y Monitoreo</a>
+    <a href="#bu">9. Respaldo y Recuperación</a>
+    <a href="#ha">10. Alta Disponibilidad (Pacemaker/Corosync)</a>
+    <a href="#cont">11. Contenedores (Podman/Buildah)</a>
+    <a href="#auto">12. Automatización (Ansible, Satellite, SUSE Manager)</a>
+    <a href="#trouble">13. Troubleshooting L3 – Flujos y Runbooks</a>
+    <a href="#leapp">14. Migración LEAPP RHEL 8→9</a>
+    <a href="#cheatsheet">15. Cheatsheet RHEL ↔ SUSE ↔ AIX</a>
+</nav>
+
+<main>
+
+<h1>Guía de Referencia L3 Linux – RHEL 8/9 y SLES 15</h1>
+<p style="color:#8b949e;">Equivalente a la guía L3 de AIX – Comandos, flujos y runbooks para soporte empresarial</p>
+
+<!-- 1. PACKAGE MANAGEMENT -->
+<section id="pkg" class="section">
+<h2>1. Gestión de Paquetes</h2>
+
+<h3>1.1 Repositorios y Suscripciones</h3>
+<table>
+<thead><tr><th>Acción</th><th>RHEL (dnf/yum)</th><th>SUSE (zypper)</th></tr></thead>
+<tbody>
+<tr><td>Listar repos habilitados</td><td><code class="cmd-rhel">dnf repolist -v</code></td><td><code class="cmd-suse">zypper lr -E</code></td></tr>
+<tr><td>Agregar repo</td><td><code class="cmd-rhel">dnf config-manager --add-repo <url></code></td><td><code class="cmd-suse">zypper ar -f <url> <alias></code></td></tr>
+<tr><td>Habilitar/Deshabilitar repo</td><td><code class="cmd-rhel">dnf config-manager --set-enabled/disabled <repo></code></td><td><code class="cmd-suse">zypper mr -e/-d <alias></code></td></tr>
+<tr><td>Registrar suscripción</td><td><code class="cmd-rhel">subscription-manager register --org=<org> --activationkey=<key></code></td><td><code class="cmd-suse">SUSEConnect -r <regcode> -e <email></code></td></tr>
+<tr><td>Listar suscripciones consumidas</td><td><code class="cmd-rhel">subscription-manager list --consumed</code></td><td><code class="cmd-suse">SUSEConnect -s</code></td></tr>
+<tr><td>Adjuntar pool específico</td><td><code class="cmd-rhel">subscription-manager attach --pool=<pool_id></code></td><td><code class="cmd-suse">SUSEConnect -p <product></code></td></tr>
+</tbody>
+</table>
+
+<h3>1.2 Instalación, Actualizaciones y Consultas</h3>
+<table>
+<thead><tr><th>Acción</th><th>RHEL</th><th>SUSE</th></tr></thead>
+<tbody>
+<tr><td>Instalar paquete</td><td><code class="cmd-rhel">dnf install -y <pkg></code></td><td><code class="cmd-suse">zypper in -y <pkg></code></td></tr>
+<tr><td>Actualizar todo</td><td><code class="cmd-rhel">dnf update -y</code></td><td><code class="cmd-suse">zypper up -y</code></td></tr>
+<tr><td>Actualizar solo seguridad</td><td><code class="cmd-rhel">dnf update --security</code></td><td><code class="cmd-suse">zypper patch --category=security</code></td></tr>
+<tr><td>Buscar paquete</td><td><code class="cmd-rhel">dnf search <term></code></td><td><code class="cmd-suse">zypper se <term></code></td></tr>
+<tr><td>Información del paquete</td><td><code class="cmd-rhel">dnf info <pkg></code></td><td><code class="cmd-suse">zypper if <pkg></code></td></tr>
+<tr><td>Listar instalados</td><td><code class="cmd-rhel">dnf list installed | grep <pkg></code></td><td><code class="cmd-suse">zypper se -i <pkg></code></td></tr>
+<tr><td>¿A qué paquete pertenece el archivo?</td><td><code class="cmd-rhel">dnf provides </path/file></code></td><td><code class="cmd-suse">zypper search -f </path/file></code></td></tr>
+<tr><td>Verificar integridad del RPM</td><td><code class="cmd-rhel">rpm -V <pkg></code></td><td><code class="cmd-suse">rpm -V <pkg></code></td></tr>
+<tr><td>Descargar sin instalar</td><td><code class="cmd-rhel">dnf download <pkg></code></td><td><code class="cmd-suse">zypper download <pkg></code></td></tr>
+<tr><td>Limpiar caché</td><td><code class="cmd-rhel">dnf clean all; rm -rf /var/cache/dnf</code></td><td><code class="cmd-suse">zypper clean -a</code></td></tr>
+<tr><td>Reinstalar paquete</td><td><code class="cmd-rhel">dnf reinstall -y <pkg></code></td><td><code class="cmd-suse">zypper in -f <pkg></code></td></tr>
+<tr><td>Bajar de versión</td><td><code class="cmd-rhel">dnf downgrade <pkg>-<ver></code></td><td><code class="cmd-suse">zypper in --oldpackage <pkg>=<ver></code></td></tr>
+</tbody>
+</table>
+
+<div class="tip"><strong>Tip L3:</strong> En RHEL 9 usa <code>dnf</code> (symlink a dnf4). En RHEL 8 <code>yum</code> es un symlink a <code>dnf</code>. Para transacciones atómicas: <code>dnf --downloadonly --downloaddir=/tmp/rpms update</code> y luego <code>rpm -Uvh /tmp/rpms/*.rpm</code> dentro de una ventana de mantenimiento.</div>
+
+<h3>1.3 Módulos y Streams (RHEL 8/9)</h3>
+<pre><code class="cmd-rhel"># Listar módulos disponibles
+dnf module list
+
+# Instalar un stream específico (p. ej. Node.js 18)
+dnf module install nodejs:18/common -y
+
+# Cambiar de stream (reset + install)
+dnf module reset nodejs -y
+dnf module install nodejs:20/common -y
+
+# Ver los perfiles del módulo
+dnf module info nodejs:18</code></pre>
+
+<h3>1.4 Transacciones y Rollback</h3>
+<pre><code class="cmd-rhel"># Ver historial de transacciones
+dnf history
+
+# Información de la transacción ID 42
+dnf history info 42
+
+# Revertir la transacción 42
+dnf history rollback 42
+
+# Deshacer la última transacción
+dnf history undo last</code></pre>
+<pre><code class="cmd-suse"># Ver historial (requiere snapshots btrfs o logs de zypper)
+zypper history
+
+# Rollback con snapper (si root está en btrfs)
+snapper list
+snapper undochange <pre-num>..<post-num></code></pre>
+</section>
+
+<!-- 2. SYSTEMD & SERVICES -->
+<section id="svc" class="section">
+<h2>2. Systemd y Servicios</h2>
+
+<h3>2.1 Gestión Básica</h3>
+<table>
+<thead><tr><th>Acción</th><th>Comando (Ambos)</th></tr></thead>
+<tbody>
+<tr><td>Iniciar servicio</td><td><code>systemctl start <svc></code></td></tr>
+<tr><td>Detener servicio</td><td><code>systemctl stop <svc></code></td></tr>
+<tr><td>Reiniciar</td><td><code>systemctl restart <svc></code></td></tr>
+<tr><td>Recargar configuración</td><td><code>systemctl reload <svc></code></td></tr>
+<tr><td>Habilitar en el arranque</td><td><code>systemctl enable <svc></code></td></tr>
+<tr><td>Deshabilitar</td><td><code>systemctl disable <svc></code></td></tr>
+<tr><td>Estado detallado</td><td><code>systemctl status -l <svc></code></td></tr>
+<tr><td>¿Está habilitado?</td><td><code>systemctl is-enabled <svc></code></td></tr>
+<tr><td>¿Está activo?</td><td><code>systemctl is-active <svc></code></td></tr>
+<tr><td>Enmascarar (impedir el inicio)</td><td><code>systemctl mask <svc></code></td></tr>
+<tr><td>Desenmascarar</td><td><code>systemctl unmask <svc></code></td></tr>
+</tbody>
+</table>
+
+<h3>2.2 Unit Files y Override</h3>
+<pre><code># Editar override (crea /etc/systemd/system/<svc>.d/override.conf)
+systemctl edit <svc>
+
+# Ver el unit file completo (incluye overrides)
+systemctl cat <svc>
+
+# Ver dependencias
+systemctl list-dependencies <svc> --before --after
+
+# Mostrar propiedades
+systemctl show <svc> -p FragmentPath,ExecStart,Environment,MemoryLimit</code></pre>
+
+<h3>2.3 Journalctl – Logs del Sistema</h3>
+<table>
+<thead><tr><th>Filtro</th><th>Comando</th></tr></thead>
+<tbody>
+<tr><td>Últimas 100 líneas</td><td><code>journalctl -n 100 -f</code></td></tr>
+<tr><td>Solo una unidad específica</td><td><code>journalctl -u <svc> -f</code></td></tr>
+<tr><td>Desde hoy</td><td><code>journalctl --since today</code></td></tr>
+<tr><td>Rango de tiempo</td><td><code>journalctl --since "2024-01-15 08:00" --until "2024-01-15 12:00"</code></td></tr>
+<tr><td>Prioridad error+crit</td><td><code>journalctl -p err..crit</code></td></tr>
+<tr><td>Solo kernel</td><td><code>journalctl -k</code></td></tr>
+<tr><td>Exportar a JSON</td><td><code>journalctl -o json-pretty > /tmp/logs.json</code></td></tr>
+<tr><td>Verificar integridad</td><td><code>journalctl --verify</code></td></tr>
+<tr><td>Vacuum (limpiar antiguos)</td><td><code>journalctl --vacuum-time=30d --vacuum-size=500M</code></td></tr>
+</tbody>
+</table>
+
+<h3>2.4 Servicios Críticos en L3</h3>
+<div class="kpi">sshd</div> <div class="kpi">chronyd/ntpd</div> <div class="kpi">firewalld/SuSEfirewall2</div> <div class="kpi">NetworkManager/wicked</div> <div class="kpi">rsyslog</div> <div class="kpi">auditd</div> <div class="kpi">crond</div> <div class="kpi">lvm2-monitor</div> <div class="kpi">multipathd</div> <div class="kpi">rngd</div> <div class="kpi">tuned</div>
+
+<div class="note"><strong>RHEL:</strong> <code>firewalld</code> por defecto. <strong>SUSE:</strong> <code>SuSEfirewall2</code> (SLES 15 SP2+) o <code>firewalld</code> (SP3+). NetworkManager en RHEL; <code>wicked</code> en SUSE (legado) o NetworkManager (moderno).</div>
+</section>
+
+<!-- 3. STORAGE -->
+<section id="storage" class="section">
+<h2>3. Almacenamiento – LVM, Filesystems, RAID, Multipath</h2>
+
+<h3>3.1 LVM – Ciclo de Vida Completo</h3>
+<table>
+<thead><tr><th>Fase</th><th>Comando</th><th>Descripción</th></tr></thead>
+<tbody>
+<tr><td>PV</td><td><code>pvcreate /dev/sdX</code></td><td>Inicializar Physical Volume</td></tr>
+<tr><td>PV</td><td><code>pvs / pvdisplay / pvscan</code></td><td>Listar/verificar/escanear PVs</td></tr>
+<tr><td>VG</td><td><code>vgcreate vg_name /dev/sdX</code></td><td>Crear Volume Group</td></tr>
+<tr><td>VG</td><td><code>vgextend vg_name /dev/sdY</code></td><td>Extender VG</td></tr>
+<tr><td>VG</td><td><code>vgreduce vg_name /dev/sdX</code></td><td>Remover PV (mover datos primero: <code>pvmove</code>)</td></tr>
+<tr><td>VG</td><td><code>vgs / vgdisplay / vgscan</code></td><td>Información del VG</td></tr>
+<tr><td>VG</td><td><code>vgchange -ay vg_name</code></td><td>Activar VG (importante en rescue)</td></tr>
+<tr><td>LV</td><td><code>lvcreate -L 50G -n lv_name vg_name</code></td><td>Crear LV lineal</td></tr>
+<tr><td>LV</td><td><code>lvcreate -L 50G -n lv_name vg_name -i 2 -I 64</code></td><td>LV en stripe (2 stripes, 64KB)</td></tr>
+<tr><td>LV</td><td><code>lvcreate -L 50G -n lv_name vg_name -m 1</code></td><td>LV mirror (RAID1)</td></tr>
+<tr><td>LV</td><td><code>lvcreate --type raid5 -i 3 -L 100G -n lv_raid vg_name</code></td><td>LV RAID5 (requiere 3+ PVs)</td></tr>
+<tr><td>LV</td><td><code>lvcreate -V 1T -T vg_name/thinpool -n thin_lv</code></td><td>Thin Provisioning</td></tr>
+<tr><td>LV</td><td><code>lvextend -L +20G -r /dev/vg/lv</code></td><td>Extender LV + FS (-r = redimensiona el fs)</td></tr>
+<tr><td>LV</td><td><code>lvreduce -L -10G -r /dev/vg/lv</code></td><td>Reducir LV + FS (¡desmontar primero!)</td></tr>
+<tr><td>LV</td><td><code>lvremove /dev/vg/lv</code></td><td>Eliminar LV</td></tr>
+<tr><td>Snap</td><td><code>lvcreate -L 10G -s -n snap_name /dev/vg/lv</code></td><td>Snapshot (thin: <code>-T vg/thinpool</code>)</td></tr>
+<tr><td>Snap</td><td><code>lvconvert --merge /dev/vg/snap_name</code></td><td>Fusionar snapshot (requiere reboot si es root)</td></tr>
+</tbody>
+</table>
+
+<div class="warn"><strong>Crítico en L3:</strong> Antes de <code>lvreduce</code> o <code>pvmove</code>: <code>fsck -f /dev/vg/lv</code> y respaldo. <code>pvmove</code> es en línea pero intensivo en I/O – usa <code>--atomic</code> para rollback automático si falla.</div>
+
+<h3>3.2 Filesystems – Creación, Verificación, Redimensionado</h3>
+<table>
+<thead><tr><th>FS</th><th>Crear</th><th>Verificar/Reparar</th><th>Redimensionar en línea</th><th>Redimensionar fuera de línea</th></tr></thead>
+<tbody>
+<tr><td>ext4</td><td><code>mkfs.ext4 -L label /dev/vg/lv</code></td><td><code>e2fsck -f /dev/vg/lv</code></td><td><code>resize2fs /dev/vg/lv</code></td><td><code>resize2fs /dev/vg/lv 50G</code></td></tr>
+<tr><td>xfs</td><td><code>mkfs.xfs -L label /dev/vg/lv</code></td><td><code>xfs_repair /dev/vg/lv</code></td><td><code>xfs_growfs /mountpoint</code></td><td><strong>No soporta reducción</strong></td></tr>
+<tr><td>btrfs</td><td><code>mkfs.btrfs -L label /dev/vg/lv</code></td><td><code>btrfs check --repair /dev/vg/lv</code></td><td><code>btrfs filesystem resize max /mountpoint</code></td><td><code>btrfs filesystem resize 50G /mountpoint</code></td></tr>
+</tbody>
+</table>
+
+<div class="note"><strong>Predeterminado en RHEL:</strong> xfs (/, /home). <strong>Predeterminado en SUSE:</strong> btrfs (/) + xfs (/var, /home). <code>xfs_growfs</code> requiere el punto de montaje, no el dispositivo. <code>btrfs</code> soporta snapshots nativos (<code>btrfs subvolume snapshot</code>) y deduplicación (<code>duperemove</code>).</div>
+
+<h3>3.3 Multipath (DM-Multipath)</h3>
+<pre><code># Configuración estándar /etc/multipath.conf
+defaults {
+    user_friendly_names yes
+    find_multipaths smart
+    max_fds max
+    flush_on_last_del yes
+}
+devices {
+    device {
+        vendor "IBM"
+        product "2145|2107|1750"
+        path_grouping_policy group_by_prio
+        path_selector "round-robin 0"
+        hardware_handler "1 rdac"
+        prio "alua"
+        failback immediate
+        rr_weight uniform
+        no_path_retry queue
+    }
+}
+
+# Comandos operativos
+multipath -ll                    # Ver mapas
+multipath -f mpathX              # Flush de un mapa específico
+multipath -F                     # Flush de todos
+systemctl reload multipathd      # Recargar configuración
+multipathd show paths format "%d %w %s %P"  # Ver rutas</code></pre>
+
+<h3>3.4 Stratis (RHEL 8/9 – Gestor de Storage Pools)</h3>
+<pre><code class="cmd-rhel"># Instalar
+dnf install -y stratisd stratis-cli
+
+# Crear pool
+stratis pool create pool1 /dev/sdb
+
+# Crear FS
+stratis fs create pool1 fs1
+
+# Montar (automontaje de systemd)
+mount /dev/stratis/pool1/fs1 /mnt/data
+
+# Snapshot
+stratis fs snapshot pool1 fs1 snap1
+
+# Expandir pool
+stratis pool add-data pool1 /dev/sdc</code></pre>
+
+<h3>3.5 iSCSI y NFS – Cliente</h3>
+<table>
+<thead><tr><th>Protocolo</th><th>RHEL</th><th>SUSE</th></tr></thead>
+<tbody>
+<tr><td>Iniciador iSCSI</td><td><code>iscsiadm -m discovery -t st -p <target_ip></code><br><code>iscsiadm -m node -T <iqn> -p <ip> -l</code></td><td><code>yast2 iscsi-client</code> (UI) o el mismo <code>iscsiadm</code></td></tr>
+<tr><td>Montaje NFS</td><td><code>mount -t nfs4 <server>:/export /mnt -o rw,hard,intr,rsize=1048576,wsize=1048576</code></td><td>Igual</td></tr>
+<tr><td>Autofs</td><td><code>/etc/auto.master.d/nfs.autofs</code> + <code>systemctl enable --now autofs</code></td><td>Igual</td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- 4. NETWORK -->
+<section id="net" class="section">
+<h2>4. Red y Firewall</h2>
+
+<h3>4.1 NetworkManager (RHEL) / wicked + NetworkManager (SUSE)</h3>
+<table>
+<thead><tr><th>Acción</th><th>nmcli (RHEL/SUSE moderno)</th><th>wicked (SUSE legado)</th></tr></thead>
+<tbody>
+<tr><td>Mostrar conexiones</td><td><code>nmcli con show</code></td><td><code>wicked show all</code></td></tr>
+<tr><td>Mostrar dispositivos</td><td><code>nmcli dev status</code></td><td><code>wicked ifstatus --verbose all</code></td></tr>
+<tr><td>Crear conexión estática</td><td><code>nmcli con add type ethernet con-name eth0 ifname eth0 ipv4.method manual ipv4.addresses 10.0.1.5/24 ipv4.gateway 10.0.1.1 ipv4.dns "10.0.1.10 10.0.1.11"</code></td><td><code>wicked ifup eth0</code> (config en /etc/sysconfig/network/ifcfg-eth0)</td></tr>
+<tr><td>Modificar IP</td><td><code>nmcli con mod eth0 ipv4.addresses 10.0.1.6/24</code><br><code>nmcli con up eth0</code></td><td>Editar ifcfg + <code>wicked ifreload eth0</code></td></tr>
+<tr><td>DHCP → Estática</td><td><code>nmcli con mod eth0 ipv4.method manual ipv4.addresses ...</code></td><td>Editar ifcfg: BOOTPROTO=static</td></tr>
+<tr><td>VLAN</td><td><code>nmcli con add type vlan con-name vlan100 dev eth0 id 100</code></td><td><code>wicked vlan add eth0 100</code></td></tr>
+<tr><td>Bond/Team (LACP)</td><td><code>nmcli con add type bond con-name bond0 ifname bond0 mode 802.3ad</code><br><code>nmcli con add type ethernet con-name bond0-port1 ifname eth1 master bond0</code></td><td><code>wicked ifup bond0</code> (config en ifcfg-bond0)</td></tr>
+<tr><td>Bridge</td><td><code>nmcli con add type bridge con-name br0 ifname br0</code></td><td><code>wicked ifup br0</code></td></tr>
+<tr><td>Recargar todo</td><td><code>nmcli con reload</code></td><td><code>wicked ifreload all</code></td></tr>
+<tr><td>Hostname</td><td><code>nmcli general hostname <fqdn></code></td><td><code>hostnamectl set-hostname <fqdn></code></td></tr>
+</tbody>
+</table>
+
+<div class="tip"><strong>L3:</strong> salida de <code>nmcli</code> legible por máquina: <code>nmcli -t -f NAME,DEVICE,TYPE,STATE con show</code>. Para scripts usa <code>nmcli -g</code> (get) o <code>--fields</code>.</div>
+
+<h3>4.2 Firewall-cmd (RHEL) / firewall-cmd + SuSEfirewall2 (SUSE)</h3>
+<pre><code># Zonas
+firewall-cmd --get-zones
+firewall-cmd --get-default-zone
+firewall-cmd --set-default-zone internal
+
+# Servicios predefinidos
+firewall-cmd --list-services --zone=public
+firewall-cmd --add-service=https --zone=public --permanent
+firewall-cmd --remove-service=dhcpv6-client --zone=public --permanent
+
+# Puertos directos
+firewall-cmd --add-port=8443/tcp --zone=public --permanent
+firewall-cmd --add-port=53/udp --zone=dmz --permanent
+
+# Rich rules (avanzadas)
+firewall-cmd --add-rich-rule='rule family="ipv4" source address="10.0.0.0/8" service name="ssh" accept' --permanent
+firewall-cmd --add-rich-rule='rule family="ipv4" source address="192.168.1.100" port port="3306" protocol="tcp" reject' --permanent
+
+# Aplicar
+firewall-cmd --reload
+
+# Runtime vs Permanente
+firewall-cmd --list-all           # runtime
+firewall-cmd --list-all --permanent  # persistente</code></pre>
+
+<h3>4.3 Diagnóstico de Red</h3>
+<table>
+<thead><tr><th>Herramienta</th><th>Uso en L3</th></tr></thead>
+<tbody>
+<tr><td><code>ss -tulpn</code></td><td>Sockets en escucha (reemplaza a netstat)</td></tr>
+<tr><td><code>ss -s</code></td><td>Resumen estadístico TCP/UDP</td></tr>
+<tr><td><code>ip -br a</code></td><td>IPs asignadas (breve)</td></tr>
+<tr><td><code>ip route show table all</code></td><td>Tablas de ruteo (incluye policy routing)</td></tr>
+<tr><td><code>tc qdisc show dev eth0</code></td><td>QoS / Traffic Control</td></tr>
+<tr><td><code>ethtool -i eth0</code></td><td>Driver/firmware de la NIC</td></tr>
+<tr><td><code>ethtool -S eth0 | grep -i error</code></td><td>Contadores de error de la NIC</td></tr>
+<tr><td><code>tcpdump -i eth0 -nn -s0 -w /tmp/capture.pcap port 80</code></td><td>Captura de paquetes</td></tr>
+<tr><td><code>nmap -sS -p 22,80,443 10.0.1.0/24</code></td><td>Escaneo de puertos (requiere autorización)</td></tr>
+<tr><td><code>mtr -rwzb 8.8.8.8</code></td><td>Traceroute con estadísticas (MTR)</td></tr>
+<tr><td><code>iperf3 -c <server> -t 30 -P 4</code></td><td>Prueba de throughput (4 flujos en paralelo)</td></tr>
+</tbody>
+</table>
+
+<h3>4.4 Scripts Dispatcher de NetworkManager (dirigidos por eventos)</h3>
+<pre><code># /etc/NetworkManager/dispatcher.d/99-custom-script.sh
+#!/bin/bash
+IFACE="$1"
+ACTION="$2"
+
+case "$ACTION" in
+  up)
+    logger "Interface $IFACE up - running custom tasks"
+    # Ej: actualizar DNS dinámico, montar NFS, etc.
+    ;;
+  down)
+    logger "Interface $IFACE down"
+    ;;
+esac
+chmod +x /etc/NetworkManager/dispatcher.d/99-custom-script.sh</code></pre>
+</section>
+
+<!-- 5. KERNEL & BOOT -->
+<section id="kernel" class="section">
+<h2>5. Kernel, Arranque y Parámetros</h2>
+
+<h3>5.1 GRUB2 / GRUB2-EFI</h3>
+<table>
+<thead><tr><th>Acción</th><th>RHEL (BIOS)</th><th>RHEL (UEFI)</th><th>SUSE</th></tr></thead>
+<tbody>
+<tr><td>Configuración principal</td><td><code>/etc/default/grub</code></td><td><code>/etc/default/grub</code></td><td><code>/etc/default/grub</code></td></tr>
+<tr><td>Regenerar configuración</td><td><code>grub2-mkconfig -o /boot/grub2/grub.cfg</code></td><td><code>grub2-mkconfig -o /boot/efi/EFI/redhat/grub.cfg</code></td><td><code>grub2-mkconfig -o /boot/grub2/grub.cfg</code></td></tr>
+<tr><td>Ver entrada por defecto</td><td><code>grub2-editenv list</code></td><td><code>grub2-editenv list</code></td><td><code>grub2-editenv list</code></td></tr>
+<tr><td>Definir entrada por defecto por título</td><td><code>grub2-set-default "RHEL 9.4"</code></td><td><code>grub2-set-default "RHEL 9.4"</code></td><td><code>grub2-set-default "SLES 15 SP5"</code></td></tr>
+<tr><td>Ver entradas</td><td><code>awk -F\' '$1=="menuentry " {print $2}' /boot/grub2/grub.cfg</code></td><td>Igual</td><td>Igual</td></tr>
+<tr><td>Reinstalar GRUB</td><td><code>grub2-install /dev/sda</code></td><td><code>grub2-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=RHEL</code></td><td><code>grub2-install /dev/sda</code></td></tr>
+</tbody>
+</table>
+
+<h3>5.2 Parámetros del Kernel (sysctl)</h3>
+<pre><code># /etc/sysctl.d/99-l3-tuning.conf
+# Red
+net.core.somaxconn = 65535
+net.core.netdev_max_backlog = 250000
+net.ipv4.tcp_max_syn_backlog = 65535
+net.ipv4.tcp_fin_timeout = 15
+net.ipv4.tcp_tw_reuse = 1
+net.ipv4.ip_local_port_range = 1024 65535
+net.ipv4.tcp_rmem = 4096 87380 67108864
+net.ipv4.tcp_wmem = 4096 65536 67108864
+net.core.rmem_max = 67108864
+net.core.wmem_max = 67108864
+net.ipv4.tcp_congestion_control = bbr
+
+# Memoria / VM
+vm.swappiness = 1
+vm.dirty_ratio = 15
+vm.dirty_background_ratio = 5
+vm.dirty_expire_centisecs = 3000
+vm.overcommit_memory = 1
+vm.max_map_count = 262144
+
+# FS
+fs.file-max = 2097152
+fs.inotify.max_user_watches = 524288
+fs.inotify.max_user_instances = 8192
+
+# Kernel
+kernel.pid_max = 4194304
+kernel.yama.ptrace_scope = 0
+
+# Aplicar
+sysctl --system</code></pre>
+
+<h3>5.3 Módulos del Kernel</h3>
+<table>
+<thead><tr><th>Acción</th><th>Comando</th></tr></thead>
+<tbody>
+<tr><td>Listar cargados</td><td><code>lsmod | grep <mod></code></td></tr>
+<tr><td>Información del módulo</td><td><code>modinfo <mod></code></td></tr>
+<tr><td>Cargar (persistente)</td><td><code>echo "<mod>" > /etc/modules-load.d/<mod>.conf</code></td></tr>
+<tr><td>Cargar ahora</td><td><code>modprobe <mod></code></td></tr>
+<tr><td>Descargar</td><td><code>modprobe -r <mod></code></td></tr>
+<tr><td>Blacklist</td><td><code>echo "blacklist <mod>" > /etc/modprobe.d/blacklist-<mod>.conf</code></td></tr>
+<tr><td>Parámetros del módulo</td><td><code>echo "options <mod> param=value" > /etc/modprobe.d/<mod>.conf</code></td></tr>
+<tr><td>Ver parámetros actuales</td><td><code>systool -m <mod> -av</code></td></tr>
+</tbody>
+</table>
+
+<h3>5.4 Kernel Live Patching (KLP)</h3>
+<pre><code class="cmd-rhel"># RHEL - kpatch (requiere suscripción)
+dnf install -y kpatch
+kpatch load /path/to/kpatch-module.ko
+kpatch list
+
+# SUSE - kGraft (incluido en SLES)
+zypper in -y kgraft-patches
+kgraft-patcher -l
+kgraft-patcher -a</code></pre>
+
+<h3>5.5 Modo Rescue y Emergency</h3>
+<pre><code># En GRUB: editar la entrada (e) → añadir al final de la línea linux:
+systemd.unit=rescue.target      # Usuario único + servicios básicos
+systemd.unit=emergency.target   # Mínimo (solo el FS root en ro)
+
+# Ya en rescue:
+mount -o remount,rw /           # Remontar RW
+mount -a                        # Montar /etc/fstab
+vgchange -ay                    # Activar LVM
+systemctl start network         # Red si hace falta</code></pre>
+</section>
+
+<!-- 6. PERFORMANCE -->
+<section id="perf" class="section">
+<h2>6. Afinación de Rendimiento y Análisis</h2>
+
+<h3>6.1 tuned / tuned-adm</h3>
+<pre><code class="cmd-rhel"># Perfiles disponibles
+tuned-adm list
+
+# Perfiles típicos en L3
+tuned-adm profile throughput-performance      # Throughput (DB, batch)
+tuned-adm profile latency-performance         # Baja latencia (HFT, RT)
+tuned-adm profile virtual-host                # Hipervisor KVM
+tuned-adm profile virtual-guest               # VM guest
+tuned-adm profile sap-hana                    # SAP HANA (RHEL for SAP)
+
+# Ver el activo
+tuned-adm active
+
+# Crear perfil personalizado
+mkdir -p /etc/tuned/custom-profile
+cat > /etc/tuned/custom-profile/tuned.conf <<'EOF'
+[main]
+summary=Custom L3 Performance
+include=throughput-performance
+
+[cpu]
+force_latency=1
+governor=performance
+energy_perf_bias=performance
+min_perf_pct=100
+
+[disk]
+readahead=4096
+scheduler=deadline
+
+[vm]
+transparent_hugepages=always
+EOF
+tuned-adm profile custom-profile</code></pre>
+
+<h3>6.2 Herramientas de Análisis (Top-down)</h3>
+<table>
+<thead><tr><th>Capa</th><th>Herramienta</th><th>Comando clave en L3</th></tr></thead>
+<tbody>
+<tr><td>Sistema</td><td><code>top/htop/atop</code></td><td><code>atop -w /var/log/atop.log 60</code> (registro en daemon)</td></tr>
+<tr><td>CPU</td><td><code>mpstat -P ALL 5</code></td><td><code>perf top -e cycles:u</code> (ciclos de userspace)</td></tr>
+<tr><td>CPU</td><td><code>pidstat -u -p <PID> 5</code></td><td>Por proceso</td></tr>
+<tr><td>Memoria</td><td><code>free -h</code></td><td><code>vmstat 5 10</code> (si/so = swap in/out)</td></tr>
+<tr><td>Memoria</td><td><code>slabtop -o</code></td><td>Caché slab del kernel</td></tr>
+<tr><td>Memoria</td><td><code>numastat -m</code></td><td>Localidad NUMA</td></tr>
+<tr><td>I/O de disco</td><td><code>iostat -xmt 5</code></td><td><code>iostat -xmt /dev/sdX 5</code> (await, %util, svctm)</td></tr>
+<tr><td>I/O de disco</td><td><code>iotop -oPa</code></td><td>I/O por proceso (acumulado)</td></tr>
+<tr><td>I/O de disco</td><td><code>blktrace /dev/sdX</code></td><td>Traza de bloques (análisis profundo)</td></tr>
+<tr><td>Red</td><td><code>sar -n DEV 5</code></td><td>Estadísticas de interfaz (rxpck/s, txkb/s, drops)</td></tr>
+<tr><td>Red</td><td><code>netstat -s | grep -i segment</code></td><td>Retransmisiones y resets TCP</td></tr>
+<tr><td>Sistema</td><td><code>sar -A</code></td><td>Todo (requiere sysstat habilitado)</td></tr>
+<tr><td>Profiling</td><td><code>perf record -g -p <PID> -- sleep 30</code></td><td>Preparación de flamegraph: <code>perf script | stackcollapse-perf.pl | flamegraph.pl > fg.svg</code></td></tr>
+<tr><td>BPF/eBPF</td><td><code>bpftrace -e 'tracepoint:syscalls:sys_enter_openat { printf("%s %s\n", comm, str(args->filename)); }'</code></td><td>Trazado seguro en runtime</td></tr>
+</tbody>
+</table>
+
+<h3>6.3 Afinidad de CPU y NUMA</h3>
+<pre><code># Ver topología NUMA
+lscpu | grep -i numa
+numactl --hardware
+
+# Ejecutar proceso en el nodo NUMA 0
+numactl --cpunodebind=0 --membind=0 <cmd>
+
+# Taskset (afinidad de CPU)
+taskset -cp 0-3 <PID>          # Mover el PID a los cores 0-3
+taskset -c 0,1 <cmd>            # Lanzar en los cores 0,1
+
+# Ver afinidad actual
+taskset -cp <PID></code></pre>
+
+<h3>6.4 Planificador de I/O</h3>
+<pre><code># Ver planificador actual
+cat /sys/block/sdX/queue/scheduler
+
+# Cambiar en runtime (deadline/none/mq-deadline/kyber/bfq)
+echo mq-deadline > /sys/block/sdX/queue/scheduler
+
+# Persistente vía regla udev
+echo 'ACTION=="add|change", KERNEL=="sd[a-z]", ATTR{queue/scheduler}="mq-deadline"' > /etc/udev/rules.d/60-ioscheduler.rules
+udevadm control --reload-rules && udevadm trigger</code></pre>
+
+<div class="note"><strong>RHEL 9 / SLES 15 SP3+:</strong> Multi-queue (blk-mq) por defecto. Planificadores: <code>none</code> (NVMe), <code>mq-deadline</code> (SSD), <code>bfq</code> (escritorio/latencia), <code>kyber</code> (rápido, bajo overhead).</div>
+</section>
+
+<!-- 7. SECURITY -->
+<section id="sec" class="section">
+<h2>7. Hardening y Seguridad (CIS / STIG)</h2>
+
+<h3>7.1 OpenSCAP – Escaneo y Remediación</h3>
+<pre><code class="cmd-rhel"># Instalar
+dnf install -y openscap-scanner scap-security-guide
+
+# Ver perfiles disponibles
+oscap info /usr/share/xml/scap/ssg/content/ssg-rhel9-ds.xml | grep -A1 '<Profile'
+
+# Escanear (CIS Level 1 Server)
+oscap xccdf eval --profile xccdf_org.ssgproject.content_profile_cis \
+  --results-arf /tmp/scan-results.xml \
+  --report /tmp/scan-report.html \
+  /usr/share/xml/scap/ssg/content/ssg-rhel9-ds.xml
+
+# Generar script de remediación (Bash/Ansible)
+oscap xccdf generate fix --profile xccdf_org.ssgproject.content_profile_cis \
+  --output /tmp/remediation.sh \
+  /usr/share/xml/scap/ssg/content/ssg-rhel9-ds.xml</code></pre>
+<pre><code class="cmd-suse"># SUSE - similar
+zypper in -y openscap scap-security-guide
+oscap info /usr/share/xml/scap/ssg/content/ssg-sle15-ds.xml
+oscap xccdf eval --profile cis ...</code></pre>
+
+<h3>7.2 Auditoría (auditd)</h3>
+<pre><code># /etc/audit/rules.d/99-l3-hardening.rules
+# Borrar reglas anteriores
+-D
+
+# Buffers
+-b 8192
+-f 1
+
+# Cambios de identidad
+-w /etc/passwd -p wa -k identity
+-w /etc/group -p wa -k identity
+-w /etc/shadow -p wa -k identity
+-w /etc/sudoers -p wa -k identity
+-w /etc/sudoers.d/ -p wa -k identity
+
+# Comandos privilegiados
+-a always,exit -F path=/usr/bin/sudo -F perm=x -F auid>=1000 -F auid!=4294967295 -k privileged
+-a always,exit -F path=/usr/bin/su -F perm=x -F auid>=1000 -F auid!=4294967295 -k privileged
+
+# Cambios de red
+-a always,exit -F arch=b64 -S sethostname,setdomainname -k network
+-a always,exit -F arch=b64 -S mount,umount2 -k mount
+
+# Módulos del kernel
+-w /sbin/insmod -p x -k modules
+-w /sbin/rmmod -p x -k modules
+-w /sbin/modprobe -p x -k modules
+-a always,exit -F arch=b64 -S init_module,delete_module -k modules
+
+# Hacer inmutable (requiere reboot para cambiar)
+-e 2
+
+# Recargar
+augenrules --load
+systemctl restart auditd
+
+# Consultas
+ausearch -k identity -ts today
+aureport --summary -ts today
+aureport -k --summary</code></pre>
+
+<h3>7.3 SELinux (RHEL) / AppArmor (SUSE)</h3>
+<table>
+<thead><tr><th>Acción</th><th>SELinux (RHEL)</th><th>AppArmor (SUSE)</th></tr></thead>
+<tbody>
+<tr><td>Estado</td><td><code>sestatus</code></td><td><code>aa-status</code></td></tr>
+<tr><td>Modo actual</td><td><code>getenforce</code></td><td><code>cat /sys/module/apparmor/parameters/enabled</code></td></tr>
+<tr><td>Poner enforcing/permissive</td><td><code>setenforce 1|0</code></td><td><code>aa-complain /etc/apparmor.d/*</code> / <code>aa-enforce</code></td></tr>
+<tr><td>Persistente</td><td><code>/etc/selinux/config</code> (SELINUX=enforcing)</td><td><code>/etc/apparmor/parser.conf</code></td></tr>
+<tr><td>Ver contextos</td><td><code>ls -Z /path</code></td><td><code>apparmor_parser -Q</code> (consulta)</td></tr>
+<tr><td>Restaurar contextos</td><td><code>restorecon -Rv /path</code></td><td>N/A</td></tr>
+<tr><td>Crear política personalizada</td><td><code>audit2allow -w -a > mypol.te</code><br><code>checkmodule -M -m -o mypol.mod mypol.te</code><br><code>semodule_package -o mypol.pp -m mypol.mod</code><br><code>semodule -i mypol.pp</code></td><td><code>aa-logprof</code> (interactivo) / editar <code>/etc/apparmor.d/</code></td></tr>
+<tr><td>Booleans</td><td><code>getsebool -a | grep httpd</code><br><code>setsebool -P httpd_can_network_connect 1</code></td><td>N/A</td></tr>
+<tr><td>Etiquetado de puertos</td><td><code>semanage port -a -t http_port_t -p tcp 8443</code></td><td>N/A</td></tr>
+</tbody>
+</table>
+
+<h3>7.4 Firewalld – Zonas Avanzadas</h3>
+<pre><code># Crear zona personalizada para apps de DMZ
+firewall-cmd --permanent --new-zone=app-dmz
+firewall-cmd --permanent --zone=app-dmz --set-target=DROP
+firewall-cmd --permanent --zone=app-dmz --add-source=10.10.0.0/16
+firewall-cmd --permanent --zone=app-dmz --add-service=https
+firewall-cmd --permanent --zone=app-dmz --add-port=8443/tcp
+firewall-cmd --permanent --zone=app-dmz --add-rich-rule='rule family="ipv4" source address="10.10.10.0/24" port port="3306" protocol="tcp" accept'
+firewall-cmd --reload</code></pre>
+
+<h3>7.5 Hardening de SSH</h3>
+<pre><code># /etc/ssh/sshd_config.d/99-hardening.conf
+Port 22
+Protocol 2
+PermitRootLogin no
+PubkeyAuthentication yes
+PasswordAuthentication no
+PermitEmptyPasswords no
+ChallengeResponseAuthentication no
+UsePAM yes
+X11Forwarding no
+AllowTcpForwarding no
+AllowAgentForwarding no
+PermitTunnel no
+ClientAliveInterval 300
+ClientAliveCountMax 2
+MaxAuthTries 3
+MaxSessions 2
+LoginGraceTime 30
+Banner /etc/issue.net
+Ciphers aes256-gcm@openssh.com,chacha20-poly1305@openssh.com,aes256-ctr
+MACs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com
+KexAlgorithms curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256
+HostKeyAlgorithms ssh-ed25519-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com
+
+# Validar configuración
+sshd -t
+systemctl reload sshd</code></pre>
+</section>
+
+<!-- 8. LOGS & MONITORING -->
+<section id="logs" class="section">
+<h2>8. Logs, Auditoría y Monitoreo Centralizado</h2>
+
+<h3>8.1 Rsyslog – Configuración Empresarial</h3>
+<pre><code># /etc/rsyslog.d/99-l3-forward.conf
+# Módulos
+module(load="imuxsock")      # Syslog local
+module(load="imklog")        # Logs del kernel
+module(load="imfile")        # Archivos de log
+module(load="omrelp")        # RELP (confiable)
+module(load="omfwd")         # Reenvío UDP/TCP
+
+# Formato de timestamp preciso
+$ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat
+$template Precise,"%TIMESTAMP:::date-rfc3339% %HOSTNAME% %syslogtag%%msg:::sp-if-no-1st-sp%%msg:::drop-last-lf%\n"
+
+# Reglas locales
+*.info;mail.none;authpriv.none;cron.none                /var/log/messages
+authpriv.*                                              /var/log/secure
+mail.*                                                  -/var/log/maillog
+cron.*                                                  /var/log/cron
+*.emerg                                                 :omusrmsg:*
+uucp,news.crit                                          /var/log/spooler
+local7.*                                                /var/log/boot.log
+
+# Reenvío a SIEM (RELP + TLS)
+action(type="omrelp"
+       target="siem.corp.local"
+       port="20514"
+       tls="on"
+       tls.caCert="/etc/rsyslog.d/certs/ca.pem"
+       tls.myCert="/etc/rsyslog.d/certs/client.pem"
+       tls.myPrivKey="/etc/rsyslog.d/certs/client.key"
+       queue.type="LinkedList"
+       queue.size="100000"
+       queue.dequeuebatchsize="4000"
+       queue.saveonshutdown="on"
+       action.resumeRetryCount="-1"
+       action.resumeInterval="30")
+
+# Reenvío a Loki/Grafana (Loki push API)
+# Requiere el módulo omhttp o usar promtail en su lugar</code></pre>
+
+<h3>8.2 Logrotate – Política Empresarial</h3>
+<pre><code># /etc/logrotate.d/l3-standard
+/var/log/messages /var/log/secure /var/log/maillog /var/log/cron /var/log/spooler /var/log/boot.log {
+    daily
+    missingok
+    rotate 30
+    compress
+    delaycompress
+    notifempty
+    create 0640 root root
+    sharedscripts
+    postrotate
+        /usr/bin/systemctl reload rsyslog > /dev/null 2>&1 || true
+    endscript
+}
+
+/var/log/audit/audit.log {
+    daily
+    missingok
+    rotate 90
+    compress
+    delaycompress
+    notifempty
+    create 0600 root root
+    sharedscripts
+    postrotate
+        /usr/bin/systemctl kill -s USR1 auditd > /dev/null 2>&1 || true
+    endscript
+}
+
+/var/log/httpd/*log /var/log/nginx/*log {
+    daily
+    missingok
+    rotate 60
+    compress
+    delaycompress
+    notifempty
+    create 0640 apache apache
+    sharedscripts
+    postrotate
+        /usr/bin/systemctl reload httpd nginx > /dev/null 2>&1 || true
+    endscript
+}</code></pre>
+
+<h3>8.3 Monitoreo – Node Exporter + Prometheus</h3>
+<pre><code class="cmd-rhel"># Instalar node_exporter (RHEL)
+dnf install -y prometheus-node_exporter
+systemctl enable --now prometheus-node_exporter
+
+# Métricas clave para alertar
+# node_cpu_seconds_total{mode="idle"} < 5% por 5m
+# node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.1
+# node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 0.15
+# rate(node_network_receive_errs_total[5m]) > 0
+# rate(node_disk_io_time_seconds_total[5m]) > 0.8 (80% de utilización)</code></pre>
+
+<h3>8.4 Logs de Corosync/Pacemaker (HA)</h3>
+<pre><code># Logs principales
+/var/log/pacemaker.log
+/var/log/corosync.log
+/var/log/cluster/corosync.log
+
+# Debug en runtime
+crm_mon -1 -r -f -n -A
+corosync-cmapctl | grep -i status
+pcs status --full
+
+# Aumentar verbosidad temporalmente
+pcs property set log-facility=debug
+# O editar /etc/sysconfig/pacemaker: PCMK_debug=yes</code></pre>
+</section>
+
+<!-- 9. BACKUP & RECOVERY -->
+<section id="bu" class="section">
+<h2>9. Respaldo y Recuperación</h2>
+
+<h3>9.1 Rsync – Respaldo Incremental Empresarial</h3>
+<pre><code>#!/bin/bash
+# /usr/local/bin/backup-incremental.sh
+SRC="/ /etc /var /opt /home /root"
+DEST="/mnt/backup/$(hostname)/$(date +%F)"
+LINK_DEST="/mnt/backup/$(hostname)/latest"
+EXCLUDES="--exclude=/proc --exclude=/sys --exclude=/dev --exclude=/run --exclude=/tmp --exclude=/var/tmp --exclude=/mnt --exclude=/media --exclude=/lost+found --exclude=/var/cache --exclude=/var/log/journal --exclude=/swapfile"
+
+mkdir -p "$DEST"
+rsync -aAHX --delete --numeric-ids --info=progress2 $EXCLUDES --link-dest="$LINK_DEST" $SRC "$DEST"
+ln -sfn "$DEST" "$LINK_DEST"
+
+# Verificar integridad
+rsync -aAHX --dry-run --checksum $EXCLUDES $SRC "$DEST" 2>&1 | grep -c "^" || echo "Checksum OK"</code></pre>
+
+<h3>9.2 Snapshots LVM para Respaldo Consistente</h3>
+<pre><code># Crear snapshot antes del respaldo
+lvcreate -L 20G -s -n root_snap_$(date +%F) /dev/rhel/root
+lvcreate -L 10G -s -n var_snap_$(date +%F) /dev/rhel/var
+
+# Montar snapshots en RO
+mount -o ro,nouuid /dev/rhel/root_snap_2024-01-15 /mnt/snap_root
+mount -o ro,nouuid /dev/rhel/var_snap_2024-01-15 /mnt/snap_var
+
+# Respaldo desde snapshots (point-in-time consistente)
+rsync -aAHX /mnt/snap_root/ /mnt/backup/root/
+rsync -aAHX /mnt/snap_var/ /mnt/backup/var/
+
+# Limpiar
+umount /mnt/snap_root /mnt/snap_var
+lvremove -f /dev/rhel/root_snap_2024-01-15 /dev/rhel/var_snap_2024-01-15</code></pre>
+
+<h3>9.3 ReaR (Relax-and-Recover) – Recuperación Bare Metal</h3>
+<pre><code class="cmd-rhel"># RHEL
+dnf install -y rear genisoimage syslinux
+# Configuración
+cat > /etc/rear/local.conf <<'EOF'
+OUTPUT=ISO
+BACKUP=NETFS
+BACKUP_URL=nfs://backup-server:/export/rear
+NETFS_KEEP_OLD_BACKUP_COPY=1
+ISO_DEFAULT=automatic
+GRUB_RESCUE=y
+EOF
+
+# Crear ISO de rescue + respaldo
+rear -v mkrescue
+rear -v mkbackup
+
+# Programar en cron
+echo "0 2 * * * root /usr/sbin/rear -v mkbackup" > /etc/cron.d/rear</code></pre>
+<pre><code class="cmd-suse"># SUSE - ReaR incluido
+zypper in -y rear
+# Configuración similar en /etc/rear/local.conf</code></pre>
+
+<h3>9.4 Recuperación de Escenarios Comunes</h3>
+<table>
+<thead><tr><th>Escenario</th><th>Pasos clave</th></tr></thead>
+<tbody>
+<tr><td>FS root corrupto (xfs)</td><td>Arrancar en rescue → <code>xfs_repair -L /dev/mapper/rhel-root</code> (último recurso) → <code>xfs_repair /dev/mapper/rhel-root</code></td></tr>
+<tr><td>FS root corrupto (ext4)</td><td>Arrancar en rescue → <code>e2fsck -f -y /dev/mapper/rhel-root</code></td></tr>
+<tr><td>Metadata de LVM perdida</td><td><code>vgcfgrestore -f /etc/lvm/archive/vg_00000.vg rhel</code> (usar el respaldo en /etc/lvm/archive/)</td></tr>
+<tr><td>MBR/GRUB roto</td><td>Arrancar ISO rescue → <code>chroot /mnt/sysimage</code> → <code>grub2-install /dev/sda; grub2-mkconfig -o /boot/grub2/grub.cfg</code></td></tr>
+<tr><td>Archivo crítico borrado (abierto por un proceso)</td><td><code>ls -l /proc/<PID>/fd/ | grep deleted</code> → recuperar desde <code>/proc/<PID>/fd/<FD></code></td></tr>
+<tr><td>Kernel panic - no sync</td><td>Ver <code>/var/crash/</code> (kdump) → <code>crash /usr/lib/debug/lib/modules/<kernel>/vmlinux /var/crash/vmcore</code></td></tr>
+</tbody>
+</table>
+
+<h3>9.5 Kdump – Configuración</h3>
+<pre><code># /etc/kdump.conf
+path /var/crash
+core_collector makedumpfile -c -d 31 --message-level 1 -l 4
+default reboot
+force_rebuild 1
+kdump_post /usr/local/bin/notify-crash.sh
+
+# Reservar memoria (GRUB)
+# /etc/default/grub: GRUB_CMDLINE_LINUX="... crashkernel=384M-:128M"
+grub2-mkconfig -o /boot/grub2/grub.cfg
+
+# Activar
+kdumpctl restart
+kdumpctl status
+systemctl enable --now kdump
+
+# Prueba (¡provoca un panic!)
+echo 1 > /proc/sys/kernel/sysrq
+echo c > /proc/sysrq-trigger</code></pre>
+</section>
+
+<!-- 10. HA -->
+<section id="ha" class="section">
+<h2>10. Alta Disponibilidad – Pacemaker + Corosync</h2>
+
+<h3>10.1 Instalación Básica</h3>
+<pre><code class="cmd-rhel"># RHEL - Add-on de High Availability
+subscription-manager repos --enable=rhel-9-for-x86_64-highavailability-rpms
+dnf install -y pcs pacemaker fence-agents-all
+systemctl enable --now pcsd
+echo "hacluster:StrongPass123" | chpasswd
+pcs host auth node1 node2 -u hacluster -p StrongPass123
+pcs cluster setup mycluster node1 node2 --force
+pcs cluster start --all
+pcs cluster enable --all</code></pre>
+<pre><code class="cmd-suse"># SUSE - Extensión HA
+SUSEConnect -p sle-ha/15.5/x86_64
+zypper in -y pacemaker corosync crmsh fence-agents
+systemctl enable --now pacemaker corosync
+# Configuración vía crm shell o hawk2 (UI web)</code></pre>
+
+<h3>10.2 Recursos Comunes – Plantillas</h3>
+<pre><code># VIP
+pcs resource create vip_ip ocf:heartbeat:IPaddr2 \
+    ip=10.0.1.100 cidr_netmask=24 nic=eth0 \
+    op monitor interval=10s \
+    meta migration-threshold=3
+
+# Filesystem (LVM + FS)
+pcs resource create fs_data ocf:heartbeat:Filesystem \
+    device="/dev/vg_data/lv_data" directory="/data" fstype="xfs" \
+    op monitor interval=20s \
+    meta migration-threshold=3
+
+# Servicio (systemd)
+pcs resource create svc_httpd systemd:httpd \
+    op monitor interval=30s \
+    meta migration-threshold=3
+
+# Grupo (orden + colocation implícita)
+pcs resource group add grp_web vip_ip fs_data svc_httpd
+
+# Constraints explícitos
+pcs constraint location grp_web prefers node1=100 node2=50
+pcs constraint order start vip_ip then fs_data then svc_httpd
+pcs constraint colocation add fs_data with vip_ip INFINITY
+pcs constraint colocation add svc_httpd with fs_data INFINITY
+
+# STONITH (fencing) - ejemplo IPMI
+pcs stonith create fence_node1 fence_ipmilan \
+    pcmk_host_list=node1 ipaddr=10.0.1.11 login=admin passwd=secret lanplus=1 \
+    op monitor interval=60s
+pcs stonith create fence_node2 fence_ipmilan \
+    pcmk_host_list=node2 ipaddr=10.0.1.12 login=admin passwd=secret lanplus=1 \
+    op monitor interval=60s
+pcs property set stonith-enabled=true</code></pre>
+
+<h3>10.3 Operación Diaria (L3)</h3>
+<table>
+<thead><tr><th>Acción</th><th>Comando</th></tr></thead>
+<tbody>
+<tr><td>Estado completo</td><td><code>pcs status --full</code></td></tr>
+<tr><td>Mover grupo a un nodo</td><td><code>pcs resource move grp_web node2</code></td></tr>
+<tr><td>Desbloquear recurso (fallido)</td><td><code>pcs resource cleanup grp_web</code></td></tr>
+<tr><td>Poner nodo en standby</td><td><code>pcs node standby node1</code></td></tr>
+<tr><td>Quitar standby</td><td><code>pcs node unstandby node1</code></td></tr>
+<tr><td>Ver constraints</td><td><code>pcs constraint list --full</code></td></tr>
+<tr><td>Ver configuración XML</td><td><code>pcs cluster cib -o /tmp/cib.xml</code></td></tr>
+<tr><td>Respaldar configuración</td><td><code>pcs config backup /backup/cluster-$(date +%F).tar.bz2</code></td></tr>
+<tr><td>Restaurar configuración</td><td><code>pcs cluster restore /backup/cluster-2024-01-15.tar.bz2</code></td></tr>
+</tbody>
+</table>
+
+<div class="warn"><strong>Crítico en L3:</strong> Siempre prueba STONITH antes de producción: <code>pcs stonith fence node1</code> (debe apagar node1). Sin un STONITH funcional, el cluster no iniciará recursos.</div>
+</section>
+
+<!-- 11. CONTAINERS -->
+<section id="cont" class="section">
+<h2>11. Contenedores – Podman, Buildah, Skopeo (Rootless)</h2>
+
+<h3>11.1 Podman – Comandos Esenciales</h3>
+<table>
+<thead><tr><th>Acción</th><th>Comando</th></tr></thead>
+<tbody>
+<tr><td>Buscar imagen</td><td><code>podman search --limit 5 ubi9</code></td></tr>
+<tr><td>Pull de imagen</td><td><code>podman pull registry.access.redhat.com/ubi9/ubi:latest</code></td></tr>
+<tr><td>Listar imágenes locales</td><td><code>podman images</code></td></tr>
+<tr><td>Correr contenedor (detached)</td><td><code>podman run -d --name web -p 8080:8080 -v /data:/data:Z ubi9/ubi</code></td></tr>
+<tr><td>Correr con systemd (rootless)</td><td><code>podman run -d --name app --user 1000:1000 --security-opt label=disable ubi9/ubi</code></td></tr>
+<tr><td>Exec en el contenedor</td><td><code>podman exec -it web /bin/bash</code></td></tr>
+<tr><td>Logs</td><td><code>podman logs -f web</code></td></tr>
+<tr><td>Inspeccionar</td><td><code>podman inspect web --format '{{.NetworkSettings.IPAddress}}'</code></td></tr>
+<tr><td>Commit (imagen desde contenedor)</td><td><code>podman commit web myregistry/app:v1.0</code></td></tr>
+<tr><td>Push al registry</td><td><code>podman push myregistry/app:v1.0</code></td></tr>
+<tr><td>Generar unit de systemd</td><td><code>podman generate systemd --name web --files --new</code></td></tr>
+<tr><td>Auto-update (quadlet/systemd)</td><td><code>podman auto-update</code> (config en <code>/etc/containers/autoupdate.conf</code>)</td></tr>
+</tbody>
+</table>
+
+<h3>11.2 Quadlet – Systemd Nativo (Podman 4.4+)</h3>
+<pre><code># /etc/containers/systemd/web.container
+[Unit]
+Description=Web App Container
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=registry.example.com/myapp:latest
+PublishPort=8080:8080
+Volume=/data:/data:Z
+Environment=APP_ENV=production
+EnvironmentFile=/etc/myapp/env
+Exec=/usr/bin/start.sh
+MemoryLimit=2G
+CPUQuota=200%
+AutoUpdate=registry
+
+[Service]
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target.default</code></pre>
+
+<h3>11.3 Buildah – Build sin Dockerfile</h3>
+<pre><code># Crear contenedor base
+ctr=$(buildah from registry.access.redhat.com/ubi9/ubi-minimal)
+
+# Configurar
+buildah run $ctr -- microdnf install -y httpd && microdnf clean all
+buildah config --port 8080 --cmd "/usr/sbin/httpd -D FOREGROUND" $ctr
+buildah config --env APP_VERSION=1.0 $ctr
+
+# Copiar archivos
+buildah copy $ctr ./html /var/www/html
+
+# Commit
+buildah commit $ctr registry.example.com/myapp:1.0
+buildah push registry.example.com/myapp:1.0
+
+# Limpiar
+buildah rm $ctr</code></pre>
+
+<h3>11.4 Skopeo – Inspección y Copia entre Registries</h3>
+<pre><code># Inspeccionar remoto sin pull
+skopeo inspect docker://registry.access.redhat.com/ubi9/ubi:latest
+
+# Copiar entre registries (sin pasar por local)
+skopeo copy docker://src-registry/app:v1 docker://dst-registry/app:v1
+
+# Sincronizar políticas
+skopeo sync --src docker --dest docker --src-tls-verify=false --dest-tls-verify=false \
+  src-registry/project dst-registry/project</code></pre>
+
+<h3>11.5 Rootless – Configuración de Usuario</h3>
+<pre><code># /etc/subuid /etc/subgid (asignar rango)
+usermod --add-subuids 100000-165535 --add-subgids 100000-165535 appuser
+
+# Límites
+cat > /etc/security/limits.d/99-containers.conf <<'EOF'
+appuser soft nofile 1048576
+appuser hard nofile 1048576
+appuser soft nproc 65535
+appuser hard nproc 65535
+EOF
+
+# Habilitar linger (para servicios de systemd de usuario)
+loginctl enable-linger appuser</code></pre>
+</section>
+
+<!-- 12. AUTOMATION -->
+<section id="auto" class="section">
+<h2>12. Automatización – Ansible, Satellite, SUSE Manager</h2>
+
+<h3>12.1 Ansible – Estructura L3 (Mejores Prácticas)</h3>
+<pre><code>ansible/
+├── ansible.cfg
+├── inventories/
+│   ├── production/
+│   │   ├── hosts.yml
+│   │   ├── group_vars/
+│   │   │   ├── all.yml
+│   │   │   ├── rhel.yml
+│   │   │   └── suse.yml
+│   │   └── host_vars/
+│   └── staging/
+├── playbooks/
+│   ├── site.yml              # Playbook maestro
+│   ├── bootstrap.yml         # Pre-requisitos (python, repos, llaves ssh)
+│   ├── hardening.yml         # CIS/STIG
+│   ├── patching.yml          # Parcheo mensual
+│   ├── leapp_migration.yml   # RHEL 8→9
+│   └── disaster_recovery.yml # ReaR, pruebas de restore
+├── roles/
+│   ├── common/
+│   ├── kernel_tuning/
+│   ├── lvm/
+│   ├── network/
+│   ├── sshd/
+│   ├── auditd/
+│   ├── firewall/
+│   ├── ha_cluster/
+│   ├── monitoring/
+│   └── containers/
+├── collections/
+│   └── requirements.yml
+├── vars/
+│   └── vault.yml             # Ansible Vault
+└── library/                  # Módulos personalizados</code></pre>
+
+<h3>12.2 Ansible Vault – Secretos</h3>
+<pre><code># Crear vault
+ansible-vault create vars/vault.yml
+
+# Editar
+ansible-vault edit vars/vault.yml
+
+# Encriptar archivo existente
+ansible-vault encrypt vars/secrets.yml
+
+# Desencriptar
+ansible-vault decrypt vars/secrets.yml
+
+# Ver sin editar
+ansible-vault view vars/vault.yml
+
+# Usar en playbook (solicita contraseña)
+ansible-playbook site.yml --ask-vault-pass
+
+# Usar archivo de contraseña (CI/CD)
+ansible-playbook site.yml --vault-password-file ~/.vault_pass</code></pre>
+
+<h3>12.3 Red Hat Satellite – Content Views y Ciclo de Vida</h3>
+<pre><code># Hammer CLI (automatización de Satellite)
+hammer content-view create --name "RHEL9-Base" --organization "Corp" --description "Base OS"
+hammer content-view add-repository --name "RHEL9-Base" --repository "RHEL 9 BaseOS" --organization "Corp"
+hammer content-view add-repository --name "RHEL9-Base" --repository "RHEL 9 AppStream" --organization "Corp"
+hammer content-view publish --name "RHEL9-Base" --organization "Corp" --description "v1.0"
+hammer content-view version promote --content-view "RHEL9-Base" --version 1 --to-lifecycle-environment "Dev" --organization "Corp"
+hammer content-view version promote --content-view "RHEL9-Base" --version 1 --to-lifecycle-environment "QA" --organization "Corp"
+hammer content-view version promote --content-view "RHEL9-Base" --version 1 --to-lifecycle-environment "Prod" --organization "Corp"
+
+# Activation Key para auto-registro
+hammer activation-key create --name "rhel9-prod" --organization "Corp" --lifecycle-environment "Prod" --content-view "RHEL9-Base"
+hammer activation-key add-subscription --name "rhel9-prod" --subscription "RHEL Server Standard" --organization "Corp"
+
+# Registro de host vía bootstrap
+curl -sS https://satellite.example.com/pub/bootstrap.py | python3 - --activationkey=rhel9-prod --fqdn=server01.example.com</code></pre>
+
+<h3>12.4 SUSE Manager – Salt y Canales</h3>
+<pre><code># Registrar minion (Salt)
+bootstrap.sh -u admin -p secret -a "sles15-sp5-pool" -g "WebServers" server01.example.com
+
+# Estados Salt (equivalente a los playbooks de Ansible)
+# /srv/salt/top.sls
+base:
+  'roles:web':
+    - match: grain
+    - nginx
+    - firewall.web
+    - monitoring.node_exporter
+  'roles:db':
+    - match: grain
+    - mariadb
+    - firewall.db
+    - monitoring.node_exporter
+
+# Aplicar highstate
+salt 'server01' state.apply
+
+# Canales y parches
+mgr-sync list channels
+mgr-sync add channel sle-module-basesystem15-sp5-pool-x86_64
+spacecmd softwarechannel_listerrata sle-module-basesystem15-sp5-pool-x86_64 | grep security
+spacecmd system_applyerrata server01 "SLE-SECURITY-2024-001"</code></pre>
+
+<h3>12.5 Terraform – Proveedores RHEL / SUSE</h3>
+<pre><code># providers.tf
+terraform {
+  required_providers {
+    rhel = {
+      source  = "hashicorp/rhel"
+      version = "~> 0.19"
+    }
+    suse = {
+      source  = "suse/suse"
+      version = "~> 0.18"
+    }
+    libvirt = {
+      source  = "dmacvicar/libvirt"
+      version = "~> 0.7"
+    }
+  }
+}
+
+provider "rhel" {
+  username = var.rhel_user
+  password = var.rhel_pass
+  # Para Satellite: satellite_url, organization, activation_key
+}
+
+provider "suse" {
+  username = var.suse_user
+  password = var.suse_pass
+}
+
+# modules/rhel_vm/main.tf
+resource "rhel_virtual_machine" "vm" {
+  name        = var.vm_name
+  cpu         = var.cpu
+  memory      = var.ram
+  disk_size   = var.disk_size
+  image       = var.image
+  ssh_keys    = [file(var.ssh_pub_key)]
+  network     = var.network
+}</code></pre>
+</section>
+
+<!-- 13. TROUBLESHOOTING -->
+<section id="trouble" class="section">
+<h2>13. Troubleshooting L3 – Flujos y Runbooks</h2>
+
+<h3>13.1 Metodología TOP-DOWN</h3>
+<ol>
+<li><strong>Define el síntoma</strong> – ¿Qué falla? ¿Desde cuándo? ¿Alcance (1 host / cluster / DC)?</li>
+<li><strong>Capa física</strong> – NIC, cables, switch, storage array, energía.</li>
+<li><strong>Kernel/Hardware</strong> – <code>dmesg -T</code>, <code>journalctl -k</code>, <code>mcelog</code>, <code>ipmitool sel elist</code>.</li>
+<li><strong>Sistema base</strong> – FS lleno, inodos, memoria, CPU, load average, I/O wait.</li>
+<li><strong>Servicios</strong> – <code>systemctl status</code>, logs del servicio, puertos (<code>ss -tulpn</code>).</li>
+<li><strong>Aplicación</strong> – Logs de la app, trazas, métricas, dependencias (DB, MQ, API).</li>
+<li><strong>Red</strong> – DNS, firewall, ruteo, MTU, latencia, pérdida de paquetes (<code>mtr</code>, <code>tcpdump</code>).</li>
+<li><strong>Cambios recientes</strong> – Deploy, parche, cambio de configuración, evento de escalado.</li>
+<li><strong>Correlación</strong> – Cruzar logs multi-host (SIEM, Loki, Elastic).</li>
+<li><strong>Hipótesis y prueba</strong> – Aislar, reproducir en staging, corregir, validar, documentar.</li>
+</ol>
+
+<h3>13.2 Runbooks – Ejemplos</h3>
+
+<details>
+<summary><strong>🔴 RHEL: Load Average alto + CPU Steal (VM)</strong></summary>
+<pre><code># 1. Confirmar steal
+mpstat -P ALL 5 3 | awk '/steal/ {print $NF}'
+
+# 2. Ver ready queue / runqueue
+vmstat 5 5 | awk '{print $1,$2,$13}'
+
+# 3. Mayores consumidores
+pidstat -u -p ALL 5 3 | sort -k8 -nr | head -20
+
+# 4. Si el steal es alto → revisar el hipervisor (overcommit de CPU)
+#    virsh dominfo <vm> | grep -i cpu
+#    En el host: virsh nodedev-list --cap cpu
+
+# 5. Mitigación: pinning de CPU, reducir vCPUs, migrar la VM
+</code></pre>
+</details>
+
+<details>
+<summary><strong>🟠 SUSE: Filesystem lleno – No Space Left pero df muestra espacio</strong></summary>
+<pre><code># 1. Inodos agotados
+df -i /mountpoint
+
+# 2. Archivos borrados pero abiertos
+lsof +L1 /mountpoint
+
+# 3. Directorios con muchos archivos pequeños
+find /mountpoint -xdev -type f | wc -l
+du -sh /mountpoint/* | sort -hr | head -20
+
+# 4. Recuperar espacio de archivos deleted-open
+#    Reiniciar el proceso o truncar vía /proc/PID/fd/FD
+: > /proc/1234/fd/5
+</code></pre>
+</details>
+
+<details>
+<summary><strong>🟡 Cluster: Recurso fallido – STONITH disparado</strong></summary>
+<pre><code># 1. Ver estado
+pcs status --full
+
+# 2. Logs del recurso fallido
+grep -A20 "resource.*failed" /var/log/pacemaker.log
+
+# 3. Ver la acción de STONITH
+grep -i stonith /var/log/pacemaker.log | tail -20
+
+# 4. Si es falso positivo (glitch de red):
+pcs resource cleanup <resource>
+pcs node unstandby <node>
+
+# 5. Revisar timeouts (monitor interval, migration-threshold)
+pcs resource show <resource> --full
+</code></pre>
+</details>
+
+<details>
+<summary><strong>🟢 LEAPP: El upgrade falla en "Transaction Test"</strong></summary>
+<pre><code># 1. Ver reporte detallado
+cat /var/log/leapp/leapp-report.txt
+
+# 2. Inhibidores comunes:
+#    - Paquetes de terceros (rpm -qa | grep -v '^\(redhat\|rhel\)')
+#    - Kernels personalizados (uname -r)
+#    - Módulos DKMS (dkms status)
+#    - Repos no-RedHat habilitados
+
+# 3. Remediación:
+#    - Eliminar kernels viejos: package-cleanup --oldkernels --count=2
+#    - Remover DKMS: dkms remove -m <mod> -v <ver> --all
+#    - Deshabilitar repos de terceros en /etc/yum.repos.d/
+#    - Ejecutar leapp preflight nuevamente
+
+# 4. Forzar (último recurso):
+LEAPP_NO_RHSM=1 leapp upgrade --no-rhsm --enablerepo rhel-9-baseos-rpms --enablerepo rhel-9-appstream-rpms
+</code></pre>
+</details>
+
+<h3>13.3 Comandos "Golden" para Diagnóstico Rápido</h3>
+<pre><code># Health check de 30 segundos
+uptime; free -h; df -h / /var /opt /home; iostat -xmt 1 3; ss -s; journalctl -p err..crit --since "-1 hour" --no-pager
+
+# Matriz de conectividad de red
+for h in node1 node2 node3; do echo "=== $h ==="; ssh $h "ip -br a; ss -tulpn | grep -E ':22|:80|:443|:3306|:5432'"; done
+
+# Verificación de sincronía del cluster
+pcs status | grep -E "Online|OFFLINE|Failed|Stopped|Blocked"
+
+# Estado de sincronización de contenido en Satellite
+hammer repository synchronize --name "RHEL 9 BaseOS" --organization "Corp" --async
+hammer task list --search "state=running" --organization "Corp"
+</code></pre>
+</section>
+
+<!-- 14. LEAPP MIGRATION -->
+<section id="leapp" class="section">
+<h2>14. Migración LEAPP RHEL 8 → RHEL 9 – Guía Completa L3</h2>
+
+<h3>14.1 Pre-requisitos de Hardening</h3>
+<table>
+<thead><tr><th>Verificación</th><th>Comando</th><th>Criterio de aprobación</th></tr></thead>
+<tbody>
+<tr><td>Suscripción válida</td><td><code>subscription-manager status</code></td><td>Overall Status: Current</td></tr>
+<tr><td>Kernel estándar</td><td><code>uname -r</code></td><td>kernel-4.18.x-x.el8.x86_64 (no personalizado)</td></tr>
+<tr><td>Espacio en /boot</td><td><code>df -h /boot</code></td><td>> 300MB libres</td></tr>
+<tr><td>Espacio en root</td><td><code>df -h /</code></td><td>> 5GB libres</td></tr>
+<tr><td>Repos habilitados</td><td><code>dnf repolist enabled</code></td><td>Solo rhel-8-baseos, rhel-8-appstream, rhel-8-supplementary</td></tr>
+<tr><td>Paquetes de terceros</td><td><code>rpm -qa --qf '%{VENDOR}\n' | sort -u</code></td><td>Solo Red Hat, Inc.</td></tr>
+<tr><td>Módulos DKMS</td><td><code>dkms status</code></td><td>Vacío</td></tr>
+<tr><td>Snapshots LVM</td><td><code>lvs | grep snap</code></td><td>Crear snapshot pre-migración</td></tr>
+<tr><td>Respaldo de /etc</td><td><code>tar czf /backup/etc-pre-leapp-$(date +%F).tgz /etc</code></td><td>Completado</td></tr>
+</tbody>
+</table>
+
+<h3>14.2 Ejecución Paso a Paso</h3>
+<pre><code># 1. Instalar LEAPP
+dnf install -y leapp
+
+# 2. Preflight (genera reporte en /var/log/leapp/leapp-report.txt)
+leapp preflight
+
+# 3. REVISAR REPORTE - Buscar "Inhibitors" y "High Risk"
+grep -A5 -B5 -i "inhibitor\|high risk" /var/log/leapp/leapp-report.txt
+
+# 4. Remediar inhibidores (ejemplos)
+#    - Kernel personalizado: dnf remove kernel-4.18.x-custom
+#    - DKMS: dkms remove -m vboxhost -v 6.1.34 --all
+#    - Paquetes de terceros: dnf remove zabbix-agent datadog-agent
+
+# 5. (Opcional) Configurar answer file para automatizar
+cat > /var/log/leapp/answerfile <<'EOF'
+[remove_pam_pkcs11_module_check]
+confirm = True
+[check_kmod]
+confirm = True
+EOF
+
+# 6. EJECUTAR UPGRADE (planear ventana de 2-4 horas)
+leapp upgrade --no-rhsm \
+  --enablerepo rhel-9-baseos-rpms \
+  --enablerepo rhel-9-appstream-rpms \
+  --enablerepo rhel-9-supplementary-rpms
+
+# 7. El sistema reinicia automáticamente 2-3 veces
+#    Monitorear vía consola/IPMI: journalctl -f -u leapp
+
+# 8. VALIDACIÓN POST-UPGRADE
+cat /etc/redhat-release
+uname -r
+subscription-manager status
+systemctl status sshd firewalld chronyd tuned
+dnf check
+rpm -Va | grep -v "^........  /var\|^........  /run"
+</code></pre>
+
+<h3>14.3 Estrategia de Rollback</h3>
+<pre><code># ANTES DE MIGRAR: Snapshot LVM de root + /boot
+lvcreate -L 50G -s -n root_pre_leapp /dev/rhel/root
+lvcreate -L 5G -s -n boot_pre_leapp /dev/rhel/boot
+
+# SI FALLA DE FORMA CRÍTICA:
+# 1. Arrancar ISO rescue de RHEL 8
+# 2. Activar VG: vgchange -ay rhel
+# 3. Fusionar snapshots:
+lvconvert --merge /dev/rhel/root_pre_leapp
+lvconvert --merge /dev/rhel/boot_pre_leapp
+# 4. Reboot → regresa a RHEL 8 exacto
+
+# ALTERNATIVA: ISO rescue de ReaR (si se configuró antes de la migración)
+rear -v mkrescue  # Hacer ANTES del leapp upgrade
+</code></pre>
+
+<h3>14.4 Post-Migración – Checklist L3</h3>
+<table>
+<thead><tr><th>Área</th><th>Verificación</th></tr></thead>
+<tbody>
+<tr><td>Kernel</td><td><code>uname -r</code> → 5.14.x (RHEL 9)</td></tr>
+<tr><td>SELinux</td><td><code>sestatus</code> → Enforcing, policy 33+</td></tr>
+<tr><td>Firewall</td><td><code>firewall-cmd --list-all-zones</code> → reglas migradas</td></tr>
+<tr><td>Red</td><td><code>nmcli con show</code> → perfiles intactos, IPs ok</td></tr>
+<tr><td>LVM</td><td><code>vgs; lvs</code> → VGs/LVs activos, datos intactos</td></tr>
+<tr><td>FS</td><td><code>df -hT</code> → xfs/ext4 montados, espacio ok</td></tr>
+<tr><td>Servicios</td><td><code>systemctl list-units --failed</code> → cero failed</td></tr>
+<tr><td>Logs</td><td><code>journalctl -p err..crit -b</code> → cero errores críticos</td></tr>
+<tr><td>Satellite</td><td>El host aparece en Satellite con OS "Red Hat Enterprise Linux 9"</td></tr>
+<tr><td>Monitoreo</td><td>Node exporter reportando métricas, alertas silenciadas resueltas</td></tr>
+<tr><td>Cluster HA</td><td><code>pcs status</code> → recursos started, sin failed actions</td></tr>
+<tr><td>Contenedores</td><td><code>podman ps -a</code> → contenedores running, imágenes compatibles</td></tr>
+<tr><td>Tuned</td><td><code>tuned-adm active</code> → perfil aplicado</td></tr>
+<tr><td>Auditoría</td><td><code>auditd status</code> → enabled, reglas cargadas</td></tr>
+<tr><td>Kdump</td><td><code>kdumpctl status</code> → operational</td></tr>
+</tbody>
+</table>
+
+<h3>14.5 Automatización con Ansible – Playbook Completo</h3>
+<pre><code># playbooks/leapp_migration.yml
+- name: LEAPP Migration RHEL 8 to 9
+  hosts: rhel8_servers
+  become: true
+  vars:
+    leapp_repos:
+      - rhel-9-for-x86_64-baseos-rpms
+      - rhel-9-for-x86_64-appstream-rpms
+      - rhel-9-for-x86_64-supplementary-rpms
+  pre_tasks:
+    - name: Verify subscription
+      command: subscription-manager status
+      register: sub
+      failed_when: "'Current' not in sub.stdout"
+
+    - name: Check disk space
+      command: df -BG / /boot
+      register: df
+      failed_when: "df.stdout is search('0G')"
+
+    - name: Create LVM snapshots
+      command: "lvcreate -L {{ item.size }} -s -n {{ item.name }}_pre_leapp {{ item.vg }}/{{ item.name }}"
+      loop:
+        - { name: root, vg: rhel, size: '50G' }
+        - { name: boot, vg: rhel, size: '5G' }
+
+  tasks:
+    - name: Install LEAPP
+      dnf:
+        name: leapp
+        state: present
+
+    - name: Disable 3rd party repos
+      ini_file:
+        path: "/etc/yum.repos.d/{{ item }}.repo"
+        section: "{{ item }}"
+        option: enabled
+        value: "0"
+      loop: "{{ third_party_repos | default([]) }}"
+
+    - name: Run preflight
+      command: leapp preflight
+      register: preflight
+      changed_when: false
+
+    - name: Display inhibitors
+      debug:
+        msg: "{{ item }}"
+      loop: "{{ preflight.stdout_lines }}"
+      when: "item is search('Inhibitor')"
+
+    - name: Upgrade to RHEL 9
+      command: >
+        leapp upgrade --no-rhsm
+        {% for repo in leapp_repos %} --enablerepo {{ repo }} {% endfor %}
+      async: 14400
+      poll: 300
+      register: upgrade
+
+    - name: Wait for upgrade completion
+      async_status:
+        jid: "{{ upgrade.ansible_job_id }}"
+      register: job_result
+      until: job_result.finished
+      retries: 48
+      delay: 300
+
+  post_tasks:
+    - name: Verify RHEL 9
+      command: cat /etc/redhat-release
+      register: ver
+      failed_when: "'9.' not in ver.stdout"
+
+    - name: Remove snapshots (on success)
+      command: "lvremove -f {{ item.vg }}/{{ item.name }}_pre_leapp"
+      loop:
+        - { name: root, vg: rhel }
+        - { name: boot, vg: rhel }
+      when: upgrade.rc == 0
+
+    - name: Re-enable 3rd party repos (if needed)
+      ini_file:
+        path: "/etc/yum.repos.d/{{ item }}.repo"
+        section: "{{ item }}"
+        option: enabled
+        value: "1"
+      loop: "{{ third_party_repos | default([]) }}"
+</code></pre>
+</section>
+
+<!-- 15. CHEATSHEET -->
+<section id="cheatsheet" class="section">
+<h2>15. Cheatsheet RHEL ↔ SUSE ↔ AIX</h2>
+
+<table>
+<thead><tr><th>Tarea</th><th>RHEL 8/9</th><th>SLES 15</th><th>AIX 7.2/7.3</th></tr></thead>
+<tbody>
+<tr><td>Gestión de paquetes</td><td>dnf / rpm</td><td>zypper / rpm</td><td>installp / rpm</td></tr>
+<tr><td>Repositorios</td><td>dnf config-manager / subscription-manager</td><td>zypper lr/ar/mr / SUSEConnect</td><td>nim / smitty install_latest</td></tr>
+<tr><td>Servicios</td><td>systemctl</td><td>systemctl</td><td>src (startsrc/stopsrc/lssrc)</td></tr>
+<tr><td>Logs</td><td>journalctl / /var/log/messages</td><td>journalctl / /var/log/messages</td><td>errpt / alog / syslog</td></tr>
+<tr><td>Red (config)</td><td>nmcli / /etc/NetworkManager/</td><td>wicked / nmcli / /etc/sysconfig/network/</td><td>smitty tcpip / /etc/hosts</td></tr>
+<tr><td>Firewall</td><td>firewall-cmd</td><td>firewall-cmd / SuSEfirewall2</td><td>ipsec / genfilt</td></tr>
+<tr><td>LVM</td><td>pvcreate/vgcreate/lvcreate (vgchange -ay)</td><td>Igual (vgchange -ay)</td><td>mkvg/extendvg/mklv/chfs (LVM nativo)</td></tr>
+<tr><td>Crear FS</td><td>mkfs.xfs / mkfs.ext4</td><td>mkfs.xfs / mkfs.btrfs / mkfs.ext4</td><td>crfs -v jfs2 / mkfs</td></tr>
+<tr><td>Verificar FS</td><td>xfs_repair / e2fsck -f</td><td>xfs_repair / btrfs check / e2fsck</td><td>fsck -y / logform</td></tr>
+<tr><td>Redimensionar FS</td><td>xfs_growfs / resize2fs</td><td>xfs_growfs / btrfs resize / resize2fs</td><td>chfs -a size=+1G / extendlv</td></tr>
+<tr><td>Multipath</td><td>multipathd / multipath -ll</td><td>multipathd / multipath -ll</td><td>mpathadm / lspath / chpath</td></tr>
+<tr><td>Parámetros del kernel</td><td>sysctl / /etc/sysctl.d/</td><td>sysctl / /etc/sysctl.d/</td><td>vmo / ioo / schedo / no / raso</td></tr>
+<tr><td>Bootloader</td><td>grub2-mkconfig / grub2-install</td><td>grub2-mkconfig / grub2-install</td><td>bosboot / bootlist</td></tr>
+<tr><td>Parcheo</td><td>dnf update / yum update</td><td>zypper patch / zypper up</td><td>installp / emgr / nim</td></tr>
+<tr><td>Rendimiento</td><td>top/htop/atop/sar/perf/mpstat/iostat</td><td>Igual + atop</td><td>topas / nmon / vmstat / iostat / svmon</td></tr>
+<tr><td>Estadísticas de NIC</td><td>ethtool -S / cat /proc/net/dev</td><td>ethtool -S</td><td>entstat -d / netstat -v</td></tr>
+<tr><td>Información de hardware</td><td>lscpu / lsmem / lsblk / lspci / dmidecode</td><td>Igual</td><td>lscfg / lsdev / lparstat / prtconf</td></tr>
+<tr><td>Usuarios/Grupos</td><td>useradd/usermod/groupadd / sssd</td><td>Igual</td><td>mkuser/chuser/rmuser / mkgroup</td></tr>
+<tr><td>Cron</td><td>crontab -e / /etc/cron.d/</td><td>Igual</td><td>crontab -e / /var/spool/cron/crontabs/</td></tr>
+<tr><td>NTP</td><td>chronyd / timedatectl</td><td>chronyd / timedatectl</td><td>xntpd / ntpdate</td></tr>
+<tr><td>Auditoría</td><td>auditd / ausearch / aureport</td><td>auditd / ausearch / aureport</td><td>audit / auditpr / auditselect</td></tr>
+<tr><td>SELinux/AppArmor</td><td>SELinux (sestatus, setenforce, semanage)</td><td>AppArmor (aa-status, aa-enforce)</td><td>RBAC / Trusted AIX / Trusted Execution</td></tr>
+<tr><td>Contenedores</td><td>Podman / Buildah / Skopeo</td><td>Podman / Docker</td><td>N/A (WPAR / LPAR)</td></tr>
+<tr><td>Cluster HA</td><td>Pacemaker + Corosync (pcs)</td><td>Pacemaker + Corosync (crm/hawk2)</td><td>PowerHA (HACMP) / RSCT</td></tr>
+<tr><td>Respaldo bare metal</td><td>ReaR</td><td>ReaR</td><td>mksysb / nim</td></tr>
+<tr><td>Gestión de parches</td><td>Satellite / dnf-automatic</td><td>SUSE Manager / zypper lifecycle</td><td>NIM / SUMA</td></tr>
+</tbody>
+</table>
+
+<div class="tip"><strong>Regla de oro L3:</strong> "Automatiza lo que haces 3 veces. Documenta lo que haces 2 veces. Pregunta antes de tocar producción."</div>
+
+</section>
+
+</main>
+</div>
+
+<hr style="border-color:#30363d; margin-top:60px;">
+<p style="text-align:center; color:#8b949e; font-size:0.85em;">
+Guía de Referencia L3 Linux v1.0 – Estilo AIX para entornos RHEL 8/9 y SLES 15<br>
+Preparado para Ingenieros L3 – Infraestructura Empresarial Híbrida
+</p>
+
+</body>
+</html>

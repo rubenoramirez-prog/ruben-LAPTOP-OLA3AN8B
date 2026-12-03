@@ -1,0 +1,56 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - heading "A Tu Marca | Panel de Coach" [level=1] [ref=f1e5]
+      - paragraph [ref=f1e6]: Gestión de Atletas, Control de Pagos, Fechas y Modificación MD
+    - generic [ref=f1e7]:
+      - link "Vista Atleta (Demo)" [ref=f1e8] [cursor=pointer]:
+        - /url: dashboard.html?id=runner-demo
+      - link "Suite Planes" [ref=f1e9] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/planes-entreno/index.html
+  - generic [ref=f1e10]:
+    - generic [ref=f1e11]:
+      - heading "Atletas Registrados" [level=2] [ref=f1e12]
+      - generic [ref=f1e14] [cursor=pointer]:
+        - generic [ref=f1e15]:
+          - generic [ref=f1e16]: Ruben Demo
+          - generic [ref=f1e17]: Pagado
+        - generic [ref=f1e18]:
+          - generic [ref=f1e19]:
+            - text: "Fase:"
+            - strong [ref=f1e20]: Base
+          - generic [ref=f1e21]: runner-demo
+      - button "Actualizar Lista" [ref=f1e22] [cursor=pointer]
+    - generic [ref=f1e23]:
+      - generic [ref=f1e24]:
+        - heading "Selecciona un Atleta" [level=2] [ref=f1e25]
+        - paragraph [ref=f1e27]: Haz clic en un atleta de la lista para gestionar sus pagos, fechas de plan y modificar sus entrenamientos.
+      - generic [ref=f1e28]:
+        - heading "1. Crear Nuevo Atleta (MD de Perfil)" [level=2] [ref=f1e29]
+        - paragraph [ref=f1e30]: Pega el MD con los datos del corredor (Nombre, Edad, Meta, etc.) para crear su tablero de 12 semanas (por defecto con estatus de pago pendiente).
+        - generic [ref=f1e31]:
+          - 'textbox "DATOS DEL CORREDOR - Nombre: Renata Ramirez - Edad: 16 - Meta: 5K" [ref=f1e32]':
+            - /placeholder: "DATOS DEL CORREDOR\n- Nombre: Renata Ramirez\n- Edad: 16\n- Meta: 5K"
+          - button "Crear Atleta Nuevo" [ref=f1e33] [cursor=pointer]
+      - generic [ref=f1e34]:
+        - heading "2. Modificar / Actualizar Plan Semanal (Formato Detallado)" [level=2] [ref=f1e35]
+        - paragraph [ref=f1e36]:
+          - text: "Selecciona un atleta arriba, configura sus fechas y pega el bloque semanal exacto (ej:"
+          - emphasis [ref=f1e37]: Semana 1 · Arranque con control
+          - text: con tabla Día/Sesión/Detalle/Esfuerzo).
+        - generic [ref=f1e38]:
+          - generic [ref=f1e39]:
+            - generic [ref=f1e40]:
+              - generic [ref=f1e41]: "ID Atleta:"
+              - textbox "Selecciona arriba" [ref=f1e42]
+            - generic [ref=f1e43]:
+              - generic [ref=f1e44]: "Fecha Inicio Plan (Lunes Sem 1):"
+              - textbox [ref=f1e45]
+            - generic [ref=f1e46]:
+              - generic [ref=f1e47]: "Fecha Fin Plan (Sem 12):"
+              - textbox [ref=f1e48]
+          - generic [ref=f1e49]:
+            - generic [ref=f1e50]: "Bloque Semanal MD (Formato Detallado):"
+            - 'textbox "Semana 1 · Arranque con control Asentar rutina y técnica. Carga de carrera aprox.: 106 min. Día Sesión Detalle exacto Esfuerzo (1-10) Lunes Ritmo controlado Calentamiento (8''): 3'' caminata... Suave 4 / controlado 6 Martes Fuerza A Rutina A de la sección 4 (15-20'')... 4-5" [ref=f1e51]':
+              - /placeholder: "Semana 1 · Arranque con control\nAsentar rutina y técnica. Carga de carrera aprox.: 106 min.\n\nDía    Sesión    Detalle exacto    Esfuerzo (1-10)\nLunes    Ritmo controlado    Calentamiento (8'): 3' caminata...    Suave 4 / controlado 6\nMartes    Fuerza A    Rutina A de la sección 4 (15-20')...    4-5"
+          - button "Actualizar Semana en el Plan del Atleta" [ref=f1e52] [cursor=pointer]

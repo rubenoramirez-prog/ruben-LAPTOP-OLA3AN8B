@@ -1,0 +1,161 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - heading "🌿 Sintonía Zen Panel de Administración" [level=1] [ref=e5]:
+        - text: 🌿 Sintonía Zen
+        - generic [ref=e6]: Panel de Administración
+      - paragraph [ref=e7]: Gestión de citas y atención de clientes vía WhatsApp Cloud API
+    - generic [ref=e8]:
+      - button "🔔 Enviar Recordatorios" [ref=e9] [cursor=pointer]
+      - button "🔄 Actualizar" [ref=e10] [cursor=pointer]
+      - generic [ref=e11]: ● Bot Activo
+  - generic [ref=e12]:
+    - generic [ref=e13]:
+      - generic [ref=e14]: Total Citas Registradas
+      - generic [ref=e15]: "11"
+      - generic [ref=e16]: Histórico completo en SQLite
+    - generic [ref=e17]:
+      - generic [ref=e18]: Ingresos Estimados
+      - generic [ref=e19]: $6,800 MXN
+      - generic [ref=e20]: Excluyendo citas canceladas
+    - generic [ref=e21]:
+      - generic [ref=e22]: Citas Confirmadas
+      - generic [ref=e23]: "7"
+      - generic [ref=e24]: Pendientes de atención
+  - generic [ref=e25]:
+    - generic [ref=e26]:
+      - heading "📅 Listado de Citas & Clientes" [level=2] [ref=e27]
+      - textbox "Buscar por cliente o teléfono..." [ref=e29]
+    - table [ref=e31]:
+      - rowgroup [ref=e32]:
+        - row [ref=e33]:
+          - columnheader "Folio" [ref=e34]
+          - columnheader "Cliente" [ref=e35]
+          - columnheader "Teléfono (WhatsApp)" [ref=e36]
+          - columnheader "Servicio" [ref=e37]
+          - columnheader "Fecha / Hora" [ref=e38]
+          - columnheader "Precio" [ref=e39]
+          - columnheader "Estado / Recordatorio" [ref=e40]
+          - columnheader "Acciones" [ref=e41]
+      - rowgroup [ref=e42]:
+        - row [ref=e43]:
+          - cell "#11" [ref=e44]
+          - cell "Test Reminders" [ref=e45]
+          - cell "📞 525500112233" [ref=e46]
+          - cell "Masaje Relajante / Sueco" [ref=e47]
+          - cell "Mañana a las 10am" [ref=e48]
+          - cell "$650 MXN" [ref=e49]
+          - cell "CONFIRMADA 🔔 Enviado" [ref=e50]
+          - cell [ref=e51]:
+            - button "✅" [ref=e52] [cursor=pointer]
+            - button "❌" [ref=e53] [cursor=pointer]
+        - row [ref=e54]:
+          - cell "#10" [ref=e55]
+          - cell "Carlos Gomez" [ref=e56]
+          - cell "📞 525512345678" [ref=e57]
+          - cell "Masaje Relajante / Sueco" [ref=e58]
+          - cell "Mañana a las 4pm" [ref=e59]
+          - cell "$650 MXN" [ref=e60]
+          - cell "CONFIRMADA 🔔 Enviado" [ref=e61]
+          - cell [ref=e62]:
+            - button "✅" [ref=e63] [cursor=pointer]
+            - button "❌" [ref=e64] [cursor=pointer]
+        - row [ref=e65]:
+          - cell "#9" [ref=e66]
+          - cell "Sofía Ramírez" [ref=e67]
+          - cell "📞 525599887766" [ref=e68]
+          - cell "Masaje Descontracturante" [ref=e69]
+          - cell "Viernes a las 6pm" [ref=e70]
+          - cell "$800 MXN" [ref=e71]
+          - cell "CONFIRMADA 🔔 Enviado" [ref=e72]
+          - cell [ref=e73]:
+            - button "✅" [ref=e74] [cursor=pointer]
+            - button "❌" [ref=e75] [cursor=pointer]
+        - row [ref=e76]:
+          - cell "#8" [ref=e77]
+          - cell "Test Reminders" [ref=e78]
+          - cell "📞 525500112233" [ref=e79]
+          - cell "Masaje Relajante / Sueco" [ref=e80]
+          - cell "Mañana a las 10am" [ref=e81]
+          - cell "$650 MXN" [ref=e82]
+          - cell "CONFIRMADA 🔔 Enviado" [ref=e83]
+          - cell [ref=e84]:
+            - button "✅" [ref=e85] [cursor=pointer]
+            - button "❌" [ref=e86] [cursor=pointer]
+        - row [ref=e87]:
+          - cell "#7" [ref=e88]
+          - cell "Carlos Gomez" [ref=e89]
+          - cell "📞 525512345678" [ref=e90]
+          - cell "Masaje Relajante / Sueco" [ref=e91]
+          - cell "Mañana a las 4pm" [ref=e92]
+          - cell "$650 MXN" [ref=e93]
+          - cell "CONFIRMADA 🔔 Enviado" [ref=e94]
+          - cell [ref=e95]:
+            - button "✅" [ref=e96] [cursor=pointer]
+            - button "❌" [ref=e97] [cursor=pointer]
+        - row [ref=e98]:
+          - cell "#6" [ref=e99]
+          - cell "Test Reminders" [ref=e100]
+          - cell "📞 525500112233" [ref=e101]
+          - cell "Masaje Relajante / Sueco" [ref=e102]
+          - cell "Mañana a las 10am" [ref=e103]
+          - cell "$650 MXN" [ref=e104]
+          - cell "CONFIRMADA 🔔 Enviado" [ref=e105]
+          - cell [ref=e106]:
+            - button "✅" [ref=e107] [cursor=pointer]
+            - button "❌" [ref=e108] [cursor=pointer]
+        - row [ref=e109]:
+          - cell "#5" [ref=e110]
+          - cell "Carlos Gomez" [ref=e111]
+          - cell "📞 525512345678" [ref=e112]
+          - cell "Masaje Relajante / Sueco" [ref=e113]
+          - cell "Mañana a las 4pm" [ref=e114]
+          - cell "$650 MXN" [ref=e115]
+          - cell "CONFIRMADA 🔔 Enviado" [ref=e116]
+          - cell [ref=e117]:
+            - button "✅" [ref=e118] [cursor=pointer]
+            - button "❌" [ref=e119] [cursor=pointer]
+        - row [ref=e120]:
+          - cell "#4" [ref=e121]
+          - cell "Sofía Ramírez" [ref=e122]
+          - cell "📞 525599887766" [ref=e123]
+          - cell "Masaje Descontracturante" [ref=e124]
+          - cell "Viernes a las 6pm" [ref=e125]
+          - cell "$800 MXN" [ref=e126]
+          - cell "COMPLETADA 🔕 Pendiente" [ref=e127]
+          - cell [ref=e128]:
+            - button "✅" [ref=e129] [cursor=pointer]
+            - button "❌" [ref=e130] [cursor=pointer]
+        - row [ref=e131]:
+          - cell "#3" [ref=e132]
+          - cell "Carlos Gomez" [ref=e133]
+          - cell "📞 525512345678" [ref=e134]
+          - cell "Masaje Relajante / Sueco" [ref=e135]
+          - cell "Mañana a las 4pm" [ref=e136]
+          - cell "$650 MXN" [ref=e137]
+          - cell "COMPLETADA 🔕 Pendiente" [ref=e138]
+          - cell [ref=e139]:
+            - button "✅" [ref=e140] [cursor=pointer]
+            - button "❌" [ref=e141] [cursor=pointer]
+        - row [ref=e142]:
+          - cell "#2" [ref=e143]
+          - cell "Carlos Gomez" [ref=e144]
+          - cell "📞 525512345678" [ref=e145]
+          - cell "Masaje Relajante / Sueco" [ref=e146]
+          - cell "Mañana a las 4pm" [ref=e147]
+          - cell "$650 MXN" [ref=e148]
+          - cell "COMPLETADA 🔕 Pendiente" [ref=e149]
+          - cell [ref=e150]:
+            - button "✅" [ref=e151] [cursor=pointer]
+            - button "❌" [ref=e152] [cursor=pointer]
+        - row [ref=e153]:
+          - cell "#1" [ref=e154]
+          - cell "Carlos Gomez" [ref=e155]
+          - cell "📞 525512345678" [ref=e156]
+          - cell "Masaje Relajante / Sueco" [ref=e157]
+          - cell "Mañana a las 4pm" [ref=e158]
+          - cell "$650 MXN" [ref=e159]
+          - cell "CANCELADA 🔕 Pendiente" [ref=e160]
+          - cell [ref=e161]:
+            - button "✅" [ref=e162] [cursor=pointer]
+            - button "❌" [ref=e163] [cursor=pointer]
