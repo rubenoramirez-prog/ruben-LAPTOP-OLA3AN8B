@@ -1,0 +1,11 @@
+{
+  "match": "r1-m01",
+  "scores": {
+    "a009": {"correctness": 9, "completeness": 10, "specificity": 10, "robustness": 7, "clarity": 9, "fatal": false},
+    "a010": {"correctness": 10, "completeness": 10, "specificity": 10, "robustness": 10, "clarity": 10, "fatal": false}
+  },
+  "winner": "a010",
+  "reason": "a010 successfully fixed all raised attacks in its revised solution, whereas a009 conceded an attack on the --wave flag but left the flawed listing unchanged.",
+  "survived": ["omission of tournament bracket depth and round calculation", "vague mechanism for running without arguments"],
+  "standing": {"a009": ["misclassification of internal orchestrator property --wave as a user CLI flag"], "a010": []}
+}

@@ -1,0 +1,406 @@
+- generic [ref=f13e2]:
+  - banner [ref=f13e3]:
+    - generic [ref=f13e4]:
+      - heading "Runners Sin Edad" [level=1] [ref=f13e5]
+      - paragraph [ref=f13e6]: Metodología A Tu Marca · Plan Personalizado
+    - generic [ref=f13e7]:
+      - generic [ref=f13e8]: jueves, 19 de noviembre de 2026
+      - generic [ref=f13e9]: "Atleta: Ruben Demo"
+  - generic [ref=f13e10]:
+    - generic [ref=f13e11]:
+      - heading "🏃 Periodización y Calendario" [level=2] [ref=f13e12]:
+        - generic [ref=f13e13]: 🏃
+        - text: Periodización y Calendario
+      - generic [ref=f13e14]: "Ciclo Mensual Pagado (15-14): 15 nov 2026 → 14 dic 2026"
+    - generic [ref=f13e15]:
+      - generic [ref=f13e16]: Base (Sem 1-3)
+      - generic [ref=f13e17]: Fuerza (Sem 4-6)
+      - generic [ref=f13e18]: Velocidad (Sem 7-9)
+      - generic [ref=f13e19]: Taper (Sem 10-12)
+    - paragraph [ref=f13e22]: "Fase 1: Construcción de Base Aeróbica (Semanas 1 a 3)."
+  - generic [ref=f13e23]:
+    - generic [ref=f13e25]:
+      - heading "Entrenamiento de Hoy Hoy" [level=3] [ref=f13e26]:
+        - generic [ref=f13e27]: Entrenamiento de Hoy
+        - generic [ref=f13e28]: Hoy
+      - generic [ref=f13e29]:
+        - generic [ref=f13e30]:
+          - paragraph [ref=f13e31]: "Descanso total: Recuperación muscular sin impacto"
+          - generic [ref=f13e32]:
+            - generic [ref=f13e33]: "RPE Objetivo: 1"
+            - generic [ref=f13e34]: Pendiente
+        - generic [ref=f13e35]:
+          - generic [ref=f13e36]:
+            - checkbox "✅ Entrenamiento realizado" [ref=f13e37] [cursor=pointer]
+            - generic [ref=f13e38] [cursor=pointer]: ✅ Entrenamiento realizado
+          - generic [ref=f13e39]:
+            - spinbutton "RPE Real (1-10)" [ref=f13e40]
+            - textbox "Notas breves (opcional)" [ref=f13e41]
+            - button "Registrar Sesión" [ref=f13e42] [cursor=pointer]
+    - generic [ref=f13e44]:
+      - heading "Métricas y Avances" [level=3] [ref=f13e45]
+      - paragraph [ref=f13e47]: No hay métricas registradas aún.
+      - paragraph [ref=f13e49]: Progreso de Sesiones (Semanas 1 a 12)
+  - generic [ref=f13e52]:
+    - generic [ref=f13e53]:
+      - generic [ref=f13e54]:
+        - heading "3. Calendario Semanal y Plan de 12 Semanas" [level=2] [ref=f13e55]
+        - paragraph [ref=f13e56]: Visualización organizada por Bloques, Semanas, Mes o Ciclo Completo (A Tu Marca)
+      - generic [ref=f13e57]:
+        - button "Por Bloques" [ref=f13e58] [cursor=pointer]
+        - button "Por Semana" [ref=f13e59] [cursor=pointer]
+        - button "Por Mes" [ref=f13e60] [cursor=pointer]
+        - button "Ciclo 12 Semanas" [ref=f13e61] [cursor=pointer]
+    - generic [ref=f13e63]:
+      - generic [ref=f13e64]:
+        - generic [ref=f13e65]:
+          - generic [ref=f13e66]:
+            - 'heading "Bloque 1: Adaptación y despertar aeróbico" [level=3] [ref=f13e67]'
+            - paragraph [ref=f13e68]: Construcción de resistencia desde la base y adaptación articular.
+          - generic [ref=f13e69]: Semanas 1 a 4
+        - generic [ref=f13e70]:
+          - generic [ref=f13e71]:
+            - generic [ref=f13e72]:
+              - heading "Semana 1" [level=4] [ref=f13e73]
+              - generic [ref=f13e74]: 0 / 6 completadas
+            - table [ref=f13e76]:
+              - rowgroup [ref=f13e77]:
+                - row [ref=f13e78]:
+                  - columnheader "Fecha" [ref=f13e79]
+                  - columnheader "Sesión / Detalle" [ref=f13e80]
+                  - columnheader "RPE" [ref=f13e81]
+                  - columnheader "Estado" [ref=f13e82]
+              - rowgroup [ref=f13e83]:
+                - row [ref=f13e84]:
+                  - cell "2026-11-16" [ref=f13e85]
+                  - 'cell "Rodaje aeróbico + Fuerza: 8 min calentamiento (caminata rápida + movilidad) + 35 min trote suave continuo + 5 min enfriamiento + Rutina 1 de gimnasio (25 min)" [ref=f13e86]'
+                  - cell "5" [ref=f13e87]
+                  - cell "Pendiente" [ref=f13e88]:
+                    - generic [ref=f13e89] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e90]
+                      - generic [ref=f13e91]: Pendiente
+                - row [ref=f13e92]:
+                  - cell "2026-11-17" [ref=f13e93]
+                  - 'cell "Descanso total: Recuperación muscular sin impacto" [ref=f13e94]'
+                  - cell "1" [ref=f13e95]
+                  - cell "Pendiente" [ref=f13e96]:
+                    - generic [ref=f13e97] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e98]
+                      - generic [ref=f13e99]: Pendiente
+                - row [ref=f13e100]:
+                  - cell "2026-11-18" [ref=f13e101]
+                  - 'cell "Pista: Series cortas: 10 min calentamiento + 4 rectas de 80m + 8 x (400m a ritmo 4:45-4:55/km / 90 seg trote muy suave o caminata) + 8 min enfriamiento" [ref=f13e102]'
+                  - cell "7" [ref=f13e103]
+                  - cell "Pendiente" [ref=f13e104]:
+                    - generic [ref=f13e105] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e106]
+                      - generic [ref=f13e107]: Pendiente
+                - row [ref=f13e108]:
+                  - cell "2026-11-19" [ref=f13e109]
+                  - 'cell "Descanso total: Recuperación muscular sin impacto" [ref=f13e110]'
+                  - cell "1" [ref=f13e111]
+                  - cell "Pendiente" [ref=f13e112]:
+                    - generic [ref=f13e113] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e114]
+                      - generic [ref=f13e115]: Pendiente
+                - row [ref=f13e116]:
+                  - cell "2026-11-20" [ref=f13e117]
+                  - 'cell "Rodaje controlado + Fuerza: 8 min calentamiento + 30 min trote cómodo + 5 min enfriamiento + Rutina 2 de gimnasio (25 min)" [ref=f13e118]'
+                  - cell "6" [ref=f13e119]
+                  - cell "Pendiente" [ref=f13e120]:
+                    - generic [ref=f13e121] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e122]
+                      - generic [ref=f13e123]: Pendiente
+                - row [ref=f13e124]:
+                  - cell "2026-11-21" [ref=f13e125]
+                  - 'cell "Tirada larga (Fondo base): 8 min calentamiento + 50 min trote continuo suave (aprox. 8-9 km) + 5 min enfriamiento" [ref=f13e126]'
+                  - cell "5" [ref=f13e127]
+                  - cell "Pendiente" [ref=f13e128]:
+                    - generic [ref=f13e129] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e130]
+                      - generic [ref=f13e131]: Pendiente
+          - generic [ref=f13e132]:
+            - generic [ref=f13e133]:
+              - heading "Semana 2" [level=4] [ref=f13e134]
+              - generic [ref=f13e135]: 0 / 6 completadas
+            - table [ref=f13e137]:
+              - rowgroup [ref=f13e138]:
+                - row [ref=f13e139]:
+                  - columnheader "Fecha" [ref=f13e140]
+                  - columnheader "Sesión / Detalle" [ref=f13e141]
+                  - columnheader "RPE" [ref=f13e142]
+                  - columnheader "Estado" [ref=f13e143]
+              - rowgroup [ref=f13e144]:
+                - row [ref=f13e145]:
+                  - cell "2026-11-23" [ref=f13e146]
+                  - 'cell "Rodaje aeróbico + Fuerza: 8 min calentamiento + 40 min trote suave continuo + 5 min enfriamiento + Rutina 1 de gimnasio (25 min)" [ref=f13e147]'
+                  - cell "5" [ref=f13e148]
+                  - cell "Pendiente" [ref=f13e149]:
+                    - generic [ref=f13e150] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e151]
+                      - generic [ref=f13e152]: Pendiente
+                - row [ref=f13e153]:
+                  - cell "2026-11-24" [ref=f13e154]
+                  - 'cell "Descanso total: Recuperación muscular sin impacto" [ref=f13e155]'
+                  - cell "1" [ref=f13e156]
+                  - cell "Pendiente" [ref=f13e157]:
+                    - generic [ref=f13e158] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e159]
+                      - generic [ref=f13e160]: Pendiente
+                - row [ref=f13e161]:
+                  - cell "2026-11-25" [ref=f13e162]
+                  - 'cell "Pista: Series medias: 10 min calentamiento + 4 rectas de 80m + 6 x (600m a ritmo 4:50-5:00/km / 2 min recuperación suave) + 8 min enfriamiento" [ref=f13e163]'
+                  - cell "7" [ref=f13e164]
+                  - cell "Pendiente" [ref=f13e165]:
+                    - generic [ref=f13e166] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e167]
+                      - generic [ref=f13e168]: Pendiente
+                - row [ref=f13e169]:
+                  - cell "2026-11-26" [ref=f13e170]
+                  - 'cell "Descanso total: Recuperación muscular sin impacto" [ref=f13e171]'
+                  - cell "1" [ref=f13e172]
+                  - cell "Pendiente" [ref=f13e173]:
+                    - generic [ref=f13e174] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e175]
+                      - generic [ref=f13e176]: Pendiente
+                - row [ref=f13e177]:
+                  - cell "2026-11-27" [ref=f13e178]
+                  - 'cell "Rodaje controlado + Fuerza: 8 min calentamiento + 35 min trote cómodo + 5 min enfriamiento + Rutina 2 de gimnasio (25 min)" [ref=f13e179]'
+                  - cell "6" [ref=f13e180]
+                  - cell "Pendiente" [ref=f13e181]:
+                    - generic [ref=f13e182] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e183]
+                      - generic [ref=f13e184]: Pendiente
+                - row [ref=f13e185]:
+                  - cell "2026-11-28" [ref=f13e186]
+                  - 'cell "Tirada larga (Fondo base): 8 min calentamiento + 60 min trote continuo suave (aprox. 10 km) + 5 min enfriamiento" [ref=f13e187]'
+                  - cell "5" [ref=f13e188]
+                  - cell "Pendiente" [ref=f13e189]:
+                    - generic [ref=f13e190] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e191]
+                      - generic [ref=f13e192]: Pendiente
+          - generic [ref=f13e193]:
+            - generic [ref=f13e194]:
+              - heading "Semana 3" [level=4] [ref=f13e195]
+              - generic [ref=f13e196]: 0 / 6 completadas
+            - table [ref=f13e198]:
+              - rowgroup [ref=f13e199]:
+                - row [ref=f13e200]:
+                  - columnheader "Fecha" [ref=f13e201]
+                  - columnheader "Sesión / Detalle" [ref=f13e202]
+                  - columnheader "RPE" [ref=f13e203]
+                  - columnheader "Estado" [ref=f13e204]
+              - rowgroup [ref=f13e205]:
+                - row [ref=f13e206]:
+                  - cell "2026-11-30" [ref=f13e207]
+                  - 'cell "Rodaje aeróbico + Fuerza: 8 min calentamiento + 45 min trote suave continuo + 5 min enfriamiento + Rutina 1 de gimnasio (25 min)" [ref=f13e208]'
+                  - cell "5" [ref=f13e209]
+                  - cell "Pendiente" [ref=f13e210]:
+                    - generic [ref=f13e211] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e212]
+                      - generic [ref=f13e213]: Pendiente
+                - row [ref=f13e214]:
+                  - cell "2026-12-01" [ref=f13e215]
+                  - 'cell "Descanso total: Recuperación muscular sin impacto" [ref=f13e216]'
+                  - cell "1" [ref=f13e217]
+                  - cell "Pendiente" [ref=f13e218]:
+                    - generic [ref=f13e219] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e220]
+                      - generic [ref=f13e221]: Pendiente
+                - row [ref=f13e222]:
+                  - cell "2026-12-02" [ref=f13e223]
+                  - 'cell "Pista: Series de 800m: 10 min calentamiento + 5 x (800m a ritmo 4:55-5:05/km / 2 min trote muy suave) + 8 min enfriamiento" [ref=f13e224]'
+                  - cell "7" [ref=f13e225]
+                  - cell "Pendiente" [ref=f13e226]:
+                    - generic [ref=f13e227] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e228]
+                      - generic [ref=f13e229]: Pendiente
+                - row [ref=f13e230]:
+                  - cell "2026-12-03" [ref=f13e231]
+                  - 'cell "Descanso total: Recuperación muscular sin impacto" [ref=f13e232]'
+                  - cell "1" [ref=f13e233]
+                  - cell "Pendiente" [ref=f13e234]:
+                    - generic [ref=f13e235] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e236]
+                      - generic [ref=f13e237]: Pendiente
+                - row [ref=f13e238]:
+                  - cell "2026-12-04" [ref=f13e239]
+                  - 'cell "Rodaje controlado + Fuerza: 8 min calentamiento + 40 min trote cómodo + 5 min enfriamiento + Rutina 2 de gimnasio (25 min)" [ref=f13e240]'
+                  - cell "6" [ref=f13e241]
+                  - cell "Pendiente" [ref=f13e242]:
+                    - generic [ref=f13e243] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e244]
+                      - generic [ref=f13e245]: Pendiente
+                - row [ref=f13e246]:
+                  - cell "2026-12-05" [ref=f13e247]
+                  - 'cell "Tirada larga (Fondo base): 8 min calentamiento + 70 min trote continuo suave (aprox. 11.5 - 12 km) + 5 min enfriamiento" [ref=f13e248]'
+                  - cell "5" [ref=f13e249]
+                  - cell "Pendiente" [ref=f13e250]:
+                    - generic [ref=f13e251] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e252]
+                      - generic [ref=f13e253]: Pendiente
+          - generic [ref=f13e254]:
+            - generic [ref=f13e255]:
+              - heading "Semana 4" [level=4] [ref=f13e256]
+              - generic [ref=f13e257]: 0 / 7 completadas
+            - table [ref=f13e259]:
+              - rowgroup [ref=f13e260]:
+                - row [ref=f13e261]:
+                  - columnheader "Fecha" [ref=f13e262]
+                  - columnheader "Sesión / Detalle" [ref=f13e263]
+                  - columnheader "RPE" [ref=f13e264]
+                  - columnheader "Estado" [ref=f13e265]
+              - rowgroup [ref=f13e266]:
+                - row [ref=f13e267]:
+                  - cell "2026-12-07" [ref=f13e268]
+                  - 'cell "Rodaje regenerativo + Fuerza: 8 min calentamiento + 30 min trote muy suave + 5 min enfriamiento + Rutina 1 ligera (20 min)" [ref=f13e269]'
+                  - cell "5" [ref=f13e270]
+                  - cell "Pendiente" [ref=f13e271]:
+                    - generic [ref=f13e272] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e273]
+                      - generic [ref=f13e274]: Pendiente
+                - row [ref=f13e275]:
+                  - cell "2026-12-08" [ref=f13e276]
+                  - 'cell "Descanso total: Recuperación muscular sin impacto" [ref=f13e277]'
+                  - cell "1" [ref=f13e278]
+                  - cell "Pendiente" [ref=f13e279]:
+                    - generic [ref=f13e280] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e281]
+                      - generic [ref=f13e282]: Pendiente
+                - row [ref=f13e283]:
+                  - cell "2026-12-09" [ref=f13e284]
+                  - 'cell "Pista: Control de ritmo: 10 min calentamiento + 20 min continuos a ritmo controlado (5:15-5:25/km) + 8 min enfriamiento" [ref=f13e285]'
+                  - cell "7" [ref=f13e286]
+                  - cell "Pendiente" [ref=f13e287]:
+                    - generic [ref=f13e288] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e289]
+                      - generic [ref=f13e290]: Pendiente
+                - row [ref=f13e291]:
+                  - cell "2026-12-10" [ref=f13e292]
+                  - 'cell "Descanso total: Recuperación muscular sin impacto" [ref=f13e293]'
+                  - cell "1" [ref=f13e294]
+                  - cell "Pendiente" [ref=f13e295]:
+                    - generic [ref=f13e296] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e297]
+                      - generic [ref=f13e298]: Pendiente
+                - row [ref=f13e299]:
+                  - cell "2026-12-11" [ref=f13e300]
+                  - 'cell "Activación suave + Fuerza: 8 min calentamiento + 25 min trote muy suave + 4 aceleraciones de 20 seg + 5 min enfriamiento + Rutina 2 ligera (20 min)" [ref=f13e301]'
+                  - cell "5" [ref=f13e302]
+                  - cell "Pendiente" [ref=f13e303]:
+                    - generic [ref=f13e304] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e305]
+                      - generic [ref=f13e306]: Pendiente
+                - row [ref=f13e307]:
+                  - cell "2026-12-12" [ref=f13e308]
+                  - 'cell "Fondo corto de asimilación: 8 min calentamiento + 45 min trote continuo suave (aprox. 7.5 km) + 5 min enfriamiento" [ref=f13e309]'
+                  - cell "5" [ref=f13e310]
+                  - cell "Pendiente" [ref=f13e311]:
+                    - generic [ref=f13e312] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e313]
+                      - generic [ref=f13e314]: Pendiente
+                - row [ref=f13e315]:
+                  - cell "2026-12-13" [ref=f13e316]
+                  - 'cell "Descanso total: Asimilación completa del primer bloque" [ref=f13e317]'
+                  - cell "1" [ref=f13e318]
+                  - cell "Pendiente" [ref=f13e319]:
+                    - generic [ref=f13e320] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e321]
+                      - generic [ref=f13e322]: Pendiente
+      - generic [ref=f13e323]:
+        - generic [ref=f13e324]:
+          - generic [ref=f13e325]:
+            - 'heading "Bloque 2: Construcción de resistencia" [level=3] [ref=f13e326]'
+            - paragraph [ref=f13e327]: Extendiendo el tiempo de trote y reduciendo pausas de caminata.
+          - generic [ref=f13e328]: Semanas 5 a 8
+        - generic [ref=f13e329]:
+          - generic [ref=f13e330]:
+            - generic [ref=f13e331]:
+              - heading "Semana 5" [level=4] [ref=f13e332]
+              - generic [ref=f13e333]: 0 / 1 completadas
+            - table [ref=f13e335]:
+              - rowgroup [ref=f13e336]:
+                - row [ref=f13e337]:
+                  - columnheader "Fecha" [ref=f13e338]
+                  - columnheader "Sesión / Detalle" [ref=f13e339]
+                  - columnheader "RPE" [ref=f13e340]
+                  - columnheader "Estado" [ref=f13e341]
+              - rowgroup [ref=f13e342]:
+                - row [ref=f13e343]:
+                  - cell "2026-12-14" [ref=f13e344]
+                  - 'cell "Rodaje aeróbico + Fuerza: 8 min calentamiento + 45 min trote suave continuo + 5 min enfriamiento + Rutina 1 de gimnasio (25 min)" [ref=f13e345]'
+                  - cell "5" [ref=f13e346]
+                  - cell "Pendiente" [ref=f13e347]:
+                    - generic [ref=f13e348] [cursor=pointer]:
+                      - checkbox "Pendiente" [ref=f13e349]
+                      - generic [ref=f13e350]: Pendiente
+          - generic [ref=f13e351]:
+            - generic [ref=f13e352]:
+              - heading "Semana 6" [level=4] [ref=f13e353]
+              - generic [ref=f13e354]: 0 / 0 completadas
+            - paragraph [ref=f13e355]: Sin entrenamientos registrados para esta semana.
+          - generic [ref=f13e356]:
+            - generic [ref=f13e357]:
+              - heading "Semana 7" [level=4] [ref=f13e358]
+              - generic [ref=f13e359]: 0 / 0 completadas
+            - paragraph [ref=f13e360]: Sin entrenamientos registrados para esta semana.
+          - generic [ref=f13e361]:
+            - generic [ref=f13e362]:
+              - heading "Semana 8" [level=4] [ref=f13e363]
+              - generic [ref=f13e364]: 0 / 0 completadas
+            - paragraph [ref=f13e365]: Sin entrenamientos registrados para esta semana.
+      - generic [ref=f13e366]:
+        - generic [ref=f13e367]:
+          - generic [ref=f13e368]:
+            - 'heading "Bloque 3: Consolidación 5K" [level=3] [ref=f13e369]'
+            - paragraph [ref=f13e370]: Trote continuo, volumen máximo y prueba final 5K.
+          - generic [ref=f13e371]: Semanas 9 a 12
+        - generic [ref=f13e372]:
+          - generic [ref=f13e373]:
+            - generic [ref=f13e374]:
+              - heading "Semana 9" [level=4] [ref=f13e375]
+              - generic [ref=f13e376]: 0 / 0 completadas
+            - paragraph [ref=f13e377]: Sin entrenamientos registrados para esta semana.
+          - generic [ref=f13e378]:
+            - generic [ref=f13e379]:
+              - heading "Semana 10" [level=4] [ref=f13e380]
+              - generic [ref=f13e381]: 0 / 0 completadas
+            - paragraph [ref=f13e382]: Sin entrenamientos registrados para esta semana.
+          - generic [ref=f13e383]:
+            - generic [ref=f13e384]:
+              - heading "Semana 11" [level=4] [ref=f13e385]
+              - generic [ref=f13e386]: 0 / 0 completadas
+            - paragraph [ref=f13e387]: Sin entrenamientos registrados para esta semana.
+          - generic [ref=f13e388]:
+            - generic [ref=f13e389]:
+              - heading "Semana 12" [level=4] [ref=f13e390]
+              - generic [ref=f13e391]: 0 / 0 completadas
+            - paragraph [ref=f13e392]: Sin entrenamientos registrados para esta semana.
+  - generic [ref=f13e393]:
+    - heading "Guía Metodológica · Los 8 Puntos Clave" [level=2] [ref=f13e394]
+    - paragraph [ref=f13e395]: Fundamentos del plan oficial de 12 semanas (Metodología A Tu Marca)
+    - generic [ref=f13e396]:
+      - generic [ref=f13e397]:
+        - strong [ref=f13e398]: 1. Tu Punto de Partida
+        - paragraph [ref=f13e399]: Nivel 1 (menos de 20 min continuos). Enfoque en base aeróbica para 5K sin equipo, terreno mixto y consideración de altitud de Pachuca.
+      - generic [ref=f13e400]:
+        - strong [ref=f13e401]: 2. Cómo Vas a Entrenar
+        - paragraph [ref=f13e402]: "Escala de esfuerzo RPE 1-10 (3-4 caminata, 5-6 trote suave). Prueba del habla obligatoria: poder decir frases completas sin ahogarse."
+      - generic [ref=f13e403]:
+        - strong [ref=f13e404]: 3. Calendario Semanal
+        - paragraph [ref=f13e405]: "3 bloques periodizados: Adaptación (1-4), Construcción de resistencia (5-8) y Consolidación 5K (9-12)."
+      - generic [ref=f13e406]:
+        - strong [ref=f13e407]: 4. Fuerza y Movilidad
+        - paragraph [ref=f13e408]: Rutina 1 (Piernas y estabilidad - blindaje articular) y Rutina 2 (Core y postura) al terminar sesiones de lunes y miércoles.
+      - generic [ref=f13e409]:
+        - strong [ref=f13e410]: 5. Hidratación, Sueño y Alimentación
+        - paragraph [ref=f13e411]: Agua constante, 8-9 horas de sueño nocturno (fundamental), comida ligera previa (60-90 min antes) y evitar pesados.
+      - generic [ref=f13e412]:
+        - strong [ref=f13e413]: 6. Señales de Alto
+        - paragraph [ref=f13e414]: Detenerse ante dolor agudo/punzante, mareos, opresión en el pecho, falta de aire anormal o cojera persistente.
+      - generic [ref=f13e415]:
+        - strong [ref=f13e416]: 7. Día de Carrera o Prueba Final
+        - paragraph [ref=f13e417]: Jueves de Semana 12. Calentamiento de 8 min, salida conservadora, control de respiración y ritmo sostenido en 5K.
+      - generic [ref=f13e418]:
+        - strong [ref=f13e419]: 8. Tu Siguiente Paso
+        - paragraph [ref=f13e420]: 4-5 días de descanso activo post-meta, luego evaluar siguiente objetivo (velocidad 5K o construcción hacia 10K).

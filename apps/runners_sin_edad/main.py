@@ -248,7 +248,8 @@ class WorkoutSchema(BaseModel):
     notes: Optional[str] = None
 
 class CompleteWorkoutRequest(BaseModel):
-    rpe: int = Field(..., ge=1, le=10)
+    completed: bool = True
+    rpe: int = Field(5, ge=1, le=10)
     notes: Optional[str] = None
 
 class UpdatePaymentRequest(BaseModel):
@@ -397,8 +398,8 @@ def update_payment(member_id: str, request: UpdatePaymentRequest):
 @app.patch("/members/{member_id}/workouts/{workout_id}")
 def complete_workout(member_id: str, workout_id: str, request: CompleteWorkoutRequest):
     try:
-        service.complete_workout(member_id, workout_id, request.rpe, request.notes)
-        return {"status": "Workout completed"}
+        service.complete_workout(member_id, workout_id, request.completed, request.rpe, request.notes)
+        return {"status": "Workout updated", "completed": request.completed}
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
 

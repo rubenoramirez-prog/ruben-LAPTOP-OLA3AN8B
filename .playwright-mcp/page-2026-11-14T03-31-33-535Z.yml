@@ -1,0 +1,385 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - heading "Auditoría de Vulnerabilidades y Seguridad Linux" [level=1] [ref=e4]
+      - paragraph [ref=e5]: Reporte Técnico de Postura de Seguridad y Hardening Enterprise
+    - generic [ref=e6]: "CLIENTE: Cliente Enterprise Universal"
+  - generic [ref=e8]:
+    - generic [ref=e9]:
+      - generic [ref=e10]: Puntaje de Seguridad
+      - generic [ref=e11]: 31%
+    - generic [ref=e12]:
+      - generic [ref=e13]: Fallas Críticas
+      - generic [ref=e14]: "1"
+    - generic [ref=e15]:
+      - generic [ref=e16]: Fallas Altas
+      - generic [ref=e17]: "2"
+    - generic [ref=e18]:
+      - generic [ref=e19]: Fallas Medias
+      - generic [ref=e20]: "4"
+    - generic [ref=e21]:
+      - generic [ref=e22]: Controles Aprobados
+      - generic [ref=e23]: "14"
+  - generic [ref=e24]:
+    - generic [ref=e25]:
+      - heading "Resumen Ejecutivo" [level=2] [ref=e26]
+      - img [ref=e28]:
+        - generic [ref=e31]: 31%
+      - list [ref=e32]:
+        - listitem [ref=e33]:
+          - generic [ref=e34]: "Servidor / Host:"
+          - strong [ref=e35]: LAPTOP-OLA3AN8B
+        - listitem [ref=e36]:
+          - generic [ref=e37]: "Sistema Operativo:"
+          - strong [ref=e38]: MINGW64_NT-10.0-26300 3.6.7-fb42d713.x86_64
+        - listitem [ref=e39]:
+          - generic [ref=e40]: "Kernel:"
+          - strong [ref=e41]: 3.6.7-fb42d713.x86_64
+        - listitem [ref=e42]:
+          - generic [ref=e43]: "Fecha Auditoría:"
+          - strong [ref=e44]: 2026-11-14T03:29:28Z
+        - listitem [ref=e45]:
+          - generic [ref=e46]: "Auditor:"
+          - strong [ref=e47]: ruben@localhost
+    - generic [ref=e48]:
+      - heading "Detalle de Puntos de Control y Remediación" [level=2] [ref=e49]
+      - generic [ref=e50]:
+        - textbox "Buscar control, módulo o palabra..." [ref=e51]
+        - generic [ref=e52]:
+          - button "Todos" [ref=e53] [cursor=pointer]
+          - button "Solo Fallas" [ref=e54] [cursor=pointer]
+          - button "Críticos" [ref=e55] [cursor=pointer]
+          - button "Altos" [ref=e56] [cursor=pointer]
+          - button "Aprobados" [ref=e57] [cursor=pointer]
+      - table [ref=e59]:
+        - rowgroup [ref=e60]:
+          - row [ref=e61]:
+            - columnheader "ID" [ref=e62]
+            - columnheader "Módulo" [ref=e63]
+            - columnheader "Hallazgo / Control" [ref=e64]
+            - columnheader "Severidad" [ref=e65]
+            - columnheader "Estado" [ref=e66]
+            - columnheader "Impacto y Remediación" [ref=e67]
+        - rowgroup [ref=e68]:
+          - row [ref=e69]:
+            - cell [ref=e70]:
+              - strong [ref=e71]: AUTH-01
+            - cell "AUTH" [ref=e72]
+            - 'cell "Sin cuentas no autorizadas con UID 0 (root) Evidencia: Solo root posee UID 0" [ref=e73]':
+              - strong [ref=e74]: Sin cuentas no autorizadas con UID 0 (root)
+              - generic [ref=e75]: "Evidencia: Solo root posee UID 0"
+            - cell "CRITICAL" [ref=e76]
+            - cell "PASS" [ref=e78]
+            - 'cell "Cuentas secundarias con UID 0 otorgan control absoluto sin trazabilidad. Remediación: Eliminar o revocar UID 0 a usuarios no legítimos." [ref=e80]':
+              - generic [ref=e81]: Cuentas secundarias con UID 0 otorgan control absoluto sin trazabilidad.
+              - generic [ref=e82]:
+                - strong [ref=e83]: "Remediación:"
+                - text: Eliminar o revocar UID 0 a usuarios no legítimos.
+          - row [ref=e84]:
+            - cell [ref=e85]:
+              - strong [ref=e86]: AUTH-02
+            - cell "AUTH" [ref=e87]
+            - 'cell "Lectura de /etc/shadow restringida (Ejecute con privilegios) Evidencia: Sin acceso de lectura" [ref=e88]':
+              - strong [ref=e89]: Lectura de /etc/shadow restringida (Ejecute con privilegios)
+              - generic [ref=e90]: "Evidencia: Sin acceso de lectura"
+            - cell "MEDIUM" [ref=e91]
+            - cell "PASS" [ref=e93]
+            - 'cell "No se pudo auditar /etc/shadow. Remediación: Ejecutar con sudo/root." [ref=e95]':
+              - generic [ref=e96]: No se pudo auditar /etc/shadow.
+              - generic [ref=e97]:
+                - strong [ref=e98]: "Remediación:"
+                - text: Ejecutar con sudo/root.
+          - row [ref=e99]:
+            - cell [ref=e100]:
+              - strong [ref=e101]: AUTH-04
+            - cell "AUTH" [ref=e102]
+            - 'cell "Archivo /etc/shadow no presente en este entorno Evidencia: No presente" [ref=e103]':
+              - strong [ref=e104]: Archivo /etc/shadow no presente en este entorno
+              - generic [ref=e105]: "Evidencia: No presente"
+            - cell "LOW" [ref=e106]
+            - cell "PASS" [ref=e108]
+            - 'cell "Información no aplicable. Remediación: N/A" [ref=e110]':
+              - generic [ref=e111]: Información no aplicable.
+              - generic [ref=e112]:
+                - strong [ref=e113]: "Remediación:"
+                - text: N/A
+          - row [ref=e114]:
+            - cell [ref=e115]:
+              - strong [ref=e116]: SSH-01
+            - cell "SSH" [ref=e117]
+            - 'cell "Root login solo por llave SSH (PermitRootLogin prohibit-password) Evidencia: PermitRootLogin=prohibit-password" [ref=e118]':
+              - strong [ref=e119]: Root login solo por llave SSH (PermitRootLogin prohibit-password)
+              - generic [ref=e120]: "Evidencia: PermitRootLogin=prohibit-password"
+            - cell "MEDIUM" [ref=e121]
+            - cell "PASS" [ref=e123]
+            - 'cell "Evita ataques de fuerza bruta de contraseña en root. Remediación: Recomendado migrar a ''PermitRootLogin no'' para trazabilidad de usuario." [ref=e125]':
+              - generic [ref=e126]: Evita ataques de fuerza bruta de contraseña en root.
+              - generic [ref=e127]:
+                - strong [ref=e128]: "Remediación:"
+                - text: Recomendado migrar a 'PermitRootLogin no' para trazabilidad de usuario.
+          - row [ref=e129]:
+            - cell [ref=e130]:
+              - strong [ref=e131]: SSH-02
+            - cell "SSH" [ref=e132]
+            - 'cell "Autenticación SSH por contraseña permitida Evidencia: PasswordAuthentication=yes" [ref=e133]':
+              - strong [ref=e134]: Autenticación SSH por contraseña permitida
+              - generic [ref=e135]: "Evidencia: PasswordAuthentication=yes"
+            - cell "MEDIUM" [ref=e136]
+            - cell "FAIL" [ref=e138]
+            - 'cell "Permite vectores de fuerza bruta y contraseñas débiles. Remediación: Distribuir llaves públicas y configurar ''PasswordAuthentication no''." [ref=e140]':
+              - generic [ref=e141]: Permite vectores de fuerza bruta y contraseñas débiles.
+              - generic [ref=e142]:
+                - strong [ref=e143]: "Remediación:"
+                - text: Distribuir llaves públicas y configurar 'PasswordAuthentication no'.
+          - row [ref=e144]:
+            - cell [ref=e145]:
+              - strong [ref=e146]: SSH-03
+            - cell "SSH" [ref=e147]
+            - 'cell "Intentos de autenticación SSH permisivos (MaxAuthTries > 4) Evidencia: MaxAuthTries=6" [ref=e148]':
+              - strong [ref=e149]: Intentos de autenticación SSH permisivos (MaxAuthTries > 4)
+              - generic [ref=e150]: "Evidencia: MaxAuthTries=6"
+            - cell "LOW" [ref=e151]
+            - cell "FAIL" [ref=e153]
+            - 'cell "Permite mayor ventana para ataques de fuerza bruta. Remediación: Definir ''MaxAuthTries 4'' en /etc/ssh/sshd_config." [ref=e155]':
+              - generic [ref=e156]: Permite mayor ventana para ataques de fuerza bruta.
+              - generic [ref=e157]:
+                - strong [ref=e158]: "Remediación:"
+                - text: Definir 'MaxAuthTries 4' en /etc/ssh/sshd_config.
+          - row [ref=e159]:
+            - cell [ref=e160]:
+              - strong [ref=e161]: SSH-04
+            - cell "SSH" [ref=e162]
+            - 'cell "Reenvío X11 deshabilitado (X11Forwarding no) Evidencia: X11Forwarding=no" [ref=e163]':
+              - strong [ref=e164]: Reenvío X11 deshabilitado (X11Forwarding no)
+              - generic [ref=e165]: "Evidencia: X11Forwarding=no"
+            - cell "LOW" [ref=e166]
+            - cell "PASS" [ref=e168]
+            - 'cell "Reduce la superficie de ataque de captura de teclas o ventanas X. Remediación: Mantener X11Forwarding no." [ref=e170]':
+              - generic [ref=e171]: Reduce la superficie de ataque de captura de teclas o ventanas X.
+              - generic [ref=e172]:
+                - strong [ref=e173]: "Remediación:"
+                - text: Mantener X11Forwarding no.
+          - row [ref=e174]:
+            - cell [ref=e175]:
+              - strong [ref=e176]: NET-01
+            - cell "NETWORK" [ref=e177]
+            - 'cell "Sin servicio de Firewall local activo Evidencia: No se detectó firewall activo" [ref=e178]':
+              - strong [ref=e179]: Sin servicio de Firewall local activo
+              - generic [ref=e180]: "Evidencia: No se detectó firewall activo"
+            - cell "CRITICAL" [ref=e181]
+            - cell "FAIL" [ref=e183]
+            - 'cell "Todos los puertos abiertos en el host quedan expuestos directamente a la red. Remediación: Habilitar e iniciar firewalld/iptables inmediatamente: systemctl enable --now firewalld" [ref=e185]':
+              - generic [ref=e186]: Todos los puertos abiertos en el host quedan expuestos directamente a la red.
+              - generic [ref=e187]:
+                - strong [ref=e188]: "Remediación:"
+                - text: "Habilitar e iniciar firewalld/iptables inmediatamente: systemctl enable --now firewalld"
+          - row [ref=e189]:
+            - cell [ref=e190]:
+              - strong [ref=e191]: NET-02
+            - cell "NETWORK" [ref=e192]
+            - 'cell "Reenvío de paquetes IP deshabilitado (ip_forward=0) Evidencia: net.ipv4.ip_forward=0" [ref=e193]':
+              - strong [ref=e194]: Reenvío de paquetes IP deshabilitado (ip_forward=0)
+              - generic [ref=e195]: "Evidencia: net.ipv4.ip_forward=0"
+            - cell "HIGH" [ref=e196]
+            - cell "PASS" [ref=e198]
+            - 'cell "Previene que el servidor actúe como router o puente no autorizado. Remediación: Mantener net.ipv4.ip_forward = 0." [ref=e200]':
+              - generic [ref=e201]: Previene que el servidor actúe como router o puente no autorizado.
+              - generic [ref=e202]:
+                - strong [ref=e203]: "Remediación:"
+                - text: Mantener net.ipv4.ip_forward = 0.
+          - row [ref=e204]:
+            - cell [ref=e205]:
+              - strong [ref=e206]: NET-03
+            - cell "NETWORK" [ref=e207]
+            - 'cell "Protección TCP SYN Cookies deshabilitada Evidencia: net.ipv4.tcp_syncookies=0" [ref=e208]':
+              - strong [ref=e209]: Protección TCP SYN Cookies deshabilitada
+              - generic [ref=e210]: "Evidencia: net.ipv4.tcp_syncookies=0"
+            - cell "MEDIUM" [ref=e211]
+            - cell "FAIL" [ref=e213]
+            - 'cell "Vulnerable a agotamiento de tabla de conexiones bajo SYN Flood. Remediación: Configurar: sysctl -w net.ipv4.tcp_syncookies=1" [ref=e215]':
+              - generic [ref=e216]: Vulnerable a agotamiento de tabla de conexiones bajo SYN Flood.
+              - generic [ref=e217]:
+                - strong [ref=e218]: "Remediación:"
+                - text: "Configurar: sysctl -w net.ipv4.tcp_syncookies=1"
+          - row [ref=e219]:
+            - cell [ref=e220]:
+              - strong [ref=e221]: FS-02
+            - cell "FS" [ref=e222]
+            - 'cell "Sin ejecutables SUID sospechosos en /tmp, /var/tmp, /dev/shm Evidencia: Limpio" [ref=e223]':
+              - strong [ref=e224]: Sin ejecutables SUID sospechosos en /tmp, /var/tmp, /dev/shm
+              - generic [ref=e225]: "Evidencia: Limpio"
+            - cell "HIGH" [ref=e226]
+            - cell "PASS" [ref=e228]
+            - 'cell "Previene técnicas clásicas de persistencia o elevación de privilegios. Remediación: Mantener particiones temporales limpias de binarios SUID." [ref=e230]':
+              - generic [ref=e231]: Previene técnicas clásicas de persistencia o elevación de privilegios.
+              - generic [ref=e232]:
+                - strong [ref=e233]: "Remediación:"
+                - text: Mantener particiones temporales limpias de binarios SUID.
+          - row [ref=e234]:
+            - cell [ref=e235]:
+              - strong [ref=e236]: FS-03
+            - cell "FS" [ref=e237]
+            - 'cell "Sticky bit activo en directorios públicos de escritura Evidencia: Correcto" [ref=e238]':
+              - strong [ref=e239]: Sticky bit activo en directorios públicos de escritura
+              - generic [ref=e240]: "Evidencia: Correcto"
+            - cell "MEDIUM" [ref=e241]
+            - cell "PASS" [ref=e243]
+            - 'cell "Evita que usuarios no privilegiados borren o renombren archivos ajenos. Remediación: Mantener permisos con sticky bit (chmod +t)." [ref=e245]':
+              - generic [ref=e246]: Evita que usuarios no privilegiados borren o renombren archivos ajenos.
+              - generic [ref=e247]:
+                - strong [ref=e248]: "Remediación:"
+                - text: Mantener permisos con sticky bit (chmod +t).
+          - row [ref=e249]:
+            - cell [ref=e250]:
+              - strong [ref=e251]: SRV-LEGACY
+            - cell "SERVICES" [ref=e252]
+            - 'cell "Sin servicios heredados inseguros activos (Telnet, RSH, TFTP) Evidencia: Todos inactivos" [ref=e253]':
+              - strong [ref=e254]: Sin servicios heredados inseguros activos (Telnet, RSH, TFTP)
+              - generic [ref=e255]: "Evidencia: Todos inactivos"
+            - cell "HIGH" [ref=e256]
+            - cell "PASS" [ref=e258]
+            - 'cell "Evita vectores de ataque clásicos por protocolos en texto plano. Remediación: Mantener deshabilitados servicios heredados." [ref=e260]':
+              - generic [ref=e261]: Evita vectores de ataque clásicos por protocolos en texto plano.
+              - generic [ref=e262]:
+                - strong [ref=e263]: "Remediación:"
+                - text: Mantener deshabilitados servicios heredados.
+          - row [ref=e264]:
+            - cell [ref=e265]:
+              - strong [ref=e266]: KERN-01
+            - cell "KERNEL" [ref=e267]
+            - 'cell "ASLR deshabilitado o incompleto (actual: 0) Evidencia: kernel.randomize_va_space=0 (esperado 2)" [ref=e268]':
+              - strong [ref=e269]: "ASLR deshabilitado o incompleto (actual: 0)"
+              - generic [ref=e270]: "Evidencia: kernel.randomize_va_space=0 (esperado 2)"
+            - cell "HIGH" [ref=e271]
+            - cell "FAIL" [ref=e273]
+            - 'cell "Memoria predecible facilita la ejecución de exploits binarios ROP / Shellcode. Remediación: Configurar: sysctl -w kernel.randomize_va_space=2" [ref=e275]':
+              - generic [ref=e276]: Memoria predecible facilita la ejecución de exploits binarios ROP / Shellcode.
+              - generic [ref=e277]:
+                - strong [ref=e278]: "Remediación:"
+                - text: "Configurar: sysctl -w kernel.randomize_va_space=2"
+          - row [ref=e279]:
+            - cell [ref=e280]:
+              - strong [ref=e281]: KERN-02
+            - cell "KERNEL" [ref=e282]
+            - 'cell "Volcados de memoria SUID permitidos (fs.suid_dumpable != 0) Evidencia: fs.suid_dumpable=1" [ref=e283]':
+              - strong [ref=e284]: Volcados de memoria SUID permitidos (fs.suid_dumpable != 0)
+              - generic [ref=e285]: "Evidencia: fs.suid_dumpable=1"
+            - cell "MEDIUM" [ref=e286]
+            - cell "FAIL" [ref=e288]
+            - 'cell "Procesos privilegiados que caen pueden generar archivos core con datos sensibles. Remediación: Configurar: sysctl -w fs.suid_dumpable=0" [ref=e290]':
+              - generic [ref=e291]: Procesos privilegiados que caen pueden generar archivos core con datos sensibles.
+              - generic [ref=e292]:
+                - strong [ref=e293]: "Remediación:"
+                - text: "Configurar: sysctl -w fs.suid_dumpable=0"
+          - row [ref=e294]:
+            - cell [ref=e295]:
+              - strong [ref=e296]: KERN-03
+            - cell "KERNEL" [ref=e297]
+            - 'cell "Mensajes de kernel dmesg visibles para usuarios no privilegiados Evidencia: kernel.dmesg_restrict=0" [ref=e298]':
+              - strong [ref=e299]: Mensajes de kernel dmesg visibles para usuarios no privilegiados
+              - generic [ref=e300]: "Evidencia: kernel.dmesg_restrict=0"
+            - cell "LOW" [ref=e301]
+            - cell "FAIL" [ref=e303]
+            - 'cell "Filtración de direcciones de memoria del kernel a atacantes locales. Remediación: Configurar: sysctl -w kernel.dmesg_restrict=1" [ref=e305]':
+              - generic [ref=e306]: Filtración de direcciones de memoria del kernel a atacantes locales.
+              - generic [ref=e307]:
+                - strong [ref=e308]: "Remediación:"
+                - text: "Configurar: sysctl -w kernel.dmesg_restrict=1"
+          - row [ref=e309]:
+            - cell [ref=e310]:
+              - strong [ref=e311]: MAC-01
+            - cell "MAC" [ref=e312]
+            - 'cell "Sin sistema MAC (SELinux / AppArmor) detectado Evidencia: No instalado" [ref=e313]':
+              - strong [ref=e314]: Sin sistema MAC (SELinux / AppArmor) detectado
+              - generic [ref=e315]: "Evidencia: No instalado"
+            - cell "HIGH" [ref=e316]
+            - cell "FAIL" [ref=e318]
+            - 'cell "El sistema carece de capa de confinamiento mandatorio L3. Remediación: Instalar y habilitar SELinux o AppArmor según la distribución." [ref=e320]':
+              - generic [ref=e321]: El sistema carece de capa de confinamiento mandatorio L3.
+              - generic [ref=e322]:
+                - strong [ref=e323]: "Remediación:"
+                - text: Instalar y habilitar SELinux o AppArmor según la distribución.
+          - row [ref=e324]:
+            - cell [ref=e325]:
+              - strong [ref=e326]: MAC-02
+            - cell "MAC" [ref=e327]
+            - 'cell "Servicio de auditoría auditd inactivo Evidencia: auditd inactivo" [ref=e328]':
+              - strong [ref=e329]: Servicio de auditoría auditd inactivo
+              - generic [ref=e330]: "Evidencia: auditd inactivo"
+            - cell "MEDIUM" [ref=e331]
+            - cell "FAIL" [ref=e333]
+            - 'cell "Pérdida de trazabilidad forense ante incidentes de seguridad. Remediación: Habilitar e iniciar auditd: systemctl enable --now auditd" [ref=e335]':
+              - generic [ref=e336]: Pérdida de trazabilidad forense ante incidentes de seguridad.
+              - generic [ref=e337]:
+                - strong [ref=e338]: "Remediación:"
+                - text: "Habilitar e iniciar auditd: systemctl enable --now auditd"
+          - row [ref=e339]:
+            - cell [ref=e340]:
+              - strong [ref=e341]: UPD-01
+            - cell "UPDATES" [ref=e342]
+            - 'cell "Sistema al día con paquetes y parches de seguridad (Gestor genérico) Evidencia: Sin parches críticos pendientes" [ref=e343]':
+              - strong [ref=e344]: Sistema al día con paquetes y parches de seguridad (Gestor genérico)
+              - generic [ref=e345]: "Evidencia: Sin parches críticos pendientes"
+            - cell "HIGH" [ref=e346]
+            - cell "PASS" [ref=e348]
+            - 'cell "Reduce la exposición a vulnerabilidades conocidas (CVEs). Remediación: Mantener política de parcheo mensual." [ref=e350]':
+              - generic [ref=e351]: Reduce la exposición a vulnerabilidades conocidas (CVEs).
+              - generic [ref=e352]:
+                - strong [ref=e353]: "Remediación:"
+                - text: Mantener política de parcheo mensual.
+          - row [ref=e354]:
+            - cell [ref=e355]:
+              - strong [ref=e356]: UPD-02
+            - cell "UPDATES" [ref=e357]
+            - 'cell "Kernel en ejecución sincronizado con la última versión instalada Evidencia: Versión: 3.6.7-fb42d713.x86_64" [ref=e358]':
+              - strong [ref=e359]: Kernel en ejecución sincronizado con la última versión instalada
+              - generic [ref=e360]: "Evidencia: Versión: 3.6.7-fb42d713.x86_64"
+            - cell "MEDIUM" [ref=e361]
+            - cell "PASS" [ref=e363]
+            - 'cell "El kernel activo es el más reciente disponible en el sistema. Remediación: Continuar monitoreo de releases de kernel." [ref=e365]':
+              - generic [ref=e366]: El kernel activo es el más reciente disponible en el sistema.
+              - generic [ref=e367]:
+                - strong [ref=e368]: "Remediación:"
+                - text: Continuar monitoreo de releases de kernel.
+          - row [ref=e369]:
+            - cell [ref=e370]:
+              - strong [ref=e371]: APP-01
+            - cell "WORKLOAD" [ref=e372]
+            - 'cell "Sin motores de base de datos principales activos Evidencia: Sin daemons de DB" [ref=e373]':
+              - strong [ref=e374]: Sin motores de base de datos principales activos
+              - generic [ref=e375]: "Evidencia: Sin daemons de DB"
+            - cell "INFO" [ref=e376]
+            - cell "PASS" [ref=e378]
+            - 'cell "No se detectaron daemons de DB en ejecución. Remediación: N/A" [ref=e380]':
+              - generic [ref=e381]: No se detectaron daemons de DB en ejecución.
+              - generic [ref=e382]:
+                - strong [ref=e383]: "Remediación:"
+                - text: N/A
+          - row [ref=e384]:
+            - cell [ref=e385]:
+              - strong [ref=e386]: APP-02
+            - cell "WORKLOAD" [ref=e387]
+            - 'cell "Sin servidores web HTTP principales activos Evidencia: Sin daemons web" [ref=e388]':
+              - strong [ref=e389]: Sin servidores web HTTP principales activos
+              - generic [ref=e390]: "Evidencia: Sin daemons web"
+            - cell "INFO" [ref=e391]
+            - cell "PASS" [ref=e393]
+            - 'cell "No se detectaron daemons web en ejecución. Remediación: N/A" [ref=e395]':
+              - generic [ref=e396]: No se detectaron daemons web en ejecución.
+              - generic [ref=e397]:
+                - strong [ref=e398]: "Remediación:"
+                - text: N/A
+          - row [ref=e399]:
+            - cell [ref=e400]:
+              - strong [ref=e401]: APP-03
+            - cell "WORKLOAD" [ref=e402]
+            - 'cell "Sin runtimes de aplicaciones principales activos Evidencia: Sin app servers" [ref=e403]':
+              - strong [ref=e404]: Sin runtimes de aplicaciones principales activos
+              - generic [ref=e405]: "Evidencia: Sin app servers"
+            - cell "INFO" [ref=e406]
+            - cell "PASS" [ref=e408]
+            - 'cell "No se detectaron daemons de app server. Remediación: N/A" [ref=e410]':
+              - generic [ref=e411]: No se detectaron daemons de app server.
+              - generic [ref=e412]:
+                - strong [ref=e413]: "Remediación:"
+                - text: N/A

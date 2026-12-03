@@ -1,0 +1,23 @@
+- generic [ref=f11e2]:
+  - banner [ref=f11e3]:
+    - generic [ref=f11e4]:
+      - heading "A Tu Marca | Panel de Coach" [level=1] [ref=f11e5]
+      - paragraph [ref=f11e6]: Metodología Oficial · Gestión de Atletas y Suite de Entrenamiento (Adultos 35+)
+    - generic [ref=f11e7]:
+      - link "Vista Atleta (Demo)" [ref=f11e8] [cursor=pointer]:
+        - /url: dashboard.html?id=runner-demo
+      - button "Cerrar Sesión" [ref=f11e9] [cursor=pointer]
+  - generic [ref=f11e10]:
+    - button "👤 1. Crear Usuarios Nuevos" [ref=f11e11] [cursor=pointer]
+    - button "⚙️ 2. Modificar Planes & Roster" [ref=f11e12] [cursor=pointer]
+    - button "📊 3. Suite de Planes" [ref=f11e13] [cursor=pointer]
+    - button "💰 4. Estado de Pagos & Dashboards" [ref=f11e14] [cursor=pointer]
+  - generic [ref=f11e16]:
+    - 'heading "Módulo 1: Crear Nuevo Atleta desde Markdown" [level=2] [ref=f11e17]'
+    - paragraph [ref=f11e18]: "Pega el MD completo con los datos del corredor y su plan de entrenamiento (ej: 12 semanas). El sistema registrará automáticamente su perfil, programará todas las sesiones y configurará el estatus de pago pendiente."
+    - generic [ref=f11e19]:
+      - generic [ref=f11e20]:
+        - generic [ref=f11e21]: "Contenido Markdown (Perfil y Plan de Entrenamiento):"
+        - 'textbox "# Plan 5K/10K · Nombre Atleta DATOS DEL CORREDOR - Nombre: ... - Edad: ... - Meta: 5K ..." [ref=f11e22]':
+          - /placeholder: "# Plan 5K/10K · Nombre Atleta\nDATOS DEL CORREDOR\n- Nombre: ...\n- Edad: ...\n- Meta: 5K\n..."
+      - button "Crear Atleta y Sincronizar Plan" [ref=f11e23] [cursor=pointer]

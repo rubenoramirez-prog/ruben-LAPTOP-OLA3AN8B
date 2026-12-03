@@ -1,0 +1,19 @@
+{
+  "match": "r4-m01",
+  "scores": {
+    "a003": {"correctness": 10, "completeness": 10, "specificity": 10, "robustness": 10, "clarity": 10, "fatal": false},
+    "a014": {"correctness": 9, "completeness": 10, "specificity": 10, "robustness": 8, "clarity": 9, "fatal": false}
+  },
+  "winner": "a003",
+  "reason": "a003 comprehensively satisfied all requirements and successfully rebutted its attack regarding mandated flags, whereas a014 conceded two minor precision and clarity attacks.",
+  "survived": [
+    "mandated flags inclusion"
+  ],
+  "standing": {
+    "a003": [],
+    "a014": [
+      "invocation behavior precision",
+      "flag wave description redundancy"
+    ]
+  }
+}

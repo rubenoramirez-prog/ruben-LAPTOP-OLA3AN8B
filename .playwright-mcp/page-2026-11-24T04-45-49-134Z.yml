@@ -1,0 +1,79 @@
+- generic [ref=f5e2]:
+  - banner [ref=f5e3]:
+    - generic [ref=f5e4]:
+      - heading "Runners Sin Edad" [level=1] [ref=f5e5]
+      - paragraph [ref=f5e6]: Metodología A Tu Marca · Plan Personalizado
+    - generic [ref=f5e8]:
+      - generic [ref=f5e9]: Cargando...
+      - combobox [ref=f5e10] [cursor=pointer]:
+        - option "Edith Montalvo Chavez (edith-montalvo-chavez)" [selected]
+        - option "Emilio Raid Ramirez Valle (emilio-raid-ramirez-valle)"
+        - option "Israel Mendoza (israel-mendoza)"
+        - option "Renata Ramirez (renata-ramirez)"
+        - option "Ruben Omar Ramirez (ruben-omar-ramirez)"
+        - option "Ruben Demo (runner-demo)"
+  - generic [ref=f5e11]:
+    - generic [ref=f5e12]:
+      - heading "🏃 Periodización y Calendario" [level=2] [ref=f5e13]:
+        - generic [ref=f5e14]: 🏃
+        - text: Periodización y Calendario
+      - generic [ref=f5e15]: "Plan: -- → --"
+    - generic [ref=f5e16]:
+      - generic [ref=f5e17]: Base (Sem 1-3)
+      - generic [ref=f5e18]: Fuerza (Sem 4-6)
+      - generic [ref=f5e19]: Velocidad (Sem 7-9)
+      - generic [ref=f5e20]: Taper (Sem 10-12)
+    - paragraph [ref=f5e23]: "Fase 1: Construcción de Base Aeróbica."
+  - generic [ref=f5e24]:
+    - generic [ref=f5e26]:
+      - heading "Entrenamiento de Hoy Hoy" [level=3] [ref=f5e27]:
+        - generic [ref=f5e28]: Entrenamiento de Hoy
+        - generic [ref=f5e29]: Hoy
+      - generic [ref=f5e31]:
+        - paragraph [ref=f5e32]: Cargando sesión...
+        - generic [ref=f5e33]:
+          - generic [ref=f5e34]: "RPE Objetivo: --"
+          - generic [ref=f5e35]: Pendiente
+    - generic [ref=f5e37]:
+      - heading "Métricas y Avances" [level=3] [ref=f5e38]
+      - paragraph [ref=f5e40]: Progreso de Sesiones (Semanas 1 a 12)
+  - generic [ref=f5e43]:
+    - generic [ref=f5e44]:
+      - generic [ref=f5e45]:
+        - heading "Analítica Fisiológica & Asistente IA" [level=2] [ref=f5e46]
+        - paragraph [ref=f5e47]: Monitoreo de VO2max, estado de fatiga y recomendaciones automáticas de entrenamiento
+      - button "🤖 Generar Feedback Semanal IA" [ref=f5e48] [cursor=pointer]
+    - generic [ref=f5e49]:
+      - heading "Evolución de VO2max & Prueba de Cooper" [level=3] [ref=f5e51]
+      - generic [ref=f5e54]:
+        - heading "Estado de Carga y Fatiga" [level=3] [ref=f5e55]
+        - generic [ref=f5e56]: Cargando estado de fatiga...
+        - heading "Predicciones de Carrera (IA)" [level=3] [ref=f5e57]
+        - generic [ref=f5e58]:
+          - generic [ref=f5e59]:
+            - generic [ref=f5e60]: Pronóstico 5K
+            - text: "--:--"
+          - generic [ref=f5e61]:
+            - generic [ref=f5e62]: Pronóstico 10K
+            - text: "--:--"
+  - generic [ref=f5e63]:
+    - generic [ref=f5e65]:
+      - heading "3. Calendario Semanal en Curso" [level=2] [ref=f5e66]
+      - paragraph [ref=f5e67]: Sesiones programadas de lunes a domingo para la semana actual de entrenamiento (Metodología A Tu Marca)
+    - generic [ref=f5e70]:
+      - button "Mes 1" [ref=f5e71] [cursor=pointer]
+      - button "Mes 2" [ref=f5e72] [cursor=pointer]
+      - button "Mes 3" [ref=f5e73] [cursor=pointer]
+  - generic [ref=f5e74]:
+    - heading "Guía Metodológica · Los 8 Puntos Clave" [level=2] [ref=f5e75]
+    - paragraph [ref=f5e76]: Fundamentos del plan oficial de 12 semanas (Metodología A Tu Marca)
+    - generic [ref=f5e77]:
+      - generic [ref=f5e78]:
+        - strong [ref=f5e79]: 1. Tu Punto de Partida
+        - paragraph [ref=f5e80]: Nivel 1 (menos de 20 min continuos). Enfoque en base aeróbica para 5K sin equipo, terreno mixto y consideración de altitud de Pachuca.
+      - generic [ref=f5e81]:
+        - strong [ref=f5e82]: 2. Cómo Vas a Entrenar
+        - paragraph [ref=f5e83]: "Escala de esfuerzo RPE 1-10 (3-4 caminata, 5-6 trote suave). Prueba del habla obligatoria: poder decir frases completas sin ahogarse."
+      - generic [ref=f5e84]:
+        - strong [ref=f5e85]: 3. Calendario Semanal
+        - paragraph [ref=f5e86]: "3 bloques periodizados: Adaptación (1-4), Construcción de resistencia (5-8) y Consolidación 5K (9-12)."

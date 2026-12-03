@@ -1,0 +1,16 @@
+{
+  "match": "r2-m04",
+  "scores": {
+    "a010": {"correctness": 10, "completeness": 10, "specificity": 10, "robustness": 10, "clarity": 10, "fatal": false},
+    "a011": {"correctness": 10, "completeness": 10, "specificity": 10, "robustness": 10, "clarity": 9, "fatal": false}
+  },
+  "winner": "a010",
+  "reason": "a010 provides a cleaner, direct structure without redundancy, whereas a011 repeats its overview in Pass 1 before detailing it in Pass 2",
+  "survived": [
+    "fixed wave flag omission and correctly rebutted scope limitations"
+  ],
+  "standing": {
+    "a010": [],
+    "a011": []
+  }
+}

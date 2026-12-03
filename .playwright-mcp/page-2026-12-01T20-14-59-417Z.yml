@@ -1,0 +1,55 @@
+- generic [ref=e14]:
+  - banner [ref=e15]:
+    - generic [ref=e16]:
+      - heading "A Tu Marca | Panel de Coach" [level=1] [ref=e17]
+      - paragraph [ref=e18]: Metodología Oficial · Gestión de Atletas y Suite de Entrenamiento (Adultos 35+)
+    - generic [ref=e19]:
+      - link "Vista Atleta (Demo)" [ref=e20] [cursor=pointer]:
+        - /url: dashboard.html?id=runner-demo
+      - button "Cerrar Sesión" [ref=e21] [cursor=pointer]
+  - generic [ref=e22]:
+    - button "👤 1. Crear Usuarios Nuevos" [ref=e23] [cursor=pointer]
+    - button "⚙️ 2. Modificar Planes & Roster" [ref=e24] [cursor=pointer]
+    - button "📊 3. Suite de Planes" [ref=e25] [cursor=pointer]
+    - button "💰 4. Estado de Pagos & Dashboards" [ref=e26] [cursor=pointer]
+  - generic [ref=e37]:
+    - generic [ref=e38]:
+      - generic [ref=e39]:
+        - 'heading "Módulo 4: Estado de Pagos & Acceso a Dashboards" [level=2] [ref=e40]'
+        - paragraph [ref=e41]: Gestión mensual de membresías y enlaces directos a los tableros de cada atleta (Ciclo del 15 al 14)
+      - button "Actualizar Lista 🔄" [ref=e42] [cursor=pointer]
+    - table [ref=e67]:
+      - rowgroup [ref=e68]:
+        - row [ref=e69]:
+          - columnheader "Atleta" [ref=e70]
+          - columnheader "Email" [ref=e71]
+          - columnheader "Ciclo Vigente (15 al 14)" [ref=e72]
+          - columnheader "Estatus de Pago" [ref=e73]
+          - columnheader "Acciones" [ref=e74]
+      - rowgroup [ref=e75]:
+        - row [ref=e76]:
+          - cell "Luis Arturo Gutiérrez" [ref=e77]
+          - cell "luisarturogutiérrez@runnersinsedad.com" [ref=e78]
+          - cell "2026-11-30 al 2026-12-13" [ref=e79]
+          - cell [ref=e80]:
+            - button "✅ Pagado (Al corriente)" [ref=e81] [cursor=pointer]
+          - cell [ref=e82]:
+            - generic [ref=e83]:
+              - button "📱 WA" [ref=e84] [cursor=pointer]
+              - button "🤖 Feedback" [ref=e85] [cursor=pointer]
+              - link "Dashboard ↗" [active] [ref=e86] [cursor=pointer]:
+                - /url: dashboard.html?id=luis-arturo-gutiérrez
+              - button "Eliminar" [ref=e87] [cursor=pointer]
+        - row [ref=e88]:
+          - cell "Renata Ramirez" [ref=e89]
+          - cell "renata@runnersinsedad.com" [ref=e90]
+          - cell "2026-11-16 al 2026-11-29" [ref=e91]
+          - cell [ref=e92]:
+            - button "✅ Pagado (Al corriente)" [ref=e93] [cursor=pointer]
+          - cell [ref=e94]:
+            - generic [ref=e95]:
+              - button "📱 WA" [ref=e96] [cursor=pointer]
+              - button "🤖 Feedback" [ref=e97] [cursor=pointer]
+              - link "Dashboard ↗" [ref=e98] [cursor=pointer]:
+                - /url: dashboard.html?id=runner-demo
+              - button "Eliminar" [ref=e99] [cursor=pointer]

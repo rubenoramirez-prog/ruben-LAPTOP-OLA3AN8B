@@ -1,0 +1,79 @@
+- generic [ref=f15e1]:
+  - generic [ref=f15e3]:
+    - heading "Acceso Corredor" [level=2] [ref=f15e4]
+    - paragraph [ref=f15e5]: Coach Ruben Ramírez — Runners Sin Edad
+    - 'textbox "Ej: runner-demo" [active] [ref=f15e6]'
+    - button "Entrar al Plan de 12 Semanas" [ref=f15e7] [cursor=pointer]
+    - generic [ref=f15e8]: "Prueba con ID: runner-demo"
+  - generic [ref=f15e9]:
+    - banner [ref=f15e10]:
+      - generic [ref=f15e11]:
+        - heading "Runners Sin Edad" [level=1] [ref=f15e12]
+        - paragraph [ref=f15e13]: Metodología A Tu Marca · Plan Personalizado
+      - generic [ref=f15e14]: Cargando...
+    - generic [ref=f15e16]:
+      - generic [ref=f15e17]:
+        - heading "🏃 Periodización y Calendario" [level=2] [ref=f15e18]:
+          - generic [ref=f15e19]: 🏃
+          - text: Periodización y Calendario
+        - generic [ref=f15e20]: "Plan: -- → --"
+      - generic [ref=f15e21]:
+        - generic [ref=f15e22]: Base (Sem 1-3)
+        - generic [ref=f15e23]: Fuerza (Sem 4-6)
+        - generic [ref=f15e24]: Velocidad (Sem 7-9)
+        - generic [ref=f15e25]: Taper (Sem 10-12)
+      - paragraph [ref=f15e28]: "Fase 1: Construcción de Base Aeróbica."
+    - generic [ref=f15e29]:
+      - generic [ref=f15e31]:
+        - heading "Entrenamiento de Hoy Hoy" [level=3] [ref=f15e32]:
+          - generic [ref=f15e33]: Entrenamiento de Hoy
+          - generic [ref=f15e34]: Hoy
+        - generic [ref=f15e36]:
+          - paragraph [ref=f15e37]: Cargando sesión...
+          - generic [ref=f15e38]:
+            - generic [ref=f15e39]: "RPE Objetivo: --"
+            - generic [ref=f15e40]: Pendiente
+      - generic [ref=f15e42]:
+        - heading "Métricas y Avances" [level=3] [ref=f15e43]
+        - paragraph [ref=f15e45]: Progreso de Sesiones (Semanas 1 a 12)
+    - generic [ref=f15e48]:
+      - generic [ref=f15e49]:
+        - generic [ref=f15e50]:
+          - heading "Analítica Fisiológica & Asistente IA" [level=2] [ref=f15e51]
+          - paragraph [ref=f15e52]: Monitoreo de VO2max, estado de fatiga y recomendaciones automáticas de entrenamiento
+        - button "🤖 Generar Feedback Semanal IA" [ref=f15e53] [cursor=pointer]
+      - generic [ref=f15e54]:
+        - heading "Evolución de VO2max & Prueba de Cooper" [level=3] [ref=f15e56]
+        - generic [ref=f15e59]:
+          - heading "Estado de Carga y Fatiga" [level=3] [ref=f15e60]
+          - generic [ref=f15e61]: Cargando estado de fatiga...
+          - heading "Predicciones de Carrera (IA)" [level=3] [ref=f15e62]
+          - generic [ref=f15e63]:
+            - generic [ref=f15e64]:
+              - generic [ref=f15e65]: Pronóstico 5K
+              - text: "--:--"
+            - generic [ref=f15e66]:
+              - generic [ref=f15e67]: Pronóstico 10K
+              - text: "--:--"
+    - generic [ref=f15e69]:
+      - generic [ref=f15e70]:
+        - heading "3. Calendario Semanal y Plan de 12 Semanas" [level=2] [ref=f15e71]
+        - paragraph [ref=f15e72]: Visualización organizada por Bloques, Semanas, Mes o Ciclo Completo (A Tu Marca)
+      - generic [ref=f15e73]:
+        - button "Por Bloques" [ref=f15e74] [cursor=pointer]
+        - button "Por Semana" [ref=f15e75] [cursor=pointer]
+        - button "Por Mes" [ref=f15e76] [cursor=pointer]
+        - button "Ciclo 12 Semanas" [ref=f15e77] [cursor=pointer]
+    - generic [ref=f15e78]:
+      - heading "Guía Metodológica · Los 8 Puntos Clave" [level=2] [ref=f15e79]
+      - paragraph [ref=f15e80]: Fundamentos del plan oficial de 12 semanas (Metodología A Tu Marca)
+      - generic [ref=f15e81]:
+        - generic [ref=f15e82]:
+          - strong [ref=f15e83]: 1. Tu Punto de Partida
+          - paragraph [ref=f15e84]: Nivel 1 (menos de 20 min continuos). Enfoque en base aeróbica para 5K sin equipo, terreno mixto y consideración de altitud de Pachuca.
+        - generic [ref=f15e85]:
+          - strong [ref=f15e86]: 2. Cómo Vas a Entrenar
+          - paragraph [ref=f15e87]: "Escala de esfuerzo RPE 1-10 (3-4 caminata, 5-6 trote suave). Prueba del habla obligatoria: poder decir frases completas sin ahogarse."
+        - generic [ref=f15e88]:
+          - strong [ref=f15e89]: 3. Calendario Semanal
+          - paragraph [ref=f15e90]: "3 bloques periodizados: Adaptación (1-4), Construcción de resistencia (5-8) y Consolidación 5K (9-12)."

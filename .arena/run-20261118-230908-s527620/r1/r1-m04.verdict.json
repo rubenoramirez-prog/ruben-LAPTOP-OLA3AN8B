@@ -1,0 +1,11 @@
+{
+  "match": "r1-m04",
+  "scores": {
+    "a016": {"correctness": 9, "completeness": 10, "specificity": 9, "robustness": 10, "clarity": 9, "fatal": false},
+    "a004": {"correctness": 10, "completeness": 10, "specificity": 10, "robustness": 10, "clarity": 10, "fatal": false}
+  },
+  "winner": "a004",
+  "reason": "a004 delivers superior structural depth, working backwards methodology, and precise technical coverage of bracket mechanics, byes, and tie-breaking.",
+  "survived": ["bash block formatting fixed", "bracket odd numbers and byes added"],
+  "standing": {"a016": ["omitted advanced bracket mechanics and odd-participant handling"], "a004": []}
+}

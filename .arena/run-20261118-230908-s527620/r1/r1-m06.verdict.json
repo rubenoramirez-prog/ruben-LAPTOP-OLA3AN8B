@@ -1,0 +1,31 @@
+{
+  "match": "r1-m06",
+  "scores": {
+    "a007": {
+      "correctness": 10,
+      "completeness": 10,
+      "specificity": 10,
+      "robustness": 10,
+      "clarity": 10,
+      "fatal": false
+    },
+    "a002": {
+      "correctness": 10,
+      "completeness": 10,
+      "specificity": 10,
+      "robustness": 10,
+      "clarity": 10,
+      "fatal": false
+    }
+  },
+  "winner": "a002",
+  "reason": "a002 wins the tie-breaker through its superior tabular layout of flags, explicit precedence rules between --quick and --agents N, and actionable operational decision criteria.",
+  "survived": [
+    "Ambigüedad en invocación sin argumentos",
+    "Precedencia entre --quick y --agents N"
+  ],
+  "standing": {
+    "a007": [],
+    "a002": []
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "match": "r1-m03",
+  "scores": {
+    "a015": {"correctness": 9, "completeness": 10, "specificity": 10, "robustness": 10, "clarity": 10, "fatal": false},
+    "a012": {"correctness": 10, "completeness": 10, "specificity": 10, "robustness": 10, "clarity": 10, "fatal": false}
+  },
+  "winner": "a012",
+  "reason": "a012 presented an accurate initial solution without fabricating judge rubric weights as skill protocol.",
+  "survived": ["assumed fixed tournament rounds", "vague pairing mechanism"],
+  "standing": {"a015": [], "a012": []}
+}

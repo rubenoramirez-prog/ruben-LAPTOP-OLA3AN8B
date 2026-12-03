@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="claude:viewport-fit-sides" content="cover">
+    <title>AIX & Power Systems — L3 Study Hub (English Edition)</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0a192f',
+                        charcoal: '#112240',
+                        slate: '#8892b0',
+                        amber: {
+                            400: '#ffbf00',
+                            500: '#f59e0b',
+                        },
+                        teal: {
+                            400: '#00ced1',
+                            500: '#14b8a6',
+                        }
+                    },
+                    fontFamily: {
+                        oswald: ['Oswald', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg: #0a192f;
+            --surface: #112240;
+            --surface-hover: #1e3a5f;
+            --text: #f1f5f9;
+            --text-muted: #8892b0;
+            --border: #233554;
+            --accent: #00ced1;
+            --accent-amber: #ffbf00;
+        }
+        :root[data-theme="light"] {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --surface-hover: #f1f5f9;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --accent: #0d9488;
+            --accent-amber: #d97706;
+        }
+        @media (prefers-color-scheme: light) {
+            :root:not([data-theme="dark"]) {
+                --bg: #f8fafc;
+                --surface: #ffffff;
+                --surface-hover: #f1f5f9;
+                --text: #1e293b;
+                --text-muted: #64748b;
+                --border: #e2e8f0;
+                --accent: #0d9488;
+                --accent-amber: #d97706;
+                color-scheme: light;
+            }
+        }
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            padding-left: max(16px, env(safe-area-inset-left, 0px));
+            padding-right: max(16px, env(safe-area-inset-right, 0px));
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .card-custom {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+        .card-custom:hover {
+            border-color: var(--accent);
+        }
+        .tab-btn {
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background-color: var(--accent);
+            color: var(--navy);
+            font-weight: 700;
+        }
+        pre code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+    </style>
+</head>
+<body class="min-h-screen py-6 md:py-10">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center pb-6 mb-8 border-b border-[var(--border)] gap-4">
+            <div>
+                <div class="flex items-center gap-3 mb-1">
+                    <span class="bg-[var(--accent)] text-[var(--bg)] px-2.5 py-1 rounded font-mono text-xs font-bold uppercase">L3 Enterprise</span>
+                    <span class="text-[var(--accent-amber)] font-mono text-xs font-bold">IBM AIX • Power Systems • RHEL</span>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-bold tracking-tight">L3 Study & Interview Hub (English Edition)</h1>
+                <p class="text-[var(--text-muted)] text-sm mt-1">Ruben Omar Ramírez Gutiérrez (UNAM Computer Engineer) • Infosys L3 Interview Prep (155580BR)</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="toggleTheme()" class="card-custom px-4 py-2 rounded-lg text-xs font-bold uppercase flex items-center gap-2 hover:bg-[var(--surface-hover)]">
+                    <span id="theme-icon">🌙</span> <span id="theme-text">Theme</span>
+                </button>
+                <div class="card-custom px-4 py-2 rounded-lg text-xs font-mono text-[var(--accent)]">
+                    Status: <span class="text-green-400 font-bold">Interview Ready</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="grid grid-cols-2 md:grid-cols-5 gap-2 mb-8">
+            <button onclick="switchTab('portfolio')" id="btn-portfolio" class="tab-btn active card-custom p-4 rounded-xl text-left font-oswald text-lg tracking-wide flex items-center justify-between">
+                <span>1. AIX Portfolio</span>
+                <span class="text-xs font-mono opacity-75">Profile</span>
+            </button>
+            <button onclick="switchTab('tech-guide')" id="btn-tech-guide" class="tab-btn card-custom p-4 rounded-xl text-left font-oswald text-lg tracking-wide flex items-center justify-between">
+                <span>2. L3 Tech Guide</span>
+                <span class="text-xs font-mono opacity-75">Core</span>
+            </button>
+            <button onclick="switchTab('simulation')" id="btn-simulation" class="tab-btn card-custom p-4 rounded-xl text-left font-oswald text-lg tracking-wide flex items-center justify-between">
+                <span>3. 60m Simulation</span>
+                <span class="text-xs font-mono opacity-75">Q&A</span>
+            </button>
+            <button onclick="switchTab('references')" id="btn-references" class="tab-btn card-custom p-4 rounded-xl text-left font-oswald text-lg tracking-wide flex items-center justify-between">
+                <span>4. References</span>
+                <span class="text-xs font-mono opacity-75">Docs</span>
+            </button>
+            <a href="checklist-interactivo-en.html" class="card-custom p-4 rounded-xl text-left font-oswald text-lg tracking-wide flex items-center justify-between bg-[var(--surface-hover)] border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--navy)] transition-colors">
+                <span>⚡ Checklist (EN)</span>
+                <span class="text-xs font-mono">Open ↗</span>
+            </a>
+        </nav>
+
+        <!-- Search Bar -->
+        <div class="mb-8 relative">
+            <input type="text" id="search-input" oninput="filterContent(this.value)" placeholder="Search commands, concepts (e.g., MPIO, VIOS, NIM, clRGinfo, PowerPath)..." class="w-full card-custom p-4 pl-12 rounded-xl text-sm focus:outline-none focus:border-[var(--accent)] mono-code">
+            <span class="absolute left-4 top-4 text-[var(--text-muted)] text-lg">🔍</span>
+            <div id="search-count" class="absolute right-4 top-4 text-xs font-mono text-[var(--text-muted)] hidden"></div>
+        </div>
+
+        <!-- TAB 1: AIX PORTFOLIO -->
+        <div id="tab-portfolio" class="tab-content space-y-6">
+            <div class="card-custom p-6 md:p-8 rounded-2xl">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="text-3xl">🏛️</div>
+                    <div>
+                        <h2 class="text-2xl font-bold">Professional Summary — AIX & Power Systems</h2>
+                        <p class="text-sm text-[var(--text-muted)]">5–7 years administering mission-critical AIX environments in the Mexican banking and financial sector</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                    <div class="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
+                        <h3 class="text-sm font-bold text-[var(--accent)] mb-2">HARDWARE & OS</h3>
+                        <p class="text-xs text-[var(--text-muted)] leading-relaxed">IBM Power5 to Power8 (BladeCenter, rack-mount). AIX 5.3 TL12, 6.1 TL9, 7.1 TL4/5, 7.2. HMC console and LPAR partitioning.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
+                        <h3 class="text-sm font-bold text-[var(--accent-amber)] mb-2">STORAGE & VIO</h3>
+                        <p class="text-xs text-[var(--text-muted)] leading-relaxed">Dual VIO Servers (VIOS), Virtual SCSI, SEA failover, NPIV. SAN FC/FCoE, IBM SVC, DS8000, MPIO, and PowerPath migration.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
+                        <h3 class="text-sm font-bold text-teal-400 mb-2">HA & PERFORMANCE</h3>
+                        <p class="text-xs text-[var(--text-muted)] leading-relaxed">PowerHA SystemMirror (HACMP) Resource Groups, failover policies. Performance tuning with nmon, topas, vmstat, svmon, filemon.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Stack Table -->
+            <div class="card-custom p-6 md:p-8 rounded-2xl overflow-x-auto">
+                <h3 class="text-xl font-bold mb-4 text-[var(--accent)]">Tech Stack & Modern Cloud Equivalents</h3>
+                <table class="w-full text-left text-sm">
+                    <thead>
+                        <tr class="border-b border-[var(--border)] text-[var(--text-muted)] font-mono text-xs uppercase">
+                            <th class="pb-3">AIX Layer</th>
+                            <th class="pb-3">Technologies / Tools</th>
+                            <th class="pb-3">Modern Equivalent (RHEL / Cloud)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[var(--border)] text-xs md:text-sm">
+                        <tr>
+                            <td class="py-3 font-bold">Virtualization</td>
+                            <td class="py-3 mono-code text-[var(--text-muted)]">HMC, LPARs, DLPAR, Shared Processor Pools</td>
+                            <td class="py-3">KVM, VMware ESXi, Podman, Cloud VMs</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 font-bold">Virtual I/O</td>
+                            <td class="py-3 mono-code text-[var(--text-muted)]">VIOS, Virtual SCSI, SEA, NPIV</td>
+                            <td class="py-3">SR-IOV, VirtIO, Open vSwitch</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 font-bold">High Availability</td>
+                            <td class="py-3 mono-code text-[var(--text-muted)]">PowerHA SystemMirror (HACMP), Enhanced Concurrent</td>
+                            <td class="py-3">Pacemaker, Corosync, Keepalived, HAProxy</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 font-bold">Provisioning</td>
+                            <td class="py-3 mono-code text-[var(--text-muted)]">NIM (Network Install Manager), mksysb</td>
+                            <td class="py-3">Red Hat Satellite, Ansible + Kickstart</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 font-bold">Performance</td>
+                            <td class="py-3 mono-code text-[var(--text-muted)]">nmon, topas, vmstat, svmon, filemon</td>
+                            <td class="py-3">Prometheus, Grafana, node_exporter, sar</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Quick Cheat Sheet -->
+            <div class="card-custom p-6 md:p-8 rounded-2xl">
+                <h3 class="text-xl font-bold mb-4 text-[var(--accent-amber)]">Cheat Sheet — Essential AIX Commands</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-[var(--bg)] p-4 rounded-xl border border-[var(--border)]">
+                        <div class="text-xs font-mono text-[var(--accent)] mb-1">SYSTEM & DIAGNOSTICS</div>
+                        <pre class="text-xs overflow-x-auto p-2 bg-black/30 rounded"><code class="mono-code">oslevel -s                     # Exact level (TL + SP)
+lsconf / prtconf              # Hardware summary
+errpt -a | head -50           # System error logs
+snap -gc                      # Generate snap for IBM Support</code></pre>
+                    </div>
+                    <div class="bg-[var(--bg)] p-4 rounded-xl border border-[var(--border)]">
+                        <div class="text-xs font-mono text-[var(--accent-amber)] mb-1">STORAGE & MPIO</div>
+                        <pre class="text-xs overflow-x-auto p-2 bg-black/30 rounded"><code class="mono-code">lspv                          # Physical volumes
+lsvg -l rootvg                # Logical volumes
+lspath -l hdisk0              # SAN paths (MPIO)
+chpath -l hdisk0 -p fscsi0 -s disable # Test failover path</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: TECH GUIDE (PowerPath, VIOS, NIM) -->
+        <div id="tab-tech-guide" class="tab-content hidden space-y-6">
+            <div class="card-custom p-6 md:p-8 rounded-2xl border-l-4 border-l-[var(--accent)]">
+                <h2 class="text-2xl font-bold mb-2">L3 Technical Guide — Core Architecture & Migrations</h2>
+                <p class="text-sm text-[var(--text-muted)]">The 3 critical technical pillars for the Infosys L3 role (PowerPath→MPIO, VIOS Upgrades, NIM).</p>
+            </div>
+
+            <!-- Pillar 1: PowerPath to MPIO -->
+            <div class="card-custom p-6 md:p-8 rounded-2xl">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-[var(--accent-amber)]">1. PowerPath v7 to Native MPIO Migration</h3>
+                    <span class="text-xs font-mono bg-amber-500/10 text-amber-400 px-3 py-1 rounded-full border border-amber-500/30">Key Project FY2027</span>
+                </div>
+                <p class="text-sm text-[var(--text-muted)] mb-4">PowerPath (Dell/EMC) requires migration to native MPIO (PCM) due to End of Support. Recommended workflow for secure execution in mission-critical LPARs:</p>
+
+                <div class="space-y-4">
+                    <div class="bg-[var(--bg)] p-4 rounded-xl border border-[var(--border)]">
+                        <h4 class="text-sm font-bold text-[var(--text)] mb-2">Phase 1: Discovery & Inventory</h4>
+                        <p class="text-xs text-[var(--text-muted)] mb-2">Identify LUNs, WWNs, VGs, and application dependencies before touching the driver.</p>
+                        <pre class="text-xs overflow-x-auto p-3 bg-black/30 rounded text-cyan-300"><code class="mono-code">powermt display dev=all
+lspv
+lsvg -o</code></pre>
+                    </div>
+
+                    <div class="bg-[var(--bg)] p-4 rounded-xl border border-[var(--border)]">
+                        <h4 class="text-sm font-bold text-[var(--text)] mb-2">Phase 2: Execution (Per LPAR)</h4>
+                        <pre class="text-xs overflow-x-auto p-3 bg-black/30 rounded text-cyan-300"><code class="mono-code"># 1. Stop apps and unmount filesystems
+umount /u01
+# 2. Vary off and export VG
+varyoffvg datavg
+exportvg datavg
+# 3. Deinstall PowerPath
+emcpadm deinstall
+# 4. Rediscover devices in native MPIO
+cfgmgr
+# 5. Verify paths
+lspath
+# 6. Re-import VG using PVID
+importvg -y datavg hdiskX</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 2: VIOS Upgrades -->
+            <div class="card-custom p-6 md:p-8 rounded-2xl">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-[var(--accent)]">2. VIOS Upgrades (Virtual I/O Server 3.x → 4.x)</h3>
+                    <span class="text-xs font-mono bg-teal-500/10 text-teal-400 px-3 py-1 rounded-full border border-teal-500/30">Dual-VIOS Rolling</span>
+                </div>
+                <p class="text-sm text-[var(--text-muted)] mb-4">The upgrade process must be strictly sequential (rolling) to guarantee zero downtime for client LPARs.</p>
+                <div class="bg-[var(--bg)] p-4 rounded-xl border border-[var(--border)]">
+                    <h4 class="text-sm font-bold text-[var(--text)] mb-2">Pre-upgrade capture & verification commands</h4>
+                    <pre class="text-xs overflow-x-auto p-3 bg-black/30 rounded text-cyan-300"><code class="mono-code">ioslevel                                    # Current VIOS version
+lsmap -all -npiv > /tmp/npiv_pre.txt        # NPIV mappings
+lsmap -all > /tmp/vscsi_pre.txt             # Virtual SCSI mappings
+entstat -d ent0 | grep "State"              # SEA state (Primary/Backup)
+backupios -file /mnt/nfs/vios_backup.mksysb # Full system backup</code></pre>
+                </div>
+            </div>
+
+            <!-- Pillar 3: NIM Administration -->
+            <div class="card-custom p-6 md:p-8 rounded-2xl">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-amber-400">3. NIM (Network Installation Manager) at Scale</h3>
+                    <span class="text-xs font-mono bg-purple-500/10 text-purple-400 px-3 py-1 rounded-full border border-purple-500/30">Mass Patching</span>
+                </div>
+                <p class="text-sm text-[var(--text-muted)] mb-4">Centralized management for simultaneous updates of multiple LPARs in waves.</p>
+                <div class="bg-[var(--bg)] p-4 rounded-xl border border-[var(--border)]">
+                    <pre class="text-xs overflow-x-auto p-3 bg-black/30 rounded text-cyan-300"><code class="mono-code"># Define lpp_source and SPOT
+nim -o define -t lpp_source -a source=/mnt/iso -a server=master -a location=/nim/lpp lpp_aix72
+nim -o define -t spot -a source=lpp_aix72 -a server=master -a location=/nim/spot spot_aix72
+
+# Execute mass update (cust) with safe flags
+nim -o cust -a lpp_source=lpp_aix72 -a installp_flags='-acgXY' -a fixes=update_all lpar_prod_01
+
+# Cleanup if a partial install fails
+installp -C
+nim -Fo reset lpar_prod_01
+nim -Fo deallocate -a subclass=all lpar_prod_01</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: SIMULATION 60M (28 Q&A) -->
+        <div id="tab-simulation" class="tab-content hidden space-y-6">
+            <div class="card-custom p-6 md:p-8 rounded-2xl">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold">L3 Technical Interview Simulation (Infosys)</h2>
+                        <p class="text-sm text-[var(--text-muted)]">28 key questions with model answers, panel follow-ups, edge cases, and pitfalls to avoid.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="expandAllQ()" class="card-custom px-3 py-1.5 rounded text-xs font-bold uppercase hover:bg-[var(--surface-hover)]">Expand All</button>
+                        <button onclick="collapseAllQ()" class="card-custom px-3 py-1.5 rounded text-xs font-bold uppercase hover:bg-[var(--surface-hover)]">Collapse All</button>
+                    </div>
+                </div>
+
+                <!-- Accordion Q&A container -->
+                <div id="qa-container" class="space-y-4">
+                    <!-- Q1 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q1: Walk me through your AIX experience and what versions you administered.</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">"I have 5-7 years of experience administering AIX in mission-critical Mexican banking environments. I worked with AIX 5.3, 6.1, 7.1, and 7.2 on IBM Power5 through Power8 hardware. My scope covered the full stack: HMC, LPARs, VIO Server, PowerHA SystemMirror, and performance tuning with nmon/topas. Today my primary focus is Linux/RHEL and automation, but my L3 enterprise mindset remains rigorous, structured, and focused on zero-downtime execution."</p>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q2: Explain the migration process from PowerPath v7 to native MPIO in AIX.</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">It is structured in 4 phases:<br>
+                            1. <b>Discovery:</b> Inventory with <code class="mono-code text-cyan-300">powermt display dev=all</code>, mapping WWNs, VGs, and application dependencies.<br>
+                            2. <b>Preparation:</b> Install PCM filesets (<code class="mono-code text-cyan-300">devices.fcp.disk.*</code>), take mksysb backups, and build an alt_disk clone.<br>
+                            3. <b>Execution (One LPAR at a time):</b> Stop apps -> Unmount filesystems -> Vary off / export VG -> Deinstall PowerPath (<code class="mono-code text-cyan-300">emcpadm deinstall</code>) -> Run <code class="mono-code text-cyan-300">cfgmgr</code> -> Verify paths with <code class="mono-code text-cyan-300">lspath</code> -> Re-import VG using PVID (<code class="mono-code text-cyan-300">importvg -y datavg hdiskX</code>).<br>
+                            4. <b>Validation:</b> Intensive error log and performance monitoring for 48 hours.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q3: What do you do if cfgmgr does not discover disks after removing PowerPath?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">1. Verify PCM filesets are installed.<br>
+                            2. Check SAN login status on FC adapters with <code class="mono-code text-cyan-300">fcstat fcs0</code>.<br>
+                            3. Clean up orphaned 'Defined' disk entries in the ODM using <code class="mono-code text-cyan-300">rmdev -dl hdiskX</code> and re-run <code class="mono-code text-cyan-300">cfgmgr</code>.<br>
+                            4. Verify storage ALUA settings and run a verbose discovery scan with <code class="mono-code text-cyan-300">cfgmgr -vl fcs0</code>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q4: How do you handle hdisk renumbering after migration?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">Prior to migration, I generate a strict PVID -> WWN -> VG mapping. When re-importing Volume Groups post-migration, I never rely on the hdisk name, but rather use the unique PVID via <code class="mono-code text-cyan-300">importvg -y vgname hdiskNew</code>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q5: What is the difference between SDDPCM and AIX Native PCM?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">SDDPCM is IBM's proprietary multipathing driver for IBM storage (DS8k, SVC) managed via <code class="mono-code text-cyan-300">pcmpath</code>. Native PCM is built into AIX base, supports multi-vendor storage via ODM rules, and is administered with standard commands like <code class="mono-code text-cyan-300">lspath</code> and <code class="mono-code text-cyan-300">lsattr</code>. IBM recommends native PCM for modern deployments.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q6: Describe the VIOS upgrade process (3.x to 4.x) in production with dual-VIOS.</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">Executed via a strict <b>Rolling Strategy (one at a time)</b>:<br>
+                            1. Validate Power System firmware compatibility.<br>
+                            2. Capture mapping snapshot with <code class="mono-code text-cyan-300">lsmap -all</code> and backup via <code class="mono-code text-cyan-300">backupios</code>.<br>
+                            3. Upgrade the secondary VIOS while the primary absorbs all client traffic.<br>
+                            4. Verify <code class="mono-code text-cyan-300">ioslevel</code> and path reconnection on client LPARs.<br>
+                            5. Wait 24 hours of stability before repeating on the primary VIOS.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q7: What do you do if client LPARs lose paths after a VIOS upgrade?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">Troubleshoot in layers:<br>
+                            1. On VIOS: verify vhost adapters are Available via <code class="mono-code text-cyan-300">lsdev -type adapter</code>.<br>
+                            2. Verify mappings with <code class="mono-code text-cyan-300">lsmap -vadapter vhost0</code> and recreate if lost using <code class="mono-code text-cyan-300">mkvdev</code>.<br>
+                            3. On client LPAR: force rediscovery with <code class="mono-code text-cyan-300">cfgmgr -vl vscsi0</code> and clean Defined disks with <code class="mono-code text-cyan-300">rmdev -l hdiskX</code>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q8 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q8: How do you prepare a rollback plan for a VIOS upgrade?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">With three safety tiers: external NFS <code class="mono-code text-cyan-300">backupios</code>, bootable rootvg clone via <code class="mono-code text-cyan-300">alt_disk_install</code>, and plain-text mapping scripts ready for immediate recreation.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q9 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q9: How do you configure NIM for a mass upgrade of 50 LPARs?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">By defining central NIM resources: an <code class="mono-code text-cyan-300">lpp_source</code> repository and a <code class="mono-code text-cyan-300">SPOT</code> boot image. The 50 LPARs are organized and updated in structured <b>waves</b> using <code class="mono-code text-cyan-300">nim -o cust</code> with flags <code class="mono-code text-cyan-300">-acgXY</code> and automated ksh scripts.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q10 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q10: A NIM push fails halfway through. How do you recover?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">1. On client: run <code class="mono-code text-cyan-300">installp -C</code> to clean up partial/broken filesets.<br>
+                            2. On master: reset NIM client state with <code class="mono-code text-cyan-300">nim -Fo reset</code> and <code class="mono-code text-cyan-300">nim -Fo deallocate</code>.<br>
+                            3. If the OS is corrupted, boot from the pre-configured <code class="mono-code text-cyan-300">alt_disk</code> or restore via mksysb.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q11 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q11: What is the difference between nim -o cust, nim -o bos_inst, and alt_disk_install?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed"><code class="mono-code text-cyan-300">cust</code> pushes updates/fixes to a running system (patching). <code class="mono-code text-cyan-300">bos_inst</code> reinstalls or restores the OS from scratch (destructive). <code class="mono-code text-cyan-300">alt_disk_install</code> clones rootvg to an alternate disk and applies updates there, allowing instant boot-based rollback.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q12 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q12: Describe how you would troubleshoot an unplanned PowerHA failover.</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">1. Verify application status and <code class="mono-code text-cyan-300">clRGinfo</code> on the standby node.<br>
+                            2. Review cluster logs in <code class="mono-code text-cyan-300">/var/hacmp/adm/cluster.log</code> and <code class="mono-code text-cyan-300">errpt</code>.<br>
+                            3. Identify root cause (network heartbeat loss, hanging SAN path, etc.).<br>
+                            4. Never execute blind automatic fallback until the root cause is stabilized during a controlled window.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q13 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q13: How do you execute a planned PowerHA failover test?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">By verifying first with <code class="mono-code text-cyan-300">clRGinfo</code> and <code class="mono-code text-cyan-300">cltopinfo</code> that the cluster is STABLE, and executing a graceful move during an approved maintenance window using <code class="mono-code text-cyan-300">clRGmove -g rg_name -n node_standby -m takeover</code>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q14 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q14: What is your experience with Red Hat Satellite and RHEL Linux?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">I administer RHEL 7, 8, and 9 using Red Hat Satellite for lifecycle management, errata synchronization, content views, and compliance (OpenSCAP), combined with Ansible for configuration automation and mass deployments.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q15 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q15: How would you automate patching for 200 Linux servers using Satellite and Ansible?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">Publishing Content Views in Satellite, organizing hosts by criticality groups, running pre-patching Ansible playbooks (snapshots, disk checks), scheduling wave-based patching via Satellite, and running post-patching validation playbooks for services and connectivity.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q16 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q16: Describe a Major Incident you successfully led.</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer (STAR Framework):</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">In a banking environment, a PowerHA cluster experienced an unplanned failover due to a SAN path timeout. I assumed the Incident Commander role, opened a bridge with storage and app teams, stabilized the standby node, applied a workaround to the FC adapter, and delivered the RCA within 24 hours with preventive actions for similar clusters.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q17 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q17: How do you handle the pressure of a 3 AM Major Incident?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">Through process, not panic: 1. Assess business impact. 2. Open bridge and notify stakeholders. 3. Check for recent changes (the root cause of 80% of P1s). 4. Apply fix or escalate to IBM Support without delay if SLAs are at risk. 5. Validate restoration with application owners before closing.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q18 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q18: Why this role if your current focus is mostly Linux?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">Because this role bridges both worlds: deep enterprise AIX migration expertise (PowerPath->MPIO, VIOS) combined with modern Linux and automation capabilities. My banking background provides the technical judgment, while my current stack provides execution speed.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q19 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q19: A rootvg mirror disk fails (hdisk1). How do you replace it hot without rebooting?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">Strict production procedure:<br>
+                            1. <code class="mono-code text-cyan-300">unmirrorvg rootvg hdisk1</code> -> <code class="mono-code text-cyan-300">reducevg rootvg hdisk1</code>.<br>
+                            2. Remove from bootlist: <code class="mono-code text-cyan-300">bootlist -m normal hdisk0</code> and remove logical device from ODM: <code class="mono-code text-cyan-300">rmdev -dl hdisk1</code>.<br>
+                            3. Physical hot-swap replacement using <code class="mono-code text-cyan-300">diag</code> (Hot Plug Task).<br>
+                            4. Rescan: <code class="mono-code text-cyan-300">cfgmgr</code> and add to rootvg: <code class="mono-code text-cyan-300">extendvg rootvg hdisk1</code>.<br>
+                            5. Sync in background: <code class="mono-code text-cyan-300">mirrorvg -S -c 2 rootvg hdisk1</code>.<br>
+                            6. <b>Critical Step:</b> Recreate boot image with <code class="mono-code text-cyan-300">bosboot -ad /dev/hdisk1</code> and update bootlist: <code class="mono-code text-cyan-300">bootlist -m normal hdisk0 hdisk1</code>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q20 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q20: Paging space hits 95% triggering SIGDANGER/SIGKILL. How do you resolve it live?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">1. <b>Immediate headroom:</b> Extend dynamically with <code class="mono-code text-cyan-300">chps -s 8 hd6</code> or create emergency swap in another VG with <code class="mono-code text-cyan-300">mkps -a -n -s 16 datavg hdisk5</code>.<br>
+                            2. <b>Identify consumers:</b> <code class="mono-code text-cyan-300">ps aux | sort -nrk4 | head -10</code> and <code class="mono-code text-cyan-300">svmon -P -t 5</code>.<br>
+                            3. <b>Dynamic VMM tuning:</b> <code class="mono-code text-cyan-300">vmo -p -o minperm%=5 -o maxclient%=20 -o lru_file_repage=0</code> to force the kernel to evict inactive file system cache before paging computational memory to disk.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q21 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q21: "Device busy" or "Reservation conflict" when importing a shared VG. Cause & fix?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">Root cause is the <b>SCSI reservation policy</b> on the SAN. If disks use exclusive reservations (SCSI-2 / single-path), other LPARs or nodes are locked out. Verify with <code class="mono-code text-cyan-300">lsattr -El hdiskX | grep reserve_policy</code> and set to non-locking on both nodes/VIOS: <code class="mono-code text-cyan-300">chdev -l hdiskX -a reserve_policy=no_reserve</code>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q22 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q22: How does SEA Failover Control Channel work, and what happens if it fails?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">The Control Channel is a dedicated non-routable virtual VLAN carrying heartbeats between primary and backup VIOS. If it drops while physical links stay active, the backup VIOS falsely assumes the primary died and activates, triggering a <b>Network Split-Brain</b> (broadcast storms and MAC flapping on upstream switches). Mitigated by monitoring with <code class="mono-code text-cyan-300">entstat -d entX</code> and enforcing PortFast/BPDU Guard on switches.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q23 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q23: NIM Netboot hangs on LED code (0611 / 0613 or TFTP timeout). Troubleshooting flow?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">Phased diagnostic approach:<br>
+                            1. <b>BootP Phase (LED 0611):</b> Verify <code class="mono-code text-cyan-300">/etc/bootptab</code> on NIM master for valid MAC/IP entry and ensure <code class="mono-code text-cyan-300">inetd</code> daemon is running.<br>
+                            2. <b>TFTP Phase:</b> If IP is received but kernel fails to transfer, check UDP port 69 firewall rules and verify files in <code class="mono-code text-cyan-300">/tftpboot</code>.<br>
+                            3. <b>NFS Mount SPOT Phase (LED 0613):</b> Verify NFS exports with <code class="mono-code text-cyan-300">showmount -e</code> and verify NFS server subsystem with <code class="mono-code text-cyan-300">lssrc -g nfs</code>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q24 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q24: Memory Thrashing and paging on enterprise DB. svmon usage and VMM tuning?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">Use <code class="mono-code text-cyan-300">svmon -G</code> and <code class="mono-code text-cyan-300">svmon -P -t 10</code> to gauge computational memory vs client memory (file cache). Tune VMM with <code class="mono-code text-cyan-300">vmo -p -o minperm%=5 -o maxclient%=20 -o lru_file_repage=0</code> to prevent JFS2 cache from crowding out DB memory. Allocate 16MB Large Pages with <code class="mono-code text-cyan-300">vmo -p -o lgpg_regions=2048 -o lgpg_size=16777216 -o v_pinshm=1</code> to eliminate TLB misses in database SGA.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q25 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q25: Processes stuck in "D" state (Uninterruptible Sleep). Why and how to handle?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">The process is sleeping in kernel space awaiting a response from a disk driver, FC HBA, or NFS server; signals (including kill -9) are intentionally blocked to preserve FS integrity. Identify source with <code class="mono-code text-cyan-300">ps -el | grep " D "</code>. If stale NFS, force unmount with <code class="mono-code text-cyan-300">umount -f /mountpoint</code>. If SAN, restore MPIO paths via <code class="mono-code text-cyan-300">cfgmgr</code> or zoning; once I/O resumes, the kernel wakes the processes cleanly without requiring a reboot.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q26 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q26: In dual-VIOS with NPIV, client LPAR cannot see SAN LUNs. Diagnostic workflow?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">Three-tier troubleshooting:<br>
+                            1. <b>VIOS:</b> Check <code class="mono-code text-cyan-300">lsmap -all -npiv</code> (status ACTIVE/LOGGED_IN) and <code class="mono-code text-cyan-300">fcstat fcsX</code> (physical link active with light detected).<br>
+                            2. <b>SAN Fabric:</b> Confirm with storage team that the client LPAR's active WWPN is registered in the switch's FLOGI database and within the correct zone set.<br>
+                            3. <b>LPAR:</b> Run <code class="mono-code text-cyan-300">cfgmgr -vl fcs0</code> to rediscover and verify healthy paths with <code class="mono-code text-cyan-300">lspath</code>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q27 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q27: ODM database corruption in AIX (/etc/objrepos). How to recover?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">1. Clear orphaned lock files: <code class="mono-code text-cyan-300">rm -f /etc/objrepos/lck*</code>.<br>
+                            2. Query test classes with <code class="mono-code text-cyan-300">odmget -q "name=hdisk0" CuDv</code>.<br>
+                            3. Synchronize Customized Device Driver database into boot image: <code class="mono-code text-cyan-300">savebase -v</code>.<br>
+                            4. If severe CuDv/CuAt corruption persists, restore from automatic backups in <code class="mono-code text-cyan-300">/usr/lib/objrepos</code> or boot into Maintenance Mode and restore `/etc/objrepos` from the latest verified <code class="mono-code text-cyan-300">mksysb</code>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q28 -->
+                    <div class="card-custom rounded-xl overflow-hidden qa-item">
+                        <button onclick="toggleQA(this)" class="w-full p-4 text-left font-oswald text-lg flex justify-between items-center bg-[var(--surface)] hover:bg-[var(--surface-hover)]">
+                            <span>Q28: PowerHA Split-Brain and Deadman Switch mechanism. What happens and how to fix?</span>
+                            <span class="text-[var(--accent)] font-mono text-sm transform transition-transform">▼</span>
+                        </button>
+                        <div class="p-6 bg-[var(--bg)] border-t border-[var(--border)] hidden space-y-3 text-sm">
+                            <p class="font-bold text-[var(--accent)]">✅ Model Answer:</p>
+                            <p class="text-[var(--text-muted)] leading-relaxed">PowerHA uses Disk Heartbeat (Repository Disk) and SCSI-3 Persistent Reservations (<code class="mono-code text-cyan-300">PR_shared</code>) for quorum arbitration. If a node loses all heartbeats, the kernel fires the <i>Deadman Switch</i> (preventive kernel panic) to protect against dual-write data corruption. Review logs with <code class="mono-code text-cyan-300">clshowlog</code> and <code class="mono-code text-cyan-300">clRGinfo</code>, cleanly halt the isolated node with <code class="mono-code text-cyan-300">clclstr -m node -e stop</code>, force topology sync with <code class="mono-code text-cyan-300">clsyncdata</code>, and restart.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: REFERENCES & LINKS -->
+        <div id="tab-references" class="tab-content hidden space-y-6">
+            <div class="card-custom p-6 md:p-8 rounded-2xl">
+                <h2 class="text-2xl font-bold mb-4 text-[var(--accent)]">Official References & Technical Documentation</h2>
+                <p class="text-sm text-[var(--text-muted)] mb-6">Direct links to official documentation from IBM, Red Hat, and Dell for deep-dive preparation.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Link 1 -->
+                    <a href="https://www.ibm.com/docs/en/aix" target="_blank" class="card-custom p-4 rounded-xl flex items-center justify-between hover:border-[var(--accent)] group">
+                        <div>
+                            <h3 class="font-oswald text-lg group-hover:text-[var(--accent)] transition-colors">IBM AIX Documentation Hub</h3>
+                            <p class="text-xs text-[var(--text-muted)]">Official administration manuals, commands, and system management for AIX 7.1 / 7.2 / 7.3.</p>
+                        </div>
+                        <span class="text-[var(--accent)] text-lg">↗</span>
+                    </a>
+
+                    <!-- Link 2 -->
+                    <a href="https://www.ibm.com/docs/en/powerha-systemmirror" target="_blank" class="card-custom p-4 rounded-xl flex items-center justify-between hover:border-[var(--accent)] group">
+                        <div>
+                            <h3 class="font-oswald text-lg group-hover:text-[var(--accent)] transition-colors">IBM PowerHA SystemMirror Guide</h3>
+                            <p class="text-xs text-[var(--text-muted)]">Cluster architecture guides, Resource Groups, failover policies, and troubleshooting.</p>
+                        </div>
+                        <span class="text-[var(--accent)] text-lg">↗</span>
+                    </a>
+
+                    <!-- Link 3 -->
+                    <a href="https://www.ibm.com/support/pages/vios-resources" target="_blank" class="card-custom p-4 rounded-xl flex items-center justify-between hover:border-[var(--accent)] group">
+                        <div>
+                            <h3 class="font-oswald text-lg group-hover:text-[var(--accent)] transition-colors">Virtual I/O Server (VIOS) Resources</h3>
+                            <p class="text-xs text-[var(--text-muted)]">Upgrades, best practices for VIOS 3 and VIOS 4, NPIV, and Virtual SCSI.</p>
+                        </div>
+                        <span class="text-[var(--accent)] text-lg">↗</span>
+                    </a>
+
+                    <!-- Link 4 -->
+                    <a href="https://www.dell.com/support/home/en-us/product-support/product/emc-powerpath-aix/docs" target="_blank" class="card-custom p-4 rounded-xl flex items-center justify-between hover:border-[var(--accent)] group">
+                        <div>
+                            <h3 class="font-oswald text-lg group-hover:text-[var(--accent)] transition-colors">Dell EMC PowerPath for AIX Docs</h3>
+                            <p class="text-xs text-[var(--text-muted)]">Official PowerPath v7 documentation, powermt commands, and MPIO migration guides.</p>
+                        </div>
+                        <span class="text-[var(--accent)] text-lg">↗</span>
+                    </a>
+
+                    <!-- Link 5 -->
+                    <a href="https://access.redhat.com/documentation/en-us/red_hat_satellite" target="_blank" class="card-custom p-4 rounded-xl flex items-center justify-between hover:border-[var(--accent)] group">
+                        <div>
+                            <h3 class="font-oswald text-lg group-hover:text-[var(--accent)] transition-colors">Red Hat Satellite Documentation</h3>
+                            <p class="text-xs text-[var(--text-muted)]">Lifecycle management, content views, mass patching, and RHEL provisioning.</p>
+                        </div>
+                        <span class="text-[var(--accent)] text-lg">↗</span>
+                    </a>
+
+                    <!-- Link 6 -->
+                    <a href="https://www.redbooks.ibm.com/" target="_blank" class="card-custom p-4 rounded-xl flex items-center justify-between hover:border-[var(--accent)] group">
+                        <div>
+                            <h3 class="font-oswald text-lg group-hover:text-[var(--accent)] transition-colors">IBM Redbooks — Power Systems</h3>
+                            <p class="text-xs text-[var(--text-muted)]">Definitve technical publications on PowerVM virtualization and enterprise architecture.</p>
+                        </div>
+                        <span class="text-[var(--accent)] text-lg">↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-12 pt-6 border-t border-[var(--border)] text-center text-xs text-[var(--text-muted)]">
+            <p class="font-bold text-[var(--text)]">Ruben Omar Ramírez Gutiérrez • UNAM Computer Engineer</p>
+            <p class="mt-1">Infosys L3 AIX/Linux Interview Preparation (155580BR)</p>
+        </footer>
+    </div>
+
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            document.getElementById('btn-' + tabId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Theme toggle logic
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            if (newTheme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                document.getElementById('theme-icon').textContent = '☀️';
+                document.getElementById('theme-text').textContent = 'Theme';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.getElementById('theme-icon').textContent = '🌙';
+                document.getElementById('theme-text').textContent = 'Theme';
+            }
+            localStorage.setItem('aix_theme_en', newTheme);
+        }
+
+        // Load saved theme
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('aix_theme_en') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.getElementById('theme-icon').textContent = savedTheme === 'light' ? '☀️' : '🌙';
+        });
+
+        // Accordion Q&A toggle
+        function toggleQA(btn) {
+            const content = btn.nextElementSibling;
+            const arrow = btn.querySelector('span:last-child');
+            content.classList.toggle('hidden');
+            arrow.style.transform = content.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+        }
+
+        function expandAllQ() {
+            document.querySelectorAll('#qa-container > div > div').forEach(el => el.classList.remove('hidden'));
+            document.querySelectorAll('#qa-container button span:last-child').forEach(el => el.style.transform = 'rotate(180deg)');
+        }
+
+        function collapseAllQ() {
+            document.querySelectorAll('#qa-container > div > div').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('#qa-container button span:last-child').forEach(el => el.style.transform = 'rotate(0deg)');
+        }
+
+        // Global search filter across tabs
+        function filterContent(query) {
+            const q = query.toLowerCase().trim();
+            const countEl = document.getElementById('search-count');
+
+            if (!q) {
+                countEl.classList.add('hidden');
+                document.querySelectorAll('.qa-item').forEach(el => el.style.display = 'block');
+                return;
+            }
+
+            let matches = 0;
+            document.querySelectorAll('.qa-item').forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(q)) {
+                    item.style.display = 'block';
+                    matches++;
+                    item.querySelector('div').classList.remove('hidden');
+                    item.querySelector('span:last-child').style.transform = 'rotate(180deg)';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            countEl.textContent = `${matches} results`;
+            countEl.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

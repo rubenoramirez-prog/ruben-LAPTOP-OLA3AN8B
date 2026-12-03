@@ -1,0 +1,20 @@
+{
+  "match": "r3-m01",
+  "scores": {
+    "a003": {"correctness": 10, "completeness": 10, "specificity": 10, "robustness": 9, "clarity": 10, "fatal": false},
+    "a010": {"correctness": 7, "completeness": 6, "specificity": 8, "robustness": 6, "clarity": 9, "fatal": false}
+  },
+  "winner": "a003",
+  "reason": "a003 comprehensively covered all task requirements including the mandated --wave W flag, whereas a010 incorrectly omitted --wave W after an attacker's objection.",
+  "survived": [
+    "invocation behavior without arguments",
+    "wave flag operational description",
+    "rubric weight attribution"
+  ],
+  "standing": {
+    "a003": [],
+    "a010": [
+      "omission of mandated --wave W flag"
+    ]
+  }
+}

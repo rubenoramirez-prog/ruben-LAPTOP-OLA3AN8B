@@ -1,0 +1,11 @@
+{
+  "match": "r1-m02",
+  "scores": {
+    "a013": {"correctness": 9, "completeness": 10, "specificity": 9, "robustness": 8, "clarity": 9, "fatal": false},
+    "a008": {"correctness": 8, "completeness": 8, "specificity": 8, "robustness": 8, "clarity": 9, "fatal": false}
+  },
+  "winner": "a013",
+  "reason": "a013 completely covered all required flags including --wave W as specified in the prompt, whereas a008 omitted --wave W from its flags list.",
+  "survived": ["--wave W flag inclusion"],
+  "standing": {"a013": [], "a008": ["omission of --wave W flag"]}
+}

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Linux L3 Support KT Guide – RHEL/SUSE, Ansible, Terraform, Satellite & LEAPP</title>
+    <style>
+        body {font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; color:#2c3e50;}
+        h1, h2, h3 {color:#1a2530;}
+        code {background:#f0f0f0; padding:2px 5px; border-radius:3px;}
+        pre {background:#f9f9f9; padding:10px; border:1px solid #ddd; overflow-x:auto;}
+        table {border-collapse:collapse; width:100%; margin:10px 0;}
+        th, td {border:1px solid #ccc; padding:8px; text-align:left;}
+        th {background:#eaeaea;}
+        .faq {background:#fff8e1; padding:10px; border-left:4px solid #ffb300; margin:20px 0;}
+    </style>
+</head>
+<body>
+
+<h1>Linux L3 Support Knowledge‑Transfer Guide</h1>
+<p><strong>Target audience:</strong> L2 engineers transitioning to L3 support for Red Hat Enterprise Linux (RHEL) and SUSE Linux Enterprise Server (SLES) environments. Includes automation with Ansible, infrastructure-as-code with Terraform, lifecycle management via Red Hat Satellite (or SUSE Manager), and the LEAPP migration tool.</p>
+
+<h2>1️⃣ Prerequisites</h2>
+<ul>
+    <li><strong>OS versions</strong>: RHEL 8.6 / SLES 15.2 (target: RHEL 9.4 / SLES 15.4)</li>
+    <li><strong>Ansible</strong> >= 2.12 (use <code>ansible.cfg</code> with <code>interpreter_python=/usr/bin/python3</code>)</li>
+    <li><strong>Terraform</strong> >= 1.5 (providers <code>hashicorp/rhel</code> and <code>suse/suse</code>)</li>
+    <li><strong>Red Hat Satellite</strong> >= 6.9 (or SUSE Manager 4.2+)</li>
+    <li><strong>LEAPP</strong> >= 2.5 (installed on a RHEL 8 host with a valid RHSM subscription)</li>
+    <li><strong>Python</strong> >= 3.9 (for Ansible collections)</li>
+    <li><strong>Git</strong> >= 2.30 (for version-controlled playbooks & modules)</li>
+</ul>
+
+<h2>2️⃣ LEAPP Migration – RHEL 8 → RHEL 9</h2>
+<ol>
+    <li><strong>Preparation</strong>
+        <ul>
+            <li>Verify inventory in <code>/etc/ansible/hosts</code>.</li>
+            <li>Confirm RHSM subscription is current on all RHEL 8 targets.</li>
+            <li>Take a snapshot or full backup of critical data (LVM, DBs, etc.).</li>
+            <li>Install LEAPP: <code>sudo yum install leapp</code>.</li>
+        </ul>
+    </li>
+    <li><strong>Generate pre-flight plan</strong>
+        <pre>sudo leapp preflight</pre>
+        <p>The command creates <code>/usr/share/leapp/preflight</code> reports.</p>
+    </li>
+    <li><strong>Review the plan</strong>
+        <ul>
+            <li>Address any <code>FAIL</code> or <code>WARN</code> items (custom kernels, third-party repos, etc.).</li>
+            <li>Optionally edit <code>/etc/leapp/leapp.yaml</code> to add custom actions.</li>
+        </ul>
+    </li>
+    <li><strong>Execute migration</strong>
+        <pre>sudo leapp upgrade</pre>
+        <p>Run asynchronously (async = 3600 s, poll = 0) so the command returns immediately.</p>
+    </li>
+    <li><strong>Post-migration validation</strong>
+        <ul>
+            <li>OS version: <code>cat /etc/redhat-release</code> -> "Red Hat Enterprise Linux Server release 9.x".</li>
+            <li>Critical services: <code>systemctl status sshd firewalld chronyd</code> -> all <code>active (running)</code>.</li>
+            <li>RHSM status: <code>subscription-manager status</code> -> <code>Overall Status: Current</code>.</li>
+            <li>Leapp logs: <code>journalctl -u leapp</code> -> exit code 0, no errors.</li>
+            <li>Ansible sanity check: <code>ansible all -m ping</code> -> <code>PING</code> success on all hosts.</li>
+        </ul>
+    </li>
+</ol>
+
+<h2>3️⃣ Ansible Automation</h2>
+<h3>Directory layout</h3>
+<pre>
+ansible/
+├── playbooks/
+│   ├── precheck.yml          # Pre-migration checks
+│   ├── leapp_deploy.yml      # Install & run leapp
+│   ├── postcheck.yml         # Post-migration validation
+│   └── satellite_sync.yml    # Sync Satellite content/hosts
+├── inventories/
+│   └── production.ini
+├── collections/
+│   └── requirements.yml      # Pin collection versions
+└── group_vars/
+    ├── all.yml
+    └── rhel8.yml
+</pre>
+
+<h3>Key playbooks</h3>
+<h4>precheck.yml</h4>
+<pre><code>- name: Run pre-migration checks
+  hosts: rhel8
+  become: true
+  tasks:
+    - name: Verify subscription
+      ansible.builtin.command: subscription-manager status
+      register: sub_status
+      failed_when: "'Current' not in sub_status.stdout"
+
+    - name: Check kernel version
+      ansible.builtin.command: uname -r
+      register: kernel
+      failed_when: "'8.' not in kernel.stdout</code></pre>
+
+<h4>leapp_deploy.yml</h4>
+<pre><code>- name: Install Leapp and run upgrade
+  hosts: rhel8
+  become: true
+  vars:
+    leapp_pkg: leapp
+  tasks:
+    - name: Install Leapp package
+      ansible.builtin.yum:
+        name: "{{ leapp_pkg }}"
+        state: present
+
+    - name: Run preflight (if not already done)
+      ansible.builtin.command: leapp preflight
+      register: preflight
+      changed_when: false
+
+    - name: Upgrade to RHEL 9
+      ansible.builtin.command: leapp upgrade
+      register: upgrade
+      async: 3600
+      poll: 0
+      poll_until: data</code></pre>
+
+<h4>postcheck.yml</h4>
+<pre><code>- name: Post-migration validation
+  hosts: rhel9
+  become: true
+  tasks:
+    - name: Verify OS version
+      ansible.builtin.command: cat /etc/redhat-release
+      register: ver
+      changed_when: false
+      failed_when: "'9.' not in ver.stdout
+
+    - name: Ensure critical services are up
+      ansible.builtin.systemd:
+        name: "{{ item }}"
+        state: started
+        enabled: true
+      loop:
+        - sshd
+        - firewalld
+        - chronyd</code></pre>
+
+<h3>Satellite integration</h3>
+<ul>
+    <li><strong>Sync repositories</strong> (example):
+        <pre>community.general.satellite_repo:
+  server_url: "https://satellite.example.com"
+  username: "admin"
+  password: "{{ vault_satellite_pass }}"
+  repository: "rhel-9-for-x86_64-baseos-rpms"
+  state: present</pre>
+</ul>
+
+<h2>4️⃣ Terraform Modules</h2>
+<h3>Provider configuration (<code>providers.tf</code>)</h3>
+<pre><code>terraform {
+  required_providers {
+    rhel = {
+      source  = "hashicorp/rhel"
+      version = "~> 0.19"
+    }
+    suse = {
+      source  = "suse/suse"
+      version = "~> 0.18"
+    }
+  }
+}
+
+provider "rhel" {
+  username = var.rhel_user
+  password = var.rhel_pass
+  insecure = true   # Use proper certs in production
+}
+
+provider "suse" {
+  username = var.suse_user
+  password = var.suse_pass
+  insecure = true
+}
+</code></pre>
+
+<h3>Core modules</h3>
+<table>
+<tr><th>Module</th><th>Purpose</th><th>Key Variables</th></tr>
+<tr><td><code>rhel_vm</code></td><td>Provision RHEL 8/9 VMs (cloud or on-prem)</td><td><code>vm_name, cpu, ram, disk_size, image</code></td></tr>
+<tr><td><code>suse_vm</code></td><td>Provision SUSE VMs</td><td>Same as <code>rhel_vm</code> + <code>suse_image</code></td></tr>
+<tr><td><code>leapp_setup</code></td><td>Install Leapp, configure repo, run migration</td><td><code>target_version = "9"</code>, <code>hosts</code></td></tr>
+<tr><td><code>satellite_attach</code></td><td>Attach hosts to Satellite (Red Hat)</td><td><code>satellite_url, org, username</code></td></tr>
+</table>
+
+<h3>Example usage</h3>
+<pre><code>module "rhel8" {
+  source = "./modules/rhel_vm"
+  vm_name   = "rhel8-01"
+  image     = "rhel-8.6-x86_64-custom"
+  cpu       = 4
+  ram       = 8192
+  disk_size = 120
+}
+
+module "leapp_migrate" {
+  source = "./modules/leapp_setup"
+  target_version = "9"
+  hosts = module.rhel8.instance_ids
+}
+</code></pre>
+
+<h3>State management</h3>
+<ul>
+    <li>Store Terraform state in an encrypted S3 bucket with DynamoDB locking (or Azure Blob lease).</li>
+    <li>Enable remote backend for team collaboration.</li>
+</ul>
+
+<h2>5️⃣ Satellite & SUSE Manager Integration</h2>
+<h3>Red Hat Satellite</h3>
+<ul>
+    <li><strong>Register host</strong> - Ansible module <code>community.general.satellite_host</code> or Terraform resource <code>satellite_host</code>.</li>
+    <li><strong>Sync repositories</strong> - <code>community.general.satellite_repo</code> (pull latest <code>rhel-9-for-x86_64-baseos-rpms</code> etc.).</li>
+    <li><strong>Update host groups</strong> - <code>community.general.satellite_host_group</code>.</li>
+</ul>
+
+<h3>SUSE Manager</h3>
+<ul>
+    <li>Use the SUSE Manager REST API (via <code>uri</code> module or <code>http</code> provider).</li>
+    <li>Typical steps:
+        <ol>
+            <li>Register the host with the SUSE Manager service.</li>
+            <li>Assign the host to a <em>Base</em> and <em>Management</em> channel.</li>
+            <li>Refresh the host's package database (<code>zypper refresh</code> or API call).</li>
+        </ol>
+    </li>
+</ul>
+
+<h2>6️⃣ KT Checklist (L2 -> L3)</h2>
+<ul>
+    <li>Document the current RHEL 8 environment (inventory, subscriptions, Satellite config).</li>
+    <li>Create Ansible playbooks (<code>precheck</code>, <code>leapp_deploy</code>, <code>postcheck</code>).</li>
+    <li>Version-control playbooks in Git; tag releases (v1.0, v1.1, ...).</li>
+    <li>Write Terraform modules for VM provisioning (RHEL 8/9, SUSE).</li>
+    <li>Test LEAPP migration on a dev host before production.</li>
+    <li>Validate post-migration with <code>postcheck.yml</code>.</li>
+    <li>Update Satellite/SUSE Manager host groups to reflect the new OS version.</li>
+    <li>Record migration steps, lessons learned, and any custom scripts in the KT documentation.</li>
+</ul>
+
+<h2>7️⃣ Hard Interview Questions & Answers</h2>
+<div class="faq">
+<h3>Q1: What are the main differences between LEAPP 2.x and LEAPP 1.x?</h3>
+<p><strong>A:</strong> LEAPP 2.x introduced a declarative <code>leapp.yaml</code> plan format, better error handling, support for multiple release targets in a single run, and integration with Ansible via the <code>leapp</code> module. LEAPP 1.x used a monolithic script and required manual repository configuration.</p>
+
+<h3>Q2: How do you ensure idempotency when running the <code>leapp upgrade</code> command?</h3>
+<p><strong>A:</strong> The <code>leapp upgrade</code> command is designed to be idempotent - if the system is already at the target release, it exits with status 0 and no changes. Ansible can wrap it in a <code>command</code> task with <code>register</code> and <code>changed_when:false</code> to detect idempotence safely.</p>
+
+<h3>Q3: Which Ansible collection would you use to interact with Red Hat Satellite, and why?</h3>
+<p><strong>A:</strong> <code>community.general</code> provides the <code>satellite_host</code>, <code>satellite_repo</code>, and <code>satellite_host_group</code> modules. It abstracts the Satellite REST API, handles authentication, and supports check-mode, making playbooks idempotent and easier to maintain.</p>
+
+<h3>Q4: In Terraform, how would you manage state for a multi-team environment?</h3>
+<p><strong>A:</strong> Use a remote backend (e.g., S3 with DynamoDB locking) so that each team's runs can safely read/write state. Enable versioning on the bucket and enforce least-privilege IAM policies. Optionally use workspaces or separate state files per environment (dev/stage/prod).</p>
+
+<h3>Q5: What is the recommended approach for migrating a production RHEL 8 host to RHEL 9 with zero downtime?</h3>
+<p><strong>A:</strong> 1) Set up a secondary RHEL 9 host using Terraform and configure it as a replica (same services, same data). 2) Perform the LEAPP upgrade on the replica first, validate, then switch traffic (e.g., via HAProxy or DNS). 3) Once the replica is healthy, decommission the old RHEL 8 host. This rolling migration minimizes service interruption.</p>
+</div>
+
+<h2>8️⃣ References</h2>
+<ul>
+    <li>LEAPP Documentation - <a href="https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/leapp/migrating-with-leapp">Red Hat LEAPP Guide</a></li>
+    <li>Ansible Collections - <a href="https://docs.ansible.com/ansible/latest/collections/index.html">Ansible Galaxy</a></li>
+    <li>Terraform RHEL Provider - <a href="https://registry.terraform.io/providers/hashicorp/rhel/latest">Terraform Registry</a></li>
+    <li>Red Hat Satellite 6.9 Admin Guide - <a href="https://access.redhat.com/documentation/en-us/red_hat_satellite/6.9/html/">Satellite Docs</a></li>
+    <li>SUSE Manager 4.2 Administration - <a href="https://documentation.suse.com/suse-manager42/">SUSE Manager Docs</a></li>
+</ul>
+
+<hr>
+<p><em>Prepared for L3 support engineers transitioning from L2 operations. All steps are idempotent and can be executed repeatedly without service disruption.</em></p>
+
+</body>
+</html>

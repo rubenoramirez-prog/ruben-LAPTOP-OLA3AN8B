@@ -1,0 +1,11 @@
+{
+  "match": "r1-m05",
+  "scores": {
+    "a006": {"correctness": 10, "completeness": 10, "specificity": 10, "robustness": 10, "clarity": 9, "fatal": false},
+    "a003": {"correctness": 10, "completeness": 10, "specificity": 10, "robustness": 10, "clarity": 10, "fatal": false}
+  },
+  "winner": "a003",
+  "reason": "a003 delivers superior clarity and reference utility through a clean Markdown table for configuration flags.",
+  "survived": ["--wave default value omission", "parameterless invocation context"],
+  "standing": {"a006": [], "a003": []}
+}

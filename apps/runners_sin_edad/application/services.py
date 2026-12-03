@@ -31,7 +31,7 @@ class TrainingPlanService:
         member.workouts.append(workout)
         self.repo.save(member)
 
-    def complete_workout(self, member_id: str, workout_id: str, rpe: int, notes: str = None) -> None:
+    def complete_workout(self, member_id: str, workout_id: str, completed: bool, rpe: int, notes: str = None) -> None:
         if not 1 <= rpe <= 10:
             raise ValueError(f"RPE must be between 1 and 10, got {rpe}")
 
@@ -42,8 +42,8 @@ class TrainingPlanService:
         found = False
         for w in member.workouts:
             if w.id == workout_id:
-                w.completed = True
-                w.actual_rpe = rpe
+                w.completed = completed
+                w.actual_rpe = rpe if completed else None
                 w.notes = notes
                 found = True
                 break

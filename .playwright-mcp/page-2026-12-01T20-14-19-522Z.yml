@@ -1,0 +1,42 @@
+- generic [ref=e14]:
+  - banner [ref=e15]:
+    - generic [ref=e16]:
+      - heading "A Tu Marca | Panel de Coach" [level=1] [ref=e17]
+      - paragraph [ref=e18]: Metodología Oficial · Gestión de Atletas y Suite de Entrenamiento (Adultos 35+)
+    - generic [ref=e19]:
+      - link "Vista Atleta (Demo)" [ref=e20] [cursor=pointer]:
+        - /url: dashboard.html?id=runner-demo
+      - button "Cerrar Sesión" [ref=e21] [cursor=pointer]
+  - generic [ref=e22]:
+    - button "👤 1. Crear Usuarios Nuevos" [ref=e23] [cursor=pointer]
+    - button "⚙️ 2. Modificar Planes & Roster" [ref=e24] [cursor=pointer]
+    - button "📊 3. Suite de Planes" [ref=e25] [cursor=pointer]
+    - button "💰 4. Estado de Pagos & Dashboards" [active] [ref=e26] [cursor=pointer]
+  - generic [ref=e37]:
+    - generic [ref=e38]:
+      - generic [ref=e39]:
+        - 'heading "Módulo 4: Estado de Pagos & Acceso a Dashboards" [level=2] [ref=e40]'
+        - paragraph [ref=e41]: Gestión mensual de membresías y enlaces directos a los tableros de cada atleta (Ciclo del 15 al 14)
+      - button "Actualizar Lista 🔄" [ref=e42] [cursor=pointer]
+    - table [ref=e45]:
+      - rowgroup [ref=e46]:
+        - row [ref=e47]:
+          - columnheader "Atleta" [ref=e48]
+          - columnheader "Email" [ref=e49]
+          - columnheader "Ciclo Vigente (15 al 14)" [ref=e50]
+          - columnheader "Estatus de Pago" [ref=e51]
+          - columnheader "Acciones" [ref=e52]
+      - rowgroup [ref=e53]:
+        - row [ref=e54]:
+          - cell "Renata Ramirez" [ref=e55]
+          - cell "renata@runnersinsedad.com" [ref=e56]
+          - cell "2026-11-16 al 2026-11-29" [ref=e57]
+          - cell [ref=e58]:
+            - button "✅ Pagado (Al corriente)" [ref=e59] [cursor=pointer]
+          - cell [ref=e60]:
+            - generic [ref=e61]:
+              - button "📱 WA" [ref=e62] [cursor=pointer]
+              - button "🤖 Feedback" [ref=e63] [cursor=pointer]
+              - link "Dashboard ↗" [ref=e64] [cursor=pointer]:
+                - /url: dashboard.html?id=runner-demo
+              - button "Eliminar" [ref=e65] [cursor=pointer]

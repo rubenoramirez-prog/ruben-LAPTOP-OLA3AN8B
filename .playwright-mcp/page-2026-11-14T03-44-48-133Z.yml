@@ -1,0 +1,83 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - text: Estándar L3 Infrastructure
+        - heading "Auditoría de Seguridad Linux & Hardening" [level=1] [ref=e6]
+        - paragraph [ref=e7]: Guía de Operación y Referencia Técnica para los Scripts de Auditoría Local y Multiserver.
+      - generic [ref=e8]:
+        - paragraph [ref=e9]: "Autor:"
+        - paragraph [ref=e10]: Coach Ruben Omar Ramírez Gutiérrez
+        - paragraph [ref=e11]: Ingeniero en Computación (UNAM)
+  - generic [ref=e12]:
+    - heading "🛡️ 1. Propósito y Arquitectura de las Herramientas" [level=2] [ref=e13]:
+      - generic [ref=e14]: 🛡️
+      - text: 1. Propósito y Arquitectura de las Herramientas
+    - paragraph [ref=e15]:
+      - text: El conjunto de herramientas de auditoría de seguridad Linux está diseñado bajo los estrictos estándares de infraestructura empresarial (L3). Permite evaluar la postura de seguridad, cumplimiento de CIS Benchmarks, versionamiento de kernel y detección automática de roles de aplicación de manera
+      - strong [ref=e16]: no destructiva
+      - text: y modular.
+    - generic [ref=e17]:
+      - generic [ref=e18]:
+        - heading [level=3] [ref=e19]:
+          - code [ref=e20]: audit_vulnerabilities.sh
+        - paragraph [ref=e21]: Auditor local modular de un solo nodo. Ejecuta más de 20 controles de seguridad en 9 dominios y genera consola, reporte JSON y un Dashboard HTML autocontenido e interactivo para presentaciones ejecutivas.
+      - generic [ref=e22]:
+        - heading [level=3] [ref=e23]:
+          - code [ref=e24]: audit_multiserver.sh
+        - paragraph [ref=e25]: Orquestador multiserver basado en SSH. Despliega de forma desatendida y paralela el script de auditoría en flotas completas de servidores, recopilando y consolidando los reportes por host en una sola ejecución.
+  - generic [ref=e26]:
+    - heading "🔍 2. Módulos de Análisis Incluidos (9 Dominios)" [level=2] [ref=e27]:
+      - generic [ref=e28]: 🔍
+      - text: 2. Módulos de Análisis Incluidos (9 Dominios)
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - strong [ref=e31]: "1. AUTH:"
+        - text: Identidad, cuentas UID 0, integridad de /etc/shadow y privilegios sudo NOPASSWD.
+      - generic [ref=e32]:
+        - strong [ref=e33]: "2. SSH:"
+        - text: Hardening de acceso remoto (PermitRootLogin, PasswordAuthentication, MaxAuthTries).
+      - generic [ref=e34]:
+        - strong [ref=e35]: "3. NETWORK:"
+        - text: Estado de Firewalls (firewalld/iptables), ip_forward, SYN cookies y sockets en escucha.
+      - generic [ref=e36]:
+        - strong [ref=e37]: "4. FS:"
+        - text: Opciones de montaje en /dev/shm (nodev, nosuid, noexec), binarios SUID y sticky bit.
+      - generic [ref=e38]:
+        - strong [ref=e39]: "5. SERVICES:"
+        - text: Detección de servicios heredados inseguros (Telnet, RSH, TFTP, vsftpd).
+      - generic [ref=e40]:
+        - strong [ref=e41]: "6. KERNEL:"
+        - text: Protección de memoria con ASLR, suid_dumpable y restricción de dmesg.
+      - generic [ref=e42]:
+        - strong [ref=e43]: "7. MAC:"
+        - text: Control de Acceso Mandatorio (SELinux / AppArmor) y trazabilidad con auditd.
+      - generic [ref=e44]:
+        - strong [ref=e45]: "8. UPDATES:"
+        - text: Parches de seguridad pendientes universales (dnf/yum/apt/zypper) y necesidad de reboot por kernel.
+      - generic [ref=e46]:
+        - strong [ref=e47]: "9. WORKLOAD:"
+        - text: Detección automática de roles del servidor (DB Server, Web Server, App Server).
+  - generic [ref=e48]:
+    - heading "🚀 3. Guía de Uso y Comandos de Ejecución" [level=2] [ref=e49]:
+      - generic [ref=e50]: 🚀
+      - text: 3. Guía de Uso y Comandos de Ejecución
+    - generic [ref=e51]:
+      - heading [level=3] [ref=e52]:
+        - text: A. Auditoría Local con
+        - code [ref=e53]: audit_vulnerabilities.sh
+      - paragraph [ref=e54]: "Ejecuta todos los módulos en el servidor local y genera los reportes para un cliente específico:"
+      - code [ref=e56]: ./scripts/bash/audit_vulnerabilities.sh --client "Banco Corporativo" --output-dir ./reports/banco_corp
+      - paragraph [ref=e57]: "Ejecución selectiva de módulos específicos (ej. Red y SSH):"
+      - code [ref=e59]: ./scripts/bash/audit_vulnerabilities.sh --modules network,ssh --client "Auditoría Parcial"
+    - generic [ref=e60]:
+      - heading [level=3] [ref=e61]:
+        - text: B. Orquestación Masiva con
+        - code [ref=e62]: audit_multiserver.sh
+      - paragraph [ref=e63]: "Audita múltiples servidores en paralelo mediante SSH utilizando una lista de IPs:"
+      - code [ref=e65]: ./scripts/bash/audit_multiserver.sh --hosts "192.168.1.10,192.168.1.11,srv.empresa.com" --client "Flota Datacenter" --identity ~/.ssh/id_rsa --jobs 5
+      - paragraph [ref=e66]: "Auditoría leyendo servidores desde un archivo de inventario externo:"
+      - code [ref=e68]: ./scripts/bash/audit_multiserver.sh --hosts-file ./inventories/production/hosts.txt --user root --output-dir ./reports/produccion
+  - contentinfo [ref=e69]:
+    - paragraph [ref=e70]: Coach Ruben Ramírez — Infrastructure & Security Solutions
+    - paragraph [ref=e71]: Especialidad Enterprise L3 • Automatización Agentless • Metodología de Ciberseguridad Defensiva

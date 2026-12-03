@@ -1,0 +1,35 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - heading "A Tu Marca — Acceso Coach" [level=2] [ref=e4]
+    - paragraph [ref=e5]: Introduce tus credenciales de coach para acceder al panel administrativo y gestión de atletas.
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - generic [ref=e8]: "Usuario / Email:"
+        - textbox "Ej. coach o ruben" [ref=e9]
+      - generic [ref=e10]:
+        - generic [ref=e11]: "Contraseña:"
+        - textbox "••••••••" [ref=e12]
+      - button "Entrar al Panel" [ref=e13] [cursor=pointer]
+  - generic [ref=e14]:
+    - banner [ref=e15]:
+      - generic [ref=e16]:
+        - heading "A Tu Marca | Panel de Coach" [level=1] [ref=e17]
+        - paragraph [ref=e18]: Metodología Oficial · Gestión de Atletas y Suite de Entrenamiento (Adultos 35+)
+      - generic [ref=e19]:
+        - link "Vista Atleta (Demo)" [ref=e20] [cursor=pointer]:
+          - /url: dashboard.html?id=runner-demo
+        - button "Cerrar Sesión" [ref=e21] [cursor=pointer]
+    - generic [ref=e22]:
+      - button "👤 1. Crear Usuarios Nuevos" [ref=e23] [cursor=pointer]
+      - button "⚙️ 2. Modificar Planes & Roster" [ref=e24] [cursor=pointer]
+      - button "📊 3. Suite de Planes" [ref=e25] [cursor=pointer]
+      - button "💰 4. Estado de Pagos & Dashboards" [ref=e26] [cursor=pointer]
+    - generic [ref=e28]:
+      - 'heading "Módulo 1: Crear Nuevo Atleta desde Markdown" [level=2] [ref=e29]'
+      - paragraph [ref=e30]: "Pega el MD completo con los datos del corredor y su plan de entrenamiento (ej: 12 semanas). El sistema registrará automáticamente su perfil, programará todas las sesiones y configurará el estatus de pago pendiente."
+      - generic [ref=e31]:
+        - generic [ref=e32]:
+          - generic [ref=e33]: "Contenido Markdown (Perfil y Plan de Entrenamiento):"
+          - 'textbox "# Plan 5K/10K · Nombre Atleta DATOS DEL CORREDOR - Nombre: ... - Edad: ... - Meta: 5K ..." [ref=e34]':
+            - /placeholder: "# Plan 5K/10K · Nombre Atleta\nDATOS DEL CORREDOR\n- Nombre: ...\n- Edad: ...\n- Meta: 5K\n..."
+        - button "Crear Atleta y Sincronizar Plan" [ref=e35] [cursor=pointer]

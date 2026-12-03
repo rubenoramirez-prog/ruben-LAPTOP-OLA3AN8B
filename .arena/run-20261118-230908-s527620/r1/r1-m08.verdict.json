@@ -1,0 +1,17 @@
+{
+  "match": "r1-m08",
+  "scores": {
+    "a005": {"correctness": 10, "completeness": 10, "specificity": 10, "robustness": 10, "clarity": 10, "fatal": false},
+    "a014": {"correctness": 10, "completeness": 10, "specificity": 10, "robustness": 10, "clarity": 10, "fatal": false}
+  },
+  "winner": "a014",
+  "reason": "a014 includes valuable operational trade-offs regarding token consumption and latency that enhance practical decision-making.",
+  "survived": [
+    "omisión de criterios de rúbrica",
+    "falta de detalle en el emparejamiento de brackets"
+  ],
+  "standing": {
+    "a005": [],
+    "a014": []
+  }
+}

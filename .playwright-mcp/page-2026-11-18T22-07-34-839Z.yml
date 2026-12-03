@@ -1,0 +1,87 @@
+- generic [ref=f6e2]:
+  - banner [ref=f6e3]:
+    - generic [ref=f6e4]:
+      - generic [ref=f6e5]:
+        - generic [ref=f6e6]: L3 Enterprise
+        - generic [ref=f6e7]: IBM AIX • Power Systems • RHEL
+      - heading "Centro de Estudio & Preparación L3" [level=1] [ref=f6e8]
+      - paragraph [ref=f6e9]: Ruben Omar Ramírez Gutiérrez (Ingeniero en Computación UNAM) • Preparación Entrevista Infosys (155580BR)
+    - generic [ref=f6e10]:
+      - button "🌙 Tema" [ref=f6e11] [cursor=pointer]:
+        - generic [ref=f6e12]: 🌙
+        - generic [ref=f6e13]: Tema
+      - generic [ref=f6e14]: "Status: Listo para Entrevista"
+  - navigation [ref=f6e15]:
+    - button "1. Portfolio AIX Perfil" [ref=f6e16] [cursor=pointer]:
+      - generic [ref=f6e17]: 1. Portfolio AIX
+      - generic [ref=f6e18]: Perfil
+    - button "2. Guía Técnica L3 Core" [ref=f6e19] [cursor=pointer]:
+      - generic [ref=f6e20]: 2. Guía Técnica L3
+      - generic [ref=f6e21]: Core
+    - button "3. Simulacro 60m Q&A" [ref=f6e22] [cursor=pointer]:
+      - generic [ref=f6e23]: 3. Simulacro 60m
+      - generic [ref=f6e24]: Q&A
+    - button "4. Referencias & Links Docs" [ref=f6e25] [cursor=pointer]:
+      - generic [ref=f6e26]: 4. Referencias & Links
+      - generic [ref=f6e27]: Docs
+  - generic [ref=f6e28]:
+    - 'textbox "Buscar comandos, conceptos (ej: MPIO, VIOS, NIM, clRGinfo, PowerPath)..." [ref=f6e29]'
+    - generic [ref=f6e30]: 🔍
+  - generic [ref=f6e31]:
+    - generic [ref=f6e32]:
+      - generic [ref=f6e33]:
+        - generic [ref=f6e34]: 🏛️
+        - generic [ref=f6e35]:
+          - heading "Resumen Profesional — AIX & Power Systems" [level=2] [ref=f6e36]
+          - paragraph [ref=f6e37]: 5–7 años administrando entornos AIX de misión crítica en el sector financiero mexicano
+      - generic [ref=f6e38]:
+        - generic [ref=f6e39]:
+          - heading "HARDWARE & OS" [level=3] [ref=f6e40]
+          - paragraph [ref=f6e41]: IBM Power5 a Power8 (BladeCenter, rack-mount). AIX 5.3 TL12, 6.1 TL9, 7.1 TL4/5, 7.2. Consola HMC y particionamiento LPAR.
+        - generic [ref=f6e42]:
+          - heading "STORAGE & VIO" [level=3] [ref=f6e43]
+          - paragraph [ref=f6e44]: VIO Server (VIOS) dual, Virtual SCSI, SEA failover, NPIV. SAN FC/FCoE, IBM SVC, DS8000, MPIO y migración PowerPath.
+        - generic [ref=f6e45]:
+          - heading "HA & PERFORMANCE" [level=3] [ref=f6e46]
+          - paragraph [ref=f6e47]: PowerHA SystemMirror (HACMP) Resource Groups, failover policy. Tuning con nmon, topas, vmstat, svmon, filemon, kernel tuning.
+    - generic [ref=f6e48]:
+      - heading "Stack Tecnológico y Equivalencias Modernas" [level=3] [ref=f6e49]
+      - table [ref=f6e50]:
+        - rowgroup [ref=f6e51]:
+          - row [ref=f6e52]:
+            - columnheader "Capa AIX" [ref=f6e53]
+            - columnheader "Tecnologías / Herramientas" [ref=f6e54]
+            - columnheader "Equivalente Moderno (RHEL / Cloud)" [ref=f6e55]
+        - rowgroup [ref=f6e56]:
+          - row [ref=f6e57]:
+            - cell "Virtualización" [ref=f6e58]
+            - cell "HMC, LPARs, DLPAR, Shared Processor Pools" [ref=f6e59]
+            - cell "KVM, VMware ESXi, Podman, Cloud VMs" [ref=f6e60]
+          - row [ref=f6e61]:
+            - cell "I/O Virtual" [ref=f6e62]
+            - cell "VIOS, Virtual SCSI, SEA, NPIV" [ref=f6e63]
+            - cell "SR-IOV, VirtIO, Open vSwitch" [ref=f6e64]
+          - row [ref=f6e65]:
+            - cell "Alta Disponibilidad" [ref=f6e66]
+            - cell "PowerHA SystemMirror (HACMP), Enhanced Concurrent" [ref=f6e67]
+            - cell "Pacemaker, Corosync, Keepalived, HAProxy" [ref=f6e68]
+          - row [ref=f6e69]:
+            - cell "Provisioning" [ref=f6e70]
+            - cell "NIM (Network Install Manager), mksysb" [ref=f6e71]
+            - cell "Red Hat Satellite, Ansible + Kickstart" [ref=f6e72]
+          - row [ref=f6e73]:
+            - cell "Performance" [ref=f6e74]
+            - cell "nmon, topas, vmstat, svmon, filemon" [ref=f6e75]
+            - cell "Prometheus, Grafana, node_exporter, sar" [ref=f6e76]
+    - generic [ref=f6e77]:
+      - heading "Cheat Sheet — Comandos Esenciales AIX" [level=3] [ref=f6e78]
+      - generic [ref=f6e79]:
+        - generic [ref=f6e80]:
+          - generic [ref=f6e81]: SISTEMA & DIAGNÓSTICO
+          - code [ref=f6e83]: "oslevel -s # Nivel exacto (TL + SP) lsconf / prtconf # Info de hardware errpt -a | head -50 # Errores del sistema snap -gc # Generar snap para IBM"
+        - generic [ref=f6e84]:
+          - generic [ref=f6e85]: STORAGE & MPIO
+          - code [ref=f6e87]: "lspv # Physical volumes lsvg -l rootvg # Logical volumes lspath -l hdisk0 # Paths SAN (MPIO) chpath -l hdisk0 -p fscsi0 -s disable # Test failover path"
+  - contentinfo [ref=f6e88]:
+    - paragraph [ref=f6e89]: Ruben Omar Ramírez Gutiérrez • Ingeniero en Computación (UNAM)
+    - paragraph [ref=f6e90]: Preparación Entrevista L3 AIX/Linux • Infosys (155580BR)

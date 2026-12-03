@@ -1,0 +1,20 @@
+{
+  "match": "r2-m02",
+  "scores": {
+    "a003": {"correctness": 10, "completeness": 10, "specificity": 10, "robustness": 10, "clarity": 10, "fatal": false},
+    "a013": {"correctness": 8, "completeness": 9, "specificity": 8, "robustness": 8, "clarity": 9, "fatal": false}
+  },
+  "winner": "a003",
+  "reason": "a003 successfully fixed all attacks with precision, providing accurate invocation mechanics and round-by-round bracket judging flow.",
+  "survived": [
+    "invocation behavior without arguments",
+    "tournament judging bracket flow",
+    "agent count defaults"
+  ],
+  "standing": {
+    "a003": [],
+    "a013": [
+      "vague explanation of invocation without arguments"
+    ]
+  }
+}

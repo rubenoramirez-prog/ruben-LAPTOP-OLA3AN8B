@@ -1,0 +1,89 @@
+- generic [ref=f2e2]:
+  - generic [ref=f2e3]:
+    - link "Volver al Dashboard" [ref=f2e5] [cursor=pointer]:
+      - /url: /dashboard.html
+    - generic [ref=f2e6]: A TU MARCA
+    - generic [ref=f2e7]: Herramientas de Coaching Profesional
+    - paragraph [ref=f2e8]: Suite completa de herramientas para corredores 35+. Basadas en periodizaciÃ³n, diagnÃ³stico fisiolÃ³gico y seguimiento de progreso con mÃ©tricas cientÃficas.
+  - generic [ref=f2e9]:
+    - 'link "ðŸƒ Test de Cooper VO2max DiagnÃ³stico AerÃ³bico Calcula tu capacidad aerÃ³bica con el test de 12 minutos. ObtÃ©n tu VO2max estimado, categorÃa de fitness ajustada por edad/gÃ©nero, y zonas de entrenamiento personalizadas. VO2max Calculator Age/Gender Categories Training Zones Test History" [ref=f2e10] [cursor=pointer]':
+      - /url: cooper-vo2max.html
+      - generic [ref=f2e11]:
+        - generic [ref=f2e12]: "ðŸ\x8fƒ"
+        - generic [ref=f2e13]:
+          - heading "Test de Cooper VO2max" [level=2] [ref=f2e14]
+          - generic [ref=f2e15]: DiagnÃ³stico AerÃ³bico
+      - paragraph [ref=f2e16]: Calcula tu capacidad aerÃ³bica con el test de 12 minutos. ObtÃ©n tu VO2max estimado, categorÃa de fitness ajustada por edad/gÃ©nero, y zonas de entrenamiento personalizadas.
+      - generic [ref=f2e17]:
+        - generic [ref=f2e18]: VO2max Calculator
+        - generic [ref=f2e19]: Age/Gender Categories
+        - generic [ref=f2e20]: Training Zones
+        - generic [ref=f2e21]: Test History
+    - link "ðŸ“… Generador de Plan Semanal PeriodizaciÃ³n Genera planes de entrenamiento semanales basados en periodizaciÃ³n (Base, Fuerza, Velocidad, Taper). Adaptado a tus dÃas disponibles, nivel y objetivos de kilometraje. 4 Fases 3 Niveles RPE Control Export JSON" [ref=f2e22] [cursor=pointer]:
+      - /url: plan-semanal.html
+      - generic [ref=f2e23]:
+        - generic [ref=f2e24]: ðŸ“…
+        - generic [ref=f2e25]:
+          - heading "Generador de Plan Semanal" [level=2] [ref=f2e26]
+          - generic [ref=f2e27]: PeriodizaciÃ³n
+      - paragraph [ref=f2e28]: Genera planes de entrenamiento semanales basados en periodizaciÃ³n (Base, Fuerza, Velocidad, Taper). Adaptado a tus dÃas disponibles, nivel y objetivos de kilometraje.
+      - generic [ref=f2e29]:
+        - generic [ref=f2e30]: 4 Fases
+        - generic [ref=f2e31]: 3 Niveles
+        - generic [ref=f2e32]: RPE Control
+        - generic [ref=f2e33]: Export JSON
+    - link "ðŸ“Š BitÃ¡cora de Entrenamiento Seguimiento y AnÃ¡lisis Registra y analiza tu progreso con grÃ¡ficos visuales. EstadÃsticas semanales, volumen acumulado, mÃ©tricas de esfuerzo (RPE/FC), y exportaciÃ³n completa de datos. Chart.js Graphs Weekly Stats RPE Tracking Import/Export" [ref=f2e34] [cursor=pointer]:
+      - /url: bitacora.html
+      - generic [ref=f2e35]:
+        - generic [ref=f2e36]: ðŸ“Š
+        - generic [ref=f2e37]:
+          - heading "BitÃ¡cora de Entrenamiento" [level=2] [ref=f2e38]
+          - generic [ref=f2e39]: Seguimiento y AnÃ¡lisis
+      - paragraph [ref=f2e40]: Registra y analiza tu progreso con grÃ¡ficos visuales. EstadÃsticas semanales, volumen acumulado, mÃ©tricas de esfuerzo (RPE/FC), y exportaciÃ³n completa de datos.
+      - generic [ref=f2e41]:
+        - generic [ref=f2e42]: Chart.js Graphs
+        - generic [ref=f2e43]: Weekly Stats
+        - generic [ref=f2e44]: RPE Tracking
+        - generic [ref=f2e45]: Import/Export
+    - 'link "â±ï¸ Calculadora Ritmos por Edad Objetivos Realistas Calcula ritmos de carrera ajustados por edad usando age grading (WMA). PredicciÃ³n de tiempos para 5K, 10K y 21K con zonas de entrenamiento y frecuencia cardÃaca personalizadas. Age Grading Race Prediction HR Zones Training Paces" [ref=f2e46] [cursor=pointer]':
+      - /url: ritmos-edad.html
+      - generic [ref=f2e47]:
+        - generic [ref=f2e48]: "â\x8f±ï¸\x8f"
+        - generic [ref=f2e49]:
+          - heading "Calculadora Ritmos por Edad" [level=2] [ref=f2e50]
+          - generic [ref=f2e51]: Objetivos Realistas
+      - paragraph [ref=f2e52]: Calcula ritmos de carrera ajustados por edad usando age grading (WMA). PredicciÃ³n de tiempos para 5K, 10K y 21K con zonas de entrenamiento y frecuencia cardÃaca personalizadas.
+      - generic [ref=f2e53]:
+        - generic [ref=f2e54]: Age Grading
+        - generic [ref=f2e55]: Race Prediction
+        - generic [ref=f2e56]: HR Zones
+        - generic [ref=f2e57]: Training Paces
+  - generic [ref=f2e58]:
+    - heading "MetodologÃa A Tu Marca" [level=2] [ref=f2e59]
+    - generic [ref=f2e60]:
+      - generic [ref=f2e61]:
+        - paragraph [ref=f2e62]:
+          - strong [ref=f2e63]: A Tu Marca
+          - text: es una metodologÃa de coaching especializada en corredores adultos 35+ que comienzan desde cero o regresan al running tras aÃ±os de inactividad.
+        - paragraph [ref=f2e64]:
+          - text: Nuestra aproximaciÃ³n combina
+          - strong [ref=f2e65]: periodizaciÃ³n estructurada
+          - text: (Base â†’ Fuerza â†’ Velocidad â†’ Taper),
+          - strong [ref=f2e66]: diagnÃ³stico fisiolÃ³gico
+          - text: (Test de Cooper, VO2max, zonas de FC), y
+          - strong [ref=f2e67]: control de carga
+          - text: mediante RPE (Rate of Perceived Exertion) para prevenir lesiones y maximizar adaptaciones sostenibles.
+        - paragraph [ref=f2e68]: Estas herramientas digitales son el complemento prÃ¡ctico del coaching personalizado, diseÃ±adas para autonomÃa del corredor con seguimiento profesional.
+      - generic [ref=f2e69]:
+        - generic [ref=f2e70]: Pilares del Sistema
+        - list [ref=f2e71]:
+          - listitem [ref=f2e72]: â†’ PeriodizaciÃ³n en 4 fases
+          - listitem [ref=f2e73]: â†’ DiagnÃ³stico VO2max (Cooper)
+          - listitem [ref=f2e74]: â†’ Control de carga (RPE)
+          - listitem [ref=f2e75]: â†’ Age grading realista
+          - listitem [ref=f2e76]: â†’ PrevenciÃ³n de lesiones
+          - listitem [ref=f2e77]: â†’ Seguimiento basado en datos
+  - contentinfo [ref=f2e78]:
+    - generic [ref=f2e79]: Coach Ruben RamÃrez
+    - generic [ref=f2e80]: Ingeniero en ComputaciÃ³n (UNAM) â€¢ Coach Certificado de Running
+    - generic [ref=f2e81]: "Especialidad: Corredores 35+ â€¢ MetodologÃa: A Tu Marca â€¢ Enfoque: PrevenciÃ³n y ProgresiÃ³n Sostenible"
