@@ -499,8 +499,24 @@ def get_member_analytics(member_id: str):
     ]
 
     current_vo2 = vo2_history[-1]["vo2max"]
-    pred_5k = f"{(25 - (current_vo2 - 35) * 0.4):.1f} mins"
-    pred_10k = f"{(53 - (current_vo2 - 35) * 0.8):.1f} mins"
+
+    # Calculate 5K time in minutes and seconds
+    total_mins_5k = 25 - (current_vo2 - 35) * 0.4
+    mins_5k = int(total_mins_5k)
+    secs_5k = int(round((total_mins_5k - mins_5k) * 60))
+    if secs_5k == 60:
+        mins_5k += 1
+        secs_5k = 0
+    pred_5k = f"{mins_5k}:{secs_5k:02d} min"
+
+    # Calculate 10K time in minutes and seconds
+    total_mins_10k = 53 - (current_vo2 - 35) * 0.8
+    mins_10k = int(total_mins_10k)
+    secs_10k = int(round((total_mins_10k - mins_10k) * 60))
+    if secs_10k == 60:
+        mins_10k += 1
+        secs_10k = 0
+    pred_10k = f"{mins_10k}:{secs_10k:02d} min"
 
     return {
         "member_id": member_id,
