@@ -1,0 +1,199 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - heading "Runners Sin Edad" [level=1] [ref=e5]
+      - paragraph [ref=e6]: Metodología A Tu Marca · Plan Personalizado
+    - generic [ref=e7]:
+      - generic [ref=e8]: jueves, 3 de diciembre de 2026
+      - generic [ref=e9]: "Atleta: Luis Arturo Gutiérrez"
+  - generic [ref=e10]:
+    - generic [ref=e11]:
+      - heading "🏃 Periodización y Calendario" [level=2] [ref=e12]:
+        - generic [ref=e13]: 🏃
+        - text: Periodización y Calendario
+      - generic [ref=e14]: "Ciclo Mensual Pagado (15-14): 15 nov 2026 → 14 dic 2026"
+    - generic [ref=e15]:
+      - generic [ref=e16]: Base (Sem 1-3)
+      - generic [ref=e17]: Fuerza (Sem 4-6)
+      - generic [ref=e18]: Velocidad (Sem 7-9)
+      - generic [ref=e19]: Taper (Sem 10-12)
+    - paragraph [ref=e22]: "Fase 1: Construcción de Base Aeróbica (Semanas 1 a 3)."
+  - generic [ref=e23]:
+    - generic [ref=e25]:
+      - heading "Entrenamiento de Hoy Hoy" [level=3] [ref=e26]:
+        - generic [ref=e27]: Entrenamiento de Hoy
+        - generic [ref=e28]: Hoy
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - paragraph [ref=e31]: "Fartlek suave: 8 min calentamiento + 6 x (2 min ritmo ~4:35/km / 2 min trote suave) + 5 min enfriamiento"
+          - generic [ref=e32]:
+            - generic [ref=e33]: "RPE Objetivo: 7"
+            - generic [ref=e34]: Completado
+        - generic [ref=e35]:
+          - generic [ref=e36]:
+            - checkbox "✅ Entrenamiento realizado" [checked] [ref=e37] [cursor=pointer]
+            - generic [ref=e38] [cursor=pointer]: ✅ Entrenamiento realizado
+          - generic [ref=e39]:
+            - spinbutton "RPE Real (1-10)" [ref=e40]
+            - textbox "Notas breves (opcional)" [ref=e41]
+            - button "Registrar Sesión" [ref=e42] [cursor=pointer]
+    - generic [ref=e44]:
+      - heading "Métricas y Avances" [level=3] [ref=e45]
+      - paragraph [ref=e47]: No hay métricas registradas aún.
+      - paragraph [ref=e49]: Progreso de Sesiones (Semanas 1 a 14)
+  - generic [ref=e52]:
+    - generic [ref=e53]:
+      - generic [ref=e54]:
+        - heading "Analítica Fisiológica & Asistente IA" [level=2] [ref=e55]
+        - paragraph [ref=e56]: Monitoreo de VO2max, estado de fatiga y recomendaciones automáticas de entrenamiento
+      - button "🤖 Generar Feedback Semanal IA" [ref=e57] [cursor=pointer]
+    - generic [ref=e58]:
+      - heading "Evolución de VO2max & Prueba de Cooper" [level=3] [ref=e60]
+      - generic [ref=e63]:
+        - heading "Estado de Carga y Fatiga" [level=3] [ref=e64]
+        - generic [ref=e65]: Cargando estado de fatiga...
+        - heading "Predicciones de Carrera (IA)" [level=3] [ref=e66]
+        - generic [ref=e67]:
+          - generic [ref=e68]:
+            - generic [ref=e69]: Pronóstico 5K
+            - text: "--:--"
+          - generic [ref=e70]:
+            - generic [ref=e71]: Pronóstico 10K
+            - text: "--:--"
+  - generic [ref=e72]:
+    - generic [ref=e74]:
+      - heading "Calendario Semanal en Curso" [level=2] [ref=e75]
+      - paragraph [ref=e76]: Sesiones programadas de lunes a domingo para la semana actual de entrenamiento (Metodología A Tu Marca)
+    - generic [ref=e78]:
+      - generic [ref=e79]:
+        - generic [ref=e80]:
+          - heading "Semana 1 en Curso — Sesiones de Lunes a Domingo" [level=4] [ref=e81]
+          - paragraph [ref=e82]: Del 30 nov al 6 dic (Metodología A Tu Marca)
+        - generic [ref=e83]: Semana 1 / 14
+      - table [ref=e85]:
+        - rowgroup [ref=e86]:
+          - row [ref=e87]:
+            - columnheader "Día / Fecha" [ref=e88]
+            - columnheader "Sesión / Detalle" [ref=e89]
+            - columnheader "Objetivo RPE" [ref=e90]
+            - columnheader "Estado" [ref=e91]
+        - rowgroup [ref=e92]:
+          - row [ref=e93]:
+            - cell "Lunes 30/11" [ref=e94]
+            - 'cell "Descanso: Descanso total (sin carrera ni carga pesada)" [ref=e95]'
+            - cell "1" [ref=e96]
+            - 'cell "Realizado (RPE: 5)" [ref=e97]':
+              - generic [ref=e98] [cursor=pointer]:
+                - 'checkbox "Realizado (RPE: 5)" [checked] [ref=e99]'
+                - generic [ref=e100]: "Realizado (RPE: 5)"
+          - row [ref=e101]:
+            - cell "Martes 1/12" [ref=e102]
+            - 'cell "Pista (velocidad) + Fuerza: 8 min calentamiento + 6 x 400m a ritmo ~4:25-4:30/km (rec. 90 seg trote/caminata) + 5 min enfriamiento + Fuerza de tren inferior y core (25 min)" [ref=e103]'
+            - cell "8" [ref=e104]
+            - 'cell "Realizado (RPE: 5)" [ref=e105]':
+              - generic [ref=e106] [cursor=pointer]:
+                - 'checkbox "Realizado (RPE: 5)" [checked] [ref=e107]'
+                - generic [ref=e108]: "Realizado (RPE: 5)"
+          - row [ref=e109]:
+            - cell "Miércoles 2/12" [ref=e110]
+            - 'cell "Squash + Movilidad: Sesión de squash (45-60 min) a ritmo controlado + 10 min movilidad de cadera y tobillos" [ref=e111]'
+            - cell "6" [ref=e112]
+            - 'cell "Realizado (RPE: 5)" [ref=e113]':
+              - generic [ref=e114] [cursor=pointer]:
+                - 'checkbox "Realizado (RPE: 5)" [checked] [ref=e115]'
+                - generic [ref=e116]: "Realizado (RPE: 5)"
+          - row [ref=e117]:
+            - cell "Jueves 3/12" [ref=e118]
+            - 'cell "Fartlek suave: 8 min calentamiento + 6 x (2 min ritmo ~4:35/km / 2 min trote suave) + 5 min enfriamiento" [ref=e119]'
+            - cell "7" [ref=e120]
+            - 'cell "Realizado (RPE: 5)" [ref=e121]':
+              - generic [ref=e122] [cursor=pointer]:
+                - 'checkbox "Realizado (RPE: 5)" [checked] [ref=e123]'
+                - generic [ref=e124]: "Realizado (RPE: 5)"
+          - row [ref=e125]:
+            - cell "Viernes 4/12" [ref=e126]
+            - 'cell "Trote suave + Fuerza/Plio: 8 min calentamiento + 25 min trote suave + 5 min enfriamiento + Fuerza preventiva y pliometría ligera (20 min)" [ref=e127]'
+            - cell "5" [ref=e128]
+            - 'cell "Realizado (RPE: 5)" [ref=e129]':
+              - generic [ref=e130] [cursor=pointer]:
+                - 'checkbox "Realizado (RPE: 5)" [checked] [ref=e131]'
+                - generic [ref=e132]: "Realizado (RPE: 5)"
+          - row [ref=e133]:
+            - cell "Sábado 5/12" [ref=e134]
+            - 'cell "Tirada larga: 8 min calentamiento + 10 km a ritmo aeróbico cómodo (~5:25-5:40/km) + 5 min enfriamiento" [ref=e135]'
+            - cell "5" [ref=e136]
+            - 'cell "Realizado (RPE: 5)" [ref=e137]':
+              - generic [ref=e138] [cursor=pointer]:
+                - 'checkbox "Realizado (RPE: 5)" [checked] [ref=e139]'
+                - generic [ref=e140]: "Realizado (RPE: 5)"
+          - row [ref=e141]:
+            - cell "Domingo 6/12" [ref=e142]
+            - 'cell "Squash recreativo: Partido o sesión de squash (45 min) a intensidad moderada" [ref=e143]'
+            - cell "6" [ref=e144]
+            - 'cell "Realizado (RPE: 5)" [ref=e145]':
+              - generic [ref=e146] [cursor=pointer]:
+                - 'checkbox "Realizado (RPE: 5)" [checked] [ref=e147]'
+                - generic [ref=e148]: "Realizado (RPE: 5)"
+  - generic [ref=e149]:
+    - heading "Guía Metodológica · Los 8 Puntos Clave" [level=2] [ref=e150]
+    - paragraph [ref=e151]: Fundamentos del plan oficial de 12 semanas (Metodología A Tu Marca)
+    - generic [ref=e152]:
+      - generic [ref=e153]:
+        - strong [ref=e154]: 1. Tu Punto de Partida
+        - paragraph [ref=e155]:
+          - text: Eres un corredor con sólida base aeróbica y competitiva, respaldada por tu marca reciente de
+          - strong [ref=e156]: 23:14 en 5K
+          - text: (~4:38 min/km), experiencia previa en fondo y práctica habitual de squash. *Supuestos:* Se estructuran primero 2 semanas de mantenimiento para asimilar tu marca reciente y estabilizar cargas, seguidas de 12 semanas divididas en 3 bloques de 4 semanas para llevar tu ritmo hacia la zona Sub-22 (4:23 min/km), protegiendo la recuperación de tus piernas ante los partidos de squash y el impacto de 83 kg.
+      - generic [ref=e157]:
+        - strong [ref=e158]: 2. Cómo Vas a Entrenar
+        - paragraph [ref=e159]:
+          - text: Combinaremos ritmos de referencia en pista y rodajes con la escala de esfuerzo (1 a 10) y la "prueba del habla". Los rodajes suaves y recuperaciones se ubican en esfuerzo
+          - strong [ref=e160]: 4 a 5
+          - text: (conversación cómoda); los trabajos de umbral, cuestas, fartlek o piramidales en
+          - strong [ref=e161]: 7 a 8
+          - text: ; y las series rápidas de pista en
+          - strong [ref=e162]: 8 a 9
+          - text: . Tu marca de 23:14 en 5K es una referencia para calibrar progresos sin forzar molestias articulares.
+      - generic [ref=e163]:
+        - strong [ref=e164]: 3. Calendario Semanal
+        - paragraph [ref=e165]:
+          - emphasis [ref=e166]: Plan mostrado en la sección anterior
+    - generic [ref=e168]:
+      - strong [ref=e169]: 4. Fuerza y movilidad
+      - generic [ref=e170]:
+        - paragraph [ref=e171]: Realiza estas rutinas al terminar tus sesiones de martes y viernes (ajustando cargas según tus partidos de squash; descansa 60 segundos entre series).
+        - generic [ref=e172]:
+          - generic [ref=e173]: "Rutina 1: Fuerza de tren inferior y pliometría (Martes / Viernes)"
+          - list [ref=e174]:
+            - listitem [ref=e175]: "Sentadilla (barra o mancuernas / peso corporal): 3-4 series de 8-12 repeticiones con control técnico."
+            - listitem [ref=e176]: "Peso muerto rumano o desplantes hacia atrás: 3 series de 8-10 repeticiones por pierna."
+            - listitem [ref=e177]: "Saltos al cajón bajos o multisaltos controlados (pliometría): 3 series de 6-8 repeticiones (aterrizaje suave, sin dolor)."
+            - listitem [ref=e178]: "Elevación de talones (pantorrillas): 3 series de 15 repeticiones (subida firme, bajada controlada)."
+          - generic [ref=e179]:
+            - generic [ref=e180]: "Rutina 2: Core, estabilidad y movilidad (Martes / Viernes)"
+            - list [ref=e181]:
+              - listitem [ref=e182]: "Plancha frontal o lateral: 3 series de 30-45 segundos por posición."
+              - listitem [ref=e183]: "Puente de glúteo o elevación de cadera: 3 series de 12-15 repeticiones (pausa de 2 segundos arriba)."
+              - listitem [ref=e184]: "Bird-Dog o Pallof press / anti-rotación: 3 series de 8-10 repeticiones por lado."
+              - listitem [ref=e185]: "Movilidad de cadera, tobillo y columna torácica: 5 minutos de círculos articulares y estiramientos suaves."
+        - generic [ref=e186]:
+          - strong [ref=e187]: 5. Hidratación, sueño y alimentación general
+          - list [ref=e189]:
+            - listitem [ref=e190]: Mantén una hidratación constante con agua natural a lo largo del día, reforzando en días de pista, tirada larga y squash.
+            - listitem [ref=e191]: Procura dormir entre 7 y 9 horas por noche para favorecer la recuperación muscular y neuromuscular.
+            - listitem [ref=e192]: Consume una comida o colación ligera rica en carbohidratos de fácil digestión entre 60 y 90 minutos antes de las sesiones de pista o tiradas largas.
+            - listitem [ref=e193]: Evita comidas pesadas, muy grasosas o abundantes justo antes de correr o jugar squash.
+            - listitem [ref=e194]: Incluye fuentes de proteína, vegetales, frutas y cereales en tus comidas principales para apoyar la reparación y energía diaria.
+            - listitem [ref=e195]: Respeta los lunes de descanso y las semanas de descarga para asimilar el entrenamiento.
+        - generic [ref=e196]:
+          - strong [ref=e197]: "6. Señales de alto: cuándo parar y consultar"
+          - paragraph [ref=e199]: Detén de inmediato la sesión y acude a valoración médica si presentas dolor agudo o punzante en articulaciones o músculos, mareos o sensación de desmayo, dolor u opresión en el pecho, falta de aire anormal que no cede al bajar el ritmo, o molestias que persistan o empeoren por más de 48 horas.
+        - generic [ref=e200]:
+          - strong [ref=e201]: 7. Día de carrera o prueba final
+          - paragraph [ref=e203]: Realiza tu calentamiento completo de 8 a 10 minutos con trote suave, movilidad y un par de rectas progresivas antes de iniciar la prueba de 5K. Sal de forma controlada durante el primer kilómetro (~4:25-4:30/km) para no gastar energía de golpe, estabiliza el paso alrededor de 4:23/km entre los kilómetros 2 y 4, y cierra según sensaciones en el último kilómetro. Evita estrenar calzado el día de la prueba y no improvises comidas pesadas previas.
+        - generic [ref=e204]:
+          - strong [ref=e205]: 8. Tu siguiente paso
+          - generic [ref=e206]:
+            - paragraph [ref=e207]: Al concluir las 14 semanas y realizar tu prueba de 5K, tómate unos días de descanso activo o caminatas ligeras para recuperar piernas y mente. Con base en tus sensaciones y tiempo obtenido, evaluaremos si continuamos puliendo velocidad en 5K o si planteamos un nuevo bloque de distancia.
+            - paragraph [ref=e208]: "---"
+            - paragraph [ref=e209]: "Nota final: \"Este plan es una guía general de entrenamiento y no sustituye la valoración de un profesional de la salud. Detente ante cualquier síntoma preocupante.\""

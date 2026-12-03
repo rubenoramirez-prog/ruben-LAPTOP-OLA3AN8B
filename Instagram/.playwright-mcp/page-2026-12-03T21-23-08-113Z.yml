@@ -1,0 +1,93 @@
+- generic [ref=f2e2]:
+  - banner [ref=f2e3]:
+    - generic [ref=f2e4]:
+      - heading "Runners Sin Edad" [level=1] [ref=f2e5]
+      - paragraph [ref=f2e6]: Metodología A Tu Marca · Plan Personalizado
+    - generic [ref=f2e7]:
+      - generic [ref=f2e8]: jueves, 3 de diciembre de 2026
+      - generic [ref=f2e9]: "Atleta: Atleta Test Playwright"
+  - generic [ref=f2e10]:
+    - generic [ref=f2e11]:
+      - heading "🏃 Periodización y Calendario" [level=2] [ref=f2e12]:
+        - generic [ref=f2e13]: 🏃
+        - text: Periodización y Calendario
+      - generic [ref=f2e14]: "Ciclo Mensual Pagado (15-14): 15 nov 2026 → 14 dic 2026"
+    - generic [ref=f2e15]:
+      - generic [ref=f2e16]: Base (Sem 1-3)
+      - generic [ref=f2e17]: Fuerza (Sem 4-6)
+      - generic [ref=f2e18]: Velocidad (Sem 7-9)
+      - generic [ref=f2e19]: Taper (Sem 10-12)
+    - paragraph [ref=f2e22]: "Fase 1: Construcción de Base Aeróbica (Semanas 1 a 3)."
+  - generic [ref=f2e23]:
+    - generic [ref=f2e25]:
+      - heading "Entrenamiento de Hoy Hoy" [level=3] [ref=f2e26]:
+        - generic [ref=f2e27]: Entrenamiento de Hoy
+        - generic [ref=f2e28]: Hoy
+      - generic [ref=f2e30]:
+        - paragraph [ref=f2e31]: Hoy no hay sesión programada (o es día de descanso). Consulta tu calendario semanal abajo.
+        - generic [ref=f2e32]:
+          - generic [ref=f2e33]: "RPE Objetivo: --"
+          - generic [ref=f2e34]: Descanso / Sin sesión hoy
+    - generic [ref=f2e36]:
+      - heading "Métricas y Avances" [level=3] [ref=f2e37]
+      - paragraph [ref=f2e39]: No hay métricas registradas aún.
+      - paragraph [ref=f2e41]: Progreso de Sesiones (Semanas 1 a 1)
+  - generic [ref=f2e44]:
+    - generic [ref=f2e45]:
+      - generic [ref=f2e46]:
+        - heading "Analítica Fisiológica & Asistente IA" [level=2] [ref=f2e47]
+        - paragraph [ref=f2e48]: Monitoreo de VO2max, estado de fatiga y recomendaciones automáticas de entrenamiento
+      - button "🤖 Generar Feedback Semanal IA" [ref=f2e49] [cursor=pointer]
+    - generic [ref=f2e50]:
+      - heading "Evolución de VO2max & Prueba de Cooper" [level=3] [ref=f2e52]
+      - generic [ref=f2e55]:
+        - heading "Estado de Carga y Fatiga" [level=3] [ref=f2e56]
+        - generic [ref=f2e57]: Cargando estado de fatiga...
+        - heading "Predicciones de Carrera (IA)" [level=3] [ref=f2e58]
+        - generic [ref=f2e59]:
+          - generic [ref=f2e60]:
+            - generic [ref=f2e61]: Pronóstico 5K
+            - text: "--:--"
+          - generic [ref=f2e62]:
+            - generic [ref=f2e63]: Pronóstico 10K
+            - text: "--:--"
+  - generic [ref=f2e64]:
+    - generic [ref=f2e66]:
+      - heading "Calendario Semanal en Curso" [level=2] [ref=f2e67]
+      - paragraph [ref=f2e68]: Sesiones programadas de lunes a domingo para la semana actual de entrenamiento (Metodología A Tu Marca)
+    - generic [ref=f2e70]:
+      - generic [ref=f2e71]:
+        - generic [ref=f2e72]:
+          - heading "Semana 1 en Curso — Sesiones de Lunes a Domingo" [level=4] [ref=f2e73]
+          - paragraph [ref=f2e74]: Del 30 nov al 6 dic (Metodología A Tu Marca)
+        - generic [ref=f2e75]: Semana 1 / 1
+      - table [ref=f2e77]:
+        - rowgroup [ref=f2e78]:
+          - row [ref=f2e79]:
+            - columnheader "Día / Fecha" [ref=f2e80]
+            - columnheader "Sesión / Detalle" [ref=f2e81]
+            - columnheader "Objetivo RPE" [ref=f2e82]
+            - columnheader "Estado" [ref=f2e83]
+        - rowgroup [ref=f2e84]:
+          - row [ref=f2e85]:
+            - cell "Lunes 30/11" [ref=f2e86]
+            - 'cell "Trote suave: 30 min trote suave" [ref=f2e87]'
+            - cell "5" [ref=f2e88]
+            - cell "Pendiente" [ref=f2e89]:
+              - generic [ref=f2e90] [cursor=pointer]:
+                - checkbox "Pendiente" [ref=f2e91]
+                - generic [ref=f2e92]: Pendiente
+  - generic [ref=f2e93]:
+    - heading "Guía Metodológica · Los 8 Puntos Clave" [level=2] [ref=f2e94]
+    - paragraph [ref=f2e95]: Fundamentos del plan oficial de 12 semanas (Metodología A Tu Marca)
+    - generic [ref=f2e96]:
+      - generic [ref=f2e97]:
+        - strong [ref=f2e98]: 1. Tu Punto de Partida
+        - paragraph [ref=f2e99]: Nivel 1, construyendo base aeróbica.
+      - generic [ref=f2e100]:
+        - strong [ref=f2e101]: 2. Cómo Vas a Entrenar
+        - paragraph [ref=f2e102]: RPE 1-10, prueba del habla.
+      - generic [ref=f2e103]:
+        - strong [ref=f2e104]: 3. Calendario Semanal
+        - paragraph [ref=f2e105]:
+          - emphasis [ref=f2e106]: Plan mostrado en la sección anterior

@@ -1,0 +1,138 @@
+- generic [ref=f2e2]:
+  - banner [ref=f2e3]:
+    - generic [ref=f2e4]:
+      - heading "Runners Sin Edad" [level=1] [ref=f2e5]
+      - paragraph [ref=f2e6]: Metodología A Tu Marca · Plan Personalizado
+    - generic [ref=f2e7]:
+      - generic [ref=f2e8]: jueves, 3 de diciembre de 2026
+      - generic [ref=f2e9]: "Atleta: Renata Ramirez"
+  - generic [ref=f2e10]:
+    - generic [ref=f2e11]:
+      - heading "🏃 Periodización y Calendario" [level=2] [ref=f2e12]:
+        - generic [ref=f2e13]: 🏃
+        - text: Periodización y Calendario
+      - generic [ref=f2e14]: "Ciclo Mensual Pagado (15-14): 15 nov 2026 → 14 dic 2026"
+    - generic [ref=f2e15]:
+      - generic [ref=f2e16]: Base (Sem 1-3)
+      - generic [ref=f2e17]: Fuerza (Sem 4-6)
+      - generic [ref=f2e18]: Velocidad (Sem 7-9)
+      - generic [ref=f2e19]: Taper (Sem 10-12)
+    - paragraph [ref=f2e22]: "Fase 1: Construcción de Base Aeróbica (Semanas 1 a 3)."
+  - generic [ref=f2e23]:
+    - generic [ref=f2e25]:
+      - heading "Entrenamiento de Hoy Hoy" [level=3] [ref=f2e26]:
+        - generic [ref=f2e27]: Entrenamiento de Hoy
+        - generic [ref=f2e28]: Hoy
+      - generic [ref=f2e30]:
+        - paragraph [ref=f2e31]: Hoy no hay sesión programada (o es día de descanso). Consulta tu calendario semanal abajo.
+        - generic [ref=f2e32]:
+          - generic [ref=f2e33]: "RPE Objetivo: --"
+          - generic [ref=f2e34]: Descanso / Sin sesión hoy
+    - generic [ref=f2e36]:
+      - heading "Métricas y Avances" [level=3] [ref=f2e37]
+      - generic [ref=f2e39]:
+        - generic [ref=f2e40]: VO2max
+        - generic [ref=f2e41]: 42.4 ml/kg/min
+      - paragraph [ref=f2e43]: Progreso de Sesiones (Semanas 1 a 12)
+  - generic [ref=f2e46]:
+    - generic [ref=f2e47]:
+      - generic [ref=f2e48]:
+        - heading "Analítica Fisiológica & Asistente IA" [level=2] [ref=f2e49]
+        - paragraph [ref=f2e50]: Monitoreo de VO2max, estado de fatiga y recomendaciones automáticas de entrenamiento
+      - button "🤖 Generar Feedback Semanal IA" [ref=f2e51] [cursor=pointer]
+    - generic [ref=f2e52]:
+      - heading "Evolución de VO2max & Prueba de Cooper" [level=3] [ref=f2e54]
+      - generic [ref=f2e57]:
+        - heading "Estado de Carga y Fatiga" [level=3] [ref=f2e58]
+        - generic [ref=f2e59]: Cargando estado de fatiga...
+        - heading "Predicciones de Carrera (IA)" [level=3] [ref=f2e60]
+        - generic [ref=f2e61]:
+          - generic [ref=f2e62]:
+            - generic [ref=f2e63]: Pronóstico 5K
+            - text: "--:--"
+          - generic [ref=f2e64]:
+            - generic [ref=f2e65]: Pronóstico 10K
+            - text: "--:--"
+  - generic [ref=f2e66]:
+    - generic [ref=f2e68]:
+      - heading "Calendario Semanal en Curso" [level=2] [ref=f2e69]
+      - paragraph [ref=f2e70]: Sesiones programadas de lunes a domingo para la semana actual de entrenamiento (Metodología A Tu Marca)
+    - generic [ref=f2e72]:
+      - generic [ref=f2e73]:
+        - generic [ref=f2e74]:
+          - heading "Semana 3 en Curso — Sesiones de Lunes a Domingo" [level=4] [ref=f2e75]
+          - paragraph [ref=f2e76]: Del 30 nov al 6 dic (Metodología A Tu Marca)
+        - generic [ref=f2e77]: Semana 3 / 12
+      - paragraph [ref=f2e78]: No hay entrenamientos registrados para la Semana 3.
+  - generic [ref=f2e79]:
+    - heading "Guía Metodológica · Los 8 Puntos Clave" [level=2] [ref=f2e80]
+    - paragraph [ref=f2e81]: Fundamentos del plan oficial de 12 semanas (Metodología A Tu Marca)
+    - generic [ref=f2e82]:
+      - generic [ref=f2e83]:
+        - strong [ref=f2e84]: 1. Tu Punto de Partida
+        - paragraph [ref=f2e85]: Sin información
+      - generic [ref=f2e86]:
+        - strong [ref=f2e87]: 2. Cómo Vas a Entrenar
+        - paragraph [ref=f2e88]: Sin información
+      - generic [ref=f2e89]:
+        - strong [ref=f2e90]: 3. Calendario Semanal
+        - paragraph [ref=f2e91]:
+          - emphasis [ref=f2e92]: Plan mostrado en la sección anterior
+    - generic [ref=f2e94]:
+      - strong [ref=f2e95]: 4. Fuerza y movilidad
+      - generic [ref=f2e96]:
+        - paragraph [ref=f2e97]: Realiza estas rutinas en casa con tu propio peso corporal al terminar tus sesiones de lunes y miércoles (descansa 45-60 segundos entre series).
+        - generic [ref=f2e98]:
+          - generic [ref=f2e99]: "Rutina 1: Piernas y estabilidad (Blindaje articular)"
+          - list [ref=f2e100]:
+            - listitem [ref=f2e101]:
+              - strong [ref=f2e102]: "Sentadilla libre:"
+              - text: 3 series de 12 repeticiones (baja controlando el movimiento, sin que las rodillas se metan hacia adentro).
+            - listitem [ref=f2e103]:
+              - strong [ref=f2e104]: "Desplantes hacia atrás alternados:"
+              - text: 3 series de 8 repeticiones por pierna (pasos cortos y estables).
+            - listitem [ref=f2e105]:
+              - strong [ref=f2e106]: "Elevación de talones (pantorrillas):"
+              - text: 3 series de 15 repeticiones (sube en 1 segundo, baja lento en 3 segundos).
+            - listitem [ref=f2e107]:
+              - strong [ref=f2e108]: "Movilidad de tobillo y cadera:"
+              - text: 2 minutos de círculos suaves con tobillos y balanceos controlados de pierna.
+          - generic [ref=f2e109]:
+            - generic [ref=f2e110]: "Rutina 2: Core y postura"
+            - list [ref=f2e111]:
+              - listitem [ref=f2e112]:
+                - strong [ref=f2e113]: "Puente de glúteo en el piso:"
+                - text: 3 series de 15 repeticiones (aprieta glúteos arriba por 2 segundos).
+              - listitem [ref=f2e114]:
+                - strong [ref=f2e115]: "Plancha frontal sobre antebrazos:"
+                - text: 3 series de 25 a 35 segundos (mantén el abdomen firme y la espalda recta).
+              - listitem [ref=f2e116]:
+                - strong [ref=f2e117]: "Bird-Dog (perro de caza en cuatro puntos):"
+                - text: 3 series de 8 repeticiones por lado (estira brazo derecho y pierna izquierda manteniendo el equilibrio).
+              - listitem [ref=f2e118]:
+                - strong [ref=f2e119]: "Estiramiento suave de espalda y flexores:"
+                - text: 2 minutos en postura del niño y estiramiento de zancada baja.
+        - generic [ref=f2e120]:
+          - strong [ref=f2e121]: 5. Hidratación, sueño y alimentación general
+          - list [ref=f2e123]:
+            - listitem [ref=f2e124]: Toma agua natural de forma constante durante todo el día, no esperes a tener sed antes de salir a entrenar por la tarde.
+            - listitem [ref=f2e125]: Procura dormir entre 8 y 9 horas cada noche; a tus 16 años el descanso nocturno es fundamental para que tus músculos y huesos se fortalezcan.
+            - listitem [ref=f2e126]: Haz una comida ligera rica en carbohidratos fáciles de digerir (como una fruta o un pan tostado) entre 60 y 90 minutos antes de tu sesión vespertina.
+            - listitem [ref=f2e127]: Evita comidas muy grasosas, picantes o pesadas justo antes de correr para prevenir molestias estomacales.
+            - listitem [ref=f2e128]: Incluye alimentos naturales y variados en tus comidas principales (frutas, verduras, cereales integrales y fuentes de proteína) para recuperar energía después de entrenar.
+        - generic [ref=f2e129]:
+          - strong [ref=f2e130]: "6. Señales de alto: cuándo parar y consultar"
+          - generic [ref=f2e131]:
+            - paragraph [ref=f2e132]: "Detén de inmediato tu entrenamiento y avisa a tus papás o acude a valoración médica si presentas cualquiera de estas señales:"
+            - list [ref=f2e133]:
+              - listitem [ref=f2e134]: Dolor agudo o punzante en rodillas, tobillos, espinillas o cadera.
+              - listitem [ref=f2e135]: Mareos, sensación de desmayo o visión nublada durante o después del esfuerzo.
+              - listitem [ref=f2e136]: Dolor, opresión o pinchazos en el pecho.
+              - listitem [ref=f2e137]: Falta de aire anormal que no mejora al bajar el ritmo o empezar a caminar.
+              - listitem [ref=f2e138]: Cualquier molestia muscular o articular que te haga cojear o que persista por más de 48 horas.
+        - generic [ref=f2e139]:
+          - strong [ref=f2e140]: 7. Día de carrera o prueba final
+          - paragraph [ref=f2e142]: El jueves de la Semana 12 realizarás tu prueba de 5K en un tramo plano y seguro de tu recorrido habitual. Haz tu calentamiento completo de 8 minutos caminando a paso vivo y moviendo tus articulaciones; no salgas corriendo de golpe. Tu estrategia será empezar más lento de lo que crees necesario durante los primeros 10 minutos para controlar tu respiración; a la mitad del recorrido mantén un paso constante donde puedas hablar con frases cortas, y si en los últimos minutos te sientes fuerte, acelera un poco de forma gradual. Evita estrenar tenis o calcetines ese día y no te compares con el ritmo de nadie más.
+        - generic [ref=f2e143]:
+          - strong [ref=f2e144]: 8. Tu siguiente paso
+          - paragraph [ref=f2e146]: Al terminar estas 12 semanas y completar tus 5K, tómate de 4 a 5 días de descanso activo (caminatas suaves y estiramientos) para celebrar tu logro y permitir que tu cuerpo asimile el trabajo. Después evaluaremos cómo te sentiste en la prueba final para decidir si iniciamos un bloque enfocado en mejorar tu velocidad en los 5K o si comenzamos a construir distancia poco a poco hacia tu primer 10K.
