@@ -16,12 +16,14 @@ import json
 import re
 import sqlite3
 
-# Add the skills directory to sys.path to import the humanizer logic
 import sys
-# Use an absolute path relative to the project root to avoid path resolution issues
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-HUMAN_SKILL_PATH = os.path.join(PROJECT_ROOT, "instagram-agent-skill", "skills", "ig-human")
-if HUMAN_SKILL_PATH not in sys.path:
+PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+REPO_ROOT = os.path.dirname(os.path.dirname(PROJECT_ROOT))
+HUMAN_SKILL_PATH = os.path.join(REPO_ROOT, "instagram-agent-skill", "skills", "ig-human")
+if os.path.exists(HUMAN_SKILL_PATH) and HUMAN_SKILL_PATH not in sys.path:
     sys.path.insert(0, HUMAN_SKILL_PATH)
 
 try:
@@ -30,14 +32,9 @@ try:
 except ImportError as e:
     print(f"Error importing humanizer tools: {e}")
 
-try:
-    from domain.models import Member, Workout, TrainingPhase, Metric
-    from application.services import TrainingPlanService
-    from infrastructure.repository import SQLiteMemberRepository
-except ImportError:
-    from .domain.models import Member, Workout, TrainingPhase, Metric
-    from .application.services import TrainingPlanService
-    from .infrastructure.repository import SQLiteMemberRepository
+from domain.models import Member, Workout, TrainingPhase, Metric
+from application.services import TrainingPlanService
+from infrastructure.repository import SQLiteMemberRepository
 
 app = FastAPI(title="Runners Sin Edad API")
 
