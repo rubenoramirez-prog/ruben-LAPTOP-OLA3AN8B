@@ -975,16 +975,16 @@ def serve_planes_entreno(file_name: str):
         "plan-semanal.html",
         "bitacora.html",
         "ritmos-edad.html",
+        "calculadora_21k_nutricion.html",
         "README.md",
     }
     if file_name not in allowed_files:
         raise HTTPException(status_code=404, detail="File not found")
 
-    repo_root = os.path.dirname(os.path.dirname(PROJECT_ROOT))
-    file_path = os.path.join(repo_root, "PlanesEntreno", file_name)
+    file_path = os.path.join(PROJECT_ROOT, "planes-entreno", file_name)
     if not os.path.exists(file_path):
-        # Fallback to local apps/runners_sin_edad/PlanesEntreno if exists
-        file_path = os.path.join(PROJECT_ROOT, "PlanesEntreno", file_name)
+        repo_root = os.path.dirname(os.path.dirname(PROJECT_ROOT))
+        file_path = os.path.join(repo_root, "PlanesEntreno", file_name)
     if not os.path.exists(file_path):
         raise HTTPException(status_code=404, detail="File not found")
 
