@@ -18,7 +18,7 @@ class SQLiteMemberRepository(MemberRepository):
             if os.environ.get("VERCEL") or os.access("/tmp", os.W_OK):
                 db_path = "/tmp/runners_sin_edad.db"
                 if not os.path.exists(db_path):
-                    for candidate in ["runners_sin_edad.db", "apps/runners_sin_edad/runners_sin_edad.db"]:
+                    for candidate in ["runners_sin_edad.db", "runners_sin_edad/runners_sin_edad.db", "apps/runners_sin_edad/runners_sin_edad.db"]:
                         if os.path.exists(candidate):
                             import shutil
                             shutil.copy(candidate, db_path)
