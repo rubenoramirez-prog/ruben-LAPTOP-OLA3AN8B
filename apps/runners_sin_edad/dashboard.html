@@ -602,7 +602,16 @@
                         inList = false;
                     }
 
-                    if (line.startsWith('**Rutina') || (line.startsWith('**') && line.endsWith('**') && line.length < 60)) {
+                    if (line.startsWith('### ')) {
+                        let subTitle = line.replace(/^###\s*/, '')
+                            .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
+                            .replace(/_(.*?)_/g, '<em class="text-slate-300 underline">$1</em>')
+                            .replace(/\\text\{([^}]*)\}/g, '$1')
+                            .replace(/\$([^$]*)\$/g, '$1')
+                            .replace(/\\%/g, '%')
+                            .replace(/\\#/g, '#');
+                        bodyHtml += `<div class="bg-slate-900/80 p-3 rounded-lg border border-slate-700/60 my-2"><strong class="text-amber-300 text-xs uppercase tracking-wide block">${subTitle}</strong></div>`;
+                    } else if (line.startsWith('**Rutina') || (line.startsWith('**') && line.endsWith('**') && line.length < 60)) {
                         let subTitle = line.replace(/\*\*/g, '')
                             .replace(/\\text\{([^}]*)\}/g, '$1')
                             .replace(/\$([^$]*)\$/g, '$1')
