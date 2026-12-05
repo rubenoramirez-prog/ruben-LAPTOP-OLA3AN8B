@@ -116,3 +116,22 @@ def test_api_endpoints():
     assert response.status_code == 200
     assert "whatsapp_text" in response.json()
     assert "A TU MARCA" in response.json()["whatsapp_text"]
+
+def test_methodology_and_dashboard_integrity():
+    startup_event()
+    # Check runner-demo (Renata)
+    res = client.get("/members/runner-demo")
+    assert res.status_code == 200
+    data = res.json()
+    meth = data.get("methodology_markdown", "")
+    assert "4." in meth
+    assert "8." in meth
+
+    # Check luis-arturo-gutiérrez
+    res_luis = client.get("/members/luis-arturo-gutiérrez")
+    assert res_luis.status_code == 200
+    data_luis = res_luis.json()
+    meth_luis = data_luis.get("methodology_markdown", "")
+    assert "23:14 en 5K" in meth_luis
+    assert "8." in meth_luis
+
