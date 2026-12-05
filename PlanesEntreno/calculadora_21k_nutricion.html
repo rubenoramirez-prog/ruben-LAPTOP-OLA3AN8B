@@ -96,6 +96,16 @@
                 </div>
             </div>
 
+            <!-- Race Strategy Mode -->
+            <div class="pt-4 border-t border-white/10">
+                <label class="block text-sm font-mono uppercase text-gray-300 mb-2">Estrategia / Tipo de Carrera</label>
+                <select id="raceStrategy" class="w-full bg-trackDark border border-white/20 rounded-xl px-4 py-3 font-mono text-base text-white focus:outline-none focus:border-accentTeal">
+                    <option value="conservative">Modo Conservador (Negative Split) — Salida 2.5% más lenta, segundo aire fuerte</option>
+                    <option value="constant" selected>Modo Constante (Even Split) — Ritmo uniforme y estable todo el recorrido</option>
+                    <option value="aggressive">Modo Agresivo (Positive Split) — Salida 2.5% más rápida, reservando al final</option>
+                </select>
+            </div>
+
             <button onclick="calculatePlan()" class="w-full bg-accentAmber text-trackDark font-heading text-xl uppercase tracking-wider py-4 rounded-xl font-bold shadow-lg hover:opacity-95 transition transform active:scale-95">
                 Calcular Plan Maestro con Factores
             </button>
@@ -211,10 +221,14 @@
             if (weatherFactor > 1.0) hydrationText = "200-250 ml cada 4-5 km (Con Electrolitos)";
             document.getElementById('hydrationPlan').textContent = hydrationText;
 
+            const strategy = document.getElementById('raceStrategy').value;
+            const stratNames = { conservative: "Modo Conservador (Negative Split)", constant: "Modo Constante (Even Split)", aggressive: "Modo Agresivo (Positive Split)" };
+            const stratText = stratNames[strategy] || "Modo Constante";
+
             // Environmental summary
             const altText = altitudeFactor > 1.02 ? "Gran Altura (mayor esfuerzo cardiovascular)" : (altitudeFactor > 1.0 ? "Media Altura" : "Nivel del Mar");
             const weatherText = weatherFactor > 1.02 ? "Clima Cálido/Húmedo (+ hidratación crítica)" : "Clima Óptimo";
-            document.getElementById('envSummary').innerHTML = `📌 <strong>${raceName}</strong> (${distance}K) | 🏔️ ${altText} | 🌡️ ${weatherText} | Ritmo ajustado por factores ambientales.`;
+            document.getElementById('envSummary').innerHTML = `📌 <strong>${raceName}</strong> (${distance}K) | 🎯 ${stratText} | 🏔️ ${altText} | 🌡️ ${weatherText}`;
 
             let tableHtml = '';
             let cumulativeSeconds = 0;
@@ -226,11 +240,21 @@
                     kmMultiplier = distance - Math.floor(distance);
                 }
 
-                let currentKmSec = secondsPerKm * kmMultiplier;
+                let strategyMultiplier = 1.0;
+                if (strategy === 'conservative') {
+                    strategyMultiplier = km <= (totalKmInt / 2) ? 1.025 : 0.975;
+                } else if (strategy === 'aggressive') {
+                    strategyMultiplier = km <= (totalKmInt / 2) ? 0.975 : 1.025;
+                } else {
+                    strategyMultiplier = 1.0; // constant
+                }
+
+                const currentKmPaceSec = secondsPerKm * strategyMultiplier;
+                let currentKmSec = currentKmPaceSec * kmMultiplier;
                 cumulativeSeconds += currentKmSec;
 
-                const kMin = Math.floor(secondsPerKm / 60);
-                const kSec = Math.round(secondsPerKm % 60);
+                const kMin = Math.floor(currentKmPaceSec / 60);
+                const kSec = Math.round(currentKmPaceSec % 60);
                 const paceStr = `${kMin}:${kSec < 10 ? '0' : ''}${kSec}`;
 
                 // CORRECTED TIME FORMATTING (seconds to hours:minutes:seconds)
