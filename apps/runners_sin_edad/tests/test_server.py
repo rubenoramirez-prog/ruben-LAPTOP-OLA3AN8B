@@ -2,7 +2,10 @@ import time
 import multiprocessing
 import requests
 import uvicorn
-from apps.runners_sin_edad.main import app
+try:
+    from apps.runners_sin_edad.main import app
+except ImportError:
+    from main import app
 
 def run_server():
     uvicorn.run(app, host="127.0.0.1", port=8001, log_level="warning")

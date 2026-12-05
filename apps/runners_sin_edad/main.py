@@ -135,21 +135,26 @@ El jueves de la Semana 12 realizarás tu prueba de 5K en un tramo plano y seguro
 
 Al terminar estas 12 semanas y completar tus 5K, tómate de 4 a 5 días de descanso activo (caminatas suaves y estiramientos) para celebrar tu logro y permitir que tu cuerpo asimile el trabajo. Después evaluaremos cómo te sentiste en la prueba final para decidir si iniciamos un bloque enfocado en mejorar tu velocidad en los 5K o si comenzamos a construir distancia poco a poco hacia tu primer 10K."""
 
-    member = repo.find_by_id("runner-demo")
-    demo_member = Member(
-        id="runner-demo",
-        name="Renata Ramirez",
-        email="renata@runnersinsedad.com",
-        birth_date=date(2010, 5, 12),
-        current_phase=TrainingPhase.BASE,
-        start_date=date(2026, 11, 16),
-        end_date=date(2026, 11, 16) + timedelta(days=84),
-        paid=True,
-        methodology_markdown=renata_meth,
-        metrics=member.metrics if member and member.metrics else [Metric(name="VO2max", value=42.4, unit="ml/kg/min", recorded_at=date.today())],
-        workouts=member.workouts if member and member.workouts else []
-    )
-    repo.save(demo_member)
+    existing_demo = repo.find_by_id("runner-demo")
+    if not existing_demo:
+        demo_member = Member(
+            id="runner-demo",
+            name="Renata Ramirez",
+            email="renata@runnersinsedad.com",
+            birth_date=date(2010, 5, 12),
+            current_phase=TrainingPhase.BASE,
+            start_date=date(2026, 11, 16),
+            end_date=date(2026, 11, 16) + timedelta(days=84),
+            paid=True,
+            methodology_markdown=renata_meth,
+            metrics=[Metric(name="VO2max", value=42.4, unit="ml/kg/min", recorded_at=date.today())],
+            workouts=[]
+        )
+        repo.save(demo_member)
+    else:
+        if not existing_demo.methodology_markdown:
+            existing_demo.methodology_markdown = renata_meth
+            repo.save(existing_demo)
 
     luis_meth = """## 1. Tu punto de partida
 
@@ -180,36 +185,41 @@ Entrenarás de forma estructurada combinando rodajes aeróbicos, intervalos de v
 ## 8. Tu siguiente paso
 - Descanso activo post-prueba y evaluación para siguiente ciclo."""
 
-    luis = repo.find_by_id("luis-arturo-gutiérrez")
-    default_luis_workouts = [
-        Workout(id="s1-lunes", date=date(2026, 11, 30), description="Descanso: Descanso total (sin carrera ni carga pesada)", target_rpe=1),
-        Workout(id="s1-martes", date=date(2026, 12, 1), description="Pista (velocidad) + Fuerza: 8 min calentamiento + 6 x 400m a ritmo ~4:25-4:30/km + Fuerza de tren inferior y core", target_rpe=8),
-        Workout(id="s1-miercoles", date=date(2026, 12, 2), description="Squash + Movilidad: Sesión de squash (45-60 min) a ritmo controlado + 10 min movilidad", target_rpe=6),
-        Workout(id="s1-jueves", date=date(2026, 12, 3), description="Fartlek suave: 8 min calentamiento + 6 x (2 min ritmo ~4:35/km / 2 min trote suave) + 5 min enfriamiento", target_rpe=7),
-        Workout(id="s1-viernes", date=date(2026, 12, 4), description="Trote suave + Fuerza/Plio: 8 min calentamiento + 25 min trote suave + Fuerza preventiva", target_rpe=5),
-        Workout(id="s1-sabado", date=date(2026, 12, 5), description="Tirada larga: 8 min calentamiento + 10 km a ritmo aeróbico cómodo (~5:25-5:40/km) + 5 min enfriamiento", target_rpe=5),
-        Workout(id="s1-domingo", date=date(2026, 12, 6), description="Squash recreativo: Partido o sesión de squash (45 min) a intensidad moderada", target_rpe=6)
-    ]
-    luis_member = Member(
-        id="luis-arturo-gutiérrez",
-        name="Luis Arturo Gutiérrez",
-        email="luisarturogutiérrez@runnersinsedad.com",
-        birth_date=date(1998, 1, 1),
-        current_phase=TrainingPhase.BASE,
-        start_date=date(2026, 11, 30),
-        end_date=date(2027, 3, 14),
-        paid=True,
-        methodology_markdown=luis_meth,
-        workouts=luis.workouts if luis and luis.workouts else default_luis_workouts,
-        metrics=luis.metrics if luis and luis.metrics else [Metric(name="VO2max", value=51.2, unit="ml/kg/min", recorded_at=date(2026, 11, 30))]
-    )
-    repo.save(luis_member)
+    existing_luis = repo.find_by_id("luis-arturo-gutiérrez")
+    if not existing_luis:
+        default_luis_workouts = [
+            Workout(id="s1-lunes", date=date(2026, 11, 30), description="Descanso: Descanso total (sin carrera ni carga pesada)", target_rpe=1),
+            Workout(id="s1-martes", date=date(2026, 12, 1), description="Pista (velocidad) + Fuerza: 8 min calentamiento + 6 x 400m a ritmo ~4:25-4:30/km + Fuerza de tren inferior y core", target_rpe=8),
+            Workout(id="s1-miercoles", date=date(2026, 12, 2), description="Squash + Movilidad: Sesión de squash (45-60 min) a ritmo controlado + 10 min movilidad", target_rpe=6),
+            Workout(id="s1-jueves", date=date(2026, 12, 3), description="Fartlek suave: 8 min calentamiento + 6 x (2 min ritmo ~4:35/km / 2 min trote suave) + 5 min enfriamiento", target_rpe=7),
+            Workout(id="s1-viernes", date=date(2026, 12, 4), description="Trote suave + Fuerza/Plio: 8 min calentamiento + 25 min trote suave + Fuerza preventiva", target_rpe=5),
+            Workout(id="s1-sabado", date=date(2026, 12, 5), description="Tirada larga: 8 min calentamiento + 10 km a ritmo aeróbico cómodo (~5:25-5:40/km) + 5 min enfriamiento", target_rpe=5),
+            Workout(id="s1-domingo", date=date(2026, 12, 6), description="Squash recreativo: Partido o sesión de squash (45 min) a intensidad moderada", target_rpe=6)
+        ]
+        luis_member = Member(
+            id="luis-arturo-gutiérrez",
+            name="Luis Arturo Gutiérrez",
+            email="luisarturogutiérrez@runnersinsedad.com",
+            birth_date=date(1998, 1, 1),
+            current_phase=TrainingPhase.BASE,
+            start_date=date(2026, 11, 30),
+            end_date=date(2027, 3, 14),
+            paid=True,
+            methodology_markdown=luis_meth,
+            workouts=default_luis_workouts,
+            metrics=[Metric(name="VO2max", value=51.2, unit="ml/kg/min", recorded_at=date(2026, 11, 30))]
+        )
+        repo.save(luis_member)
+    else:
+        if not existing_luis.paid:
+            existing_luis.paid = True
+            repo.save(existing_luis)
+        if not existing_luis.methodology_markdown:
+            existing_luis.methodology_markdown = luis_meth
+            repo.save(existing_luis)
 
     for m in repo.list_all():
         align_member_plan_to_monday(m)
-        if not m.methodology_markdown:
-            m.methodology_markdown = renata_meth
-            repo.save(m)
 
 # --- Pydantic Schemas ---
 

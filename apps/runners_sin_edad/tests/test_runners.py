@@ -2,10 +2,16 @@ import pytest
 from datetime import date, timedelta
 from fastapi.testclient import TestClient
 
-from domain.models import Member, Workout, TrainingPhase, Metric
-from application.services import TrainingPlanService
-from infrastructure.repository import SQLiteMemberRepository
-from main import app, repo, startup_event
+try:
+    from domain.models import Member, Workout, TrainingPhase, Metric
+    from application.services import TrainingPlanService
+    from infrastructure.repository import SQLiteMemberRepository
+    from main import app, repo, startup_event
+except ImportError:
+    from apps.runners_sin_edad.domain.models import Member, Workout, TrainingPhase, Metric
+    from apps.runners_sin_edad.application.services import TrainingPlanService
+    from apps.runners_sin_edad.infrastructure.repository import SQLiteMemberRepository
+    from apps.runners_sin_edad.main import app, repo, startup_event
 
 client = TestClient(app)
 
