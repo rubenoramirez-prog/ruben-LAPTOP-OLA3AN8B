@@ -202,7 +202,7 @@ Entrenarás de forma estructurada combinando rodajes aeróbicos, intervalos de v
 ## 8. Tu siguiente paso
 * Descanso activo post-prueba y evaluación para siguiente ciclo."""
 
-    existing_luis = repo.find_by_id("luis-arturo-gutiérrez")
+    existing_luis = repo.find_by_id("luis-arturo-gutierrez")
     if not existing_luis:
         default_luis_workouts = [
             Workout(id="s1-lunes", date=date(2026, 11, 30), description="Descanso: Descanso total (sin carrera ni carga pesada)", target_rpe=1),
@@ -214,9 +214,9 @@ Entrenarás de forma estructurada combinando rodajes aeróbicos, intervalos de v
             Workout(id="s1-domingo", date=date(2026, 12, 6), description="Squash recreativo: Partido o sesión de squash (45 min) a intensidad moderada", target_rpe=6)
         ]
         luis_member = Member(
-            id="luis-arturo-gutiérrez",
+            id="luis-arturo-gutierrez",
             name="Luis Arturo Gutiérrez",
-            email="luisarturogutiérrez@runnersinsedad.com",
+            email="luisarturogutierrez@runnersinsedad.com",
             birth_date=date(1998, 1, 1),
             current_phase=TrainingPhase.BASE,
             start_date=date(2026, 11, 30),

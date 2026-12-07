@@ -133,8 +133,8 @@ def test_methodology_and_dashboard_integrity():
     assert "4." in meth
     assert "8." in meth
 
-    # Check luis-arturo-gutiérrez
-    res_luis = client.get("/members/luis-arturo-gutiérrez")
+    # Check luis-arturo-gutierrez
+    res_luis = client.get("/members/luis-arturo-gutierrez")
     assert res_luis.status_code == 200
     data_luis = res_luis.json()
     meth_luis = data_luis.get("methodology_markdown", "")
