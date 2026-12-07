@@ -152,9 +152,8 @@ Al terminar estas 12 semanas y completar tus 5K, tómate de 4 a 5 días de desca
         )
         repo.save(demo_member)
     else:
-        if not existing_demo.methodology_markdown:
-            existing_demo.methodology_markdown = renata_meth
-            repo.save(existing_demo)
+        existing_demo.methodology_markdown = renata_meth
+        repo.save(existing_demo)
 
     luis_meth = """## 1. Tu punto de partida
 
@@ -232,9 +231,8 @@ Entrenarás de forma estructurada combinando rodajes aeróbicos, intervalos de v
         if not existing_luis.paid:
             existing_luis.paid = True
             repo.save(existing_luis)
-        if not existing_luis.methodology_markdown:
-            existing_luis.methodology_markdown = luis_meth
-            repo.save(existing_luis)
+        existing_luis.methodology_markdown = luis_meth
+        repo.save(existing_luis)
 
     for m in repo.list_all():
         align_member_plan_to_monday(m)
