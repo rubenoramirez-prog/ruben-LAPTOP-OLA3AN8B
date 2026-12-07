@@ -9,10 +9,15 @@ client = TestClient(app)
 def test_local_server_integration():
     startup_event()
 
-    # 1. Test root endpoint
-    res = client.get("/")
+    # 1. Test health endpoint
+    res = client.get("/health")
     assert res.status_code == 200
     assert "Runners Sin Edad API" in res.json().get("message", "")
+
+    # 1b. Test root endpoint (Dashboard HTML)
+    res = client.get("/")
+    assert res.status_code == 200
+    assert "<html" in res.text.lower()
 
     # 2. Test members list endpoint
     res = client.get("/members/")

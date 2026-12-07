@@ -86,10 +86,15 @@ def test_service_and_repository(tmp_path):
 
 def test_api_endpoints():
     startup_event()
-    # Root endpoint
-    response = client.get("/")
+    # Health endpoint
+    response = client.get("/health")
     assert response.status_code == 200
     assert "Runners Sin Edad API" in response.json()["message"]
+
+    # Root endpoint (Dashboard HTML)
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "<html" in response.text.lower()
 
     # List members (should include demo runner from startup)
     response = client.get("/members/")

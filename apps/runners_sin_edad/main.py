@@ -313,9 +313,17 @@ class WebhookPaymentRequest(BaseModel):
 
 # --- Endpoints ---
 
-@app.get("/")
-def read_root():
+@app.get("/health")
+def health_check():
     return {"message": "Runners Sin Edad API is online", "docs": "/docs"}
+
+@app.get("/")
+@app.get("/dashboard")
+@app.get("/dashboard.html")
+def read_dashboard():
+    if os.path.exists("dashboard.html"):
+        return FileResponse("dashboard.html")
+    raise HTTPException(status_code=404, detail="dashboard.html not found")
 
 @app.post("/humanize/", response_model=HumanizeResponse)
 def api_humanize(request: HumanizeRequest):
