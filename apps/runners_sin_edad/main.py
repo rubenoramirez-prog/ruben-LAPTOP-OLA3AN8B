@@ -163,27 +163,45 @@ Eres un corredor con sólida base aeróbica y competitiva, respaldada por tu mar
 ## 2. Cómo vas a entrenar
 Entrenarás de forma estructurada combinando rodajes aeróbicos, intervalos de velocidad y fuerza específica.
 
-## 3. Calendario semanal
+## 3. Calendario semanal (Estructura de 14 Semanas)
+
 ### Bloque 0: Mantenimiento y asimilación post-23:14 (Semanas 1 a 2)
+* **Semana 1:** Mantenimiento y soltura
+* **Semana 2:** Mantenimiento y ajuste de ritmos
+
 ### Bloque 1: Base de velocidad y fuerza (Semanas 3 a 6)
+* **Semana 3:** Inicio formal Sub-22 (Volumen base)
+* **Semana 4:** Progresión de potencia
+* **Semana 5:** Acumulación en pista y cuestas
+* **Semana 6:** Consolidación y descarga de bloque 1
+
 ### Bloque 2: Umbral y ritmo específico Sub-22 (Semanas 7 a 10)
+* **Semana 7:** Series largas y ritmo meta
+* **Semana 8:** Potencia y economía de carrera
+* **Semana 9:** Pico de calidad específica
+* **Semana 10:** Consolidación y descarga de bloque 2
+
 ### Bloque 3: Afinación, tapering y prueba Sub-22 (Semanas 11 a 14)
+* **Semana 11:** Velocidad controlada y ritmo objetivo
+* **Semana 12:** Último estímulo fuerte
+* **Semana 13:** Tapering (reducción de volumen)
+* **Semana 14:** Tapering final y Prueba 5K Sub-22
 
 ## 4. Fuerza y movilidad
-- Rutina 1: Piernas y estabilidad (3 series de 12 repeticiones)
-- Rutina 2: Core y postura (Planchas, Puente de glúteo)
+* **Rutina 1:** Piernas y estabilidad (3 series de 12 repeticiones)
+* **Rutina 2:** Core y postura (Planchas, Puente de glúteo)
 
 ## 5. Hidratación, sueño y alimentación general
-- Agua constante, dormir 8-9 horas, comida ligera previa.
+* Agua constante, dormir 8-9 horas, comida ligera previa.
 
 ## 6. Señales de alto: cuándo parar y consultar
-- Dolor agudo, mareos, opresión en el pecho.
+* Dolor agudo, mareos, opresión en el pecho.
 
 ## 7. Día de carrera o prueba final
-- Calentamiento de 8 minutos, inicio conservador, acelerar al final.
+* Calentamiento de 8 minutos, inicio conservador, acelerar al final.
 
 ## 8. Tu siguiente paso
-- Descanso activo post-prueba y evaluación para siguiente ciclo."""
+* Descanso activo post-prueba y evaluación para siguiente ciclo."""
 
     existing_luis = repo.find_by_id("luis-arturo-gutiérrez")
     if not existing_luis:
@@ -491,23 +509,36 @@ def get_member_analytics(member_id: str):
     elif compliance < 60:
         load_status = "Alerta: Baja adherencia al plan"
 
-    vo2_history = [
-        {"date": "2026-10-01", "vo2max": 38.5, "cooper_meters": 2100},
-        {"date": "2026-10-15", "vo2max": 40.2, "cooper_meters": 2250},
-        {"date": "2026-11-01", "vo2max": 41.8, "cooper_meters": 2380},
-        {"date": "2026-11-15", "vo2max": 43.0, "cooper_meters": 2450}
-    ]
+    vo2_history = []
+    for m in member.metrics:
+        if m.name.lower() in ["vo2max", "vo2_max"]:
+            d_str = m.recorded_at.isoformat() if hasattr(m.recorded_at, "isoformat") else str(m.recorded_at)
+            vo2_history.append({
+                "date": d_str,
+                "vo2max": m.value,
+                "cooper_meters": int(m.value * 44.73 + 504.9)
+            })
+    if not vo2_history:
+        base_d = member.start_date.isoformat() if member.start_date else "2026-11-16"
+        vo2_history = [
+            {"date": base_d, "vo2max": 42.4, "cooper_meters": 2400}
+        ]
+    vo2_history.sort(key=lambda x: x["date"])
 
     current_vo2 = vo2_history[-1]["vo2max"]
 
-    # Calculate 5K time in minutes and seconds (MM:SS)
-    total_seconds_5k = int(round((25 - (current_vo2 - 35) * 0.4) * 60))
+    # Calibrated prediction formula for 5K (A Tu Marca methodology)
+    # T_5k (minutes) = 32.5 - 0.55 * (current_vo2 - 35)
+    total_minutes_5k = 32.5 - 0.55 * (current_vo2 - 35)
+    total_seconds_5k = int(round(total_minutes_5k * 60))
     mins_5k = total_seconds_5k // 60
     secs_5k = total_seconds_5k % 60
     pred_5k = f"{mins_5k}:{secs_5k:02d} min"
 
-    # Calculate 10K time in minutes and seconds (MM:SS)
-    total_seconds_10k = int(round((53 - (current_vo2 - 35) * 0.8) * 60))
+    # Calibrated prediction formula for 10K (Riegel factor / physiological equivalent)
+    # T_10k (minutes) = 68.0 - 1.15 * (current_vo2 - 35)
+    total_minutes_10k = 68.0 - 1.15 * (current_vo2 - 35)
+    total_seconds_10k = int(round(total_minutes_10k * 60))
     mins_10k = total_seconds_10k // 60
     secs_10k = total_seconds_10k % 60
     pred_10k = f"{mins_10k}:{secs_10k:02d} min"

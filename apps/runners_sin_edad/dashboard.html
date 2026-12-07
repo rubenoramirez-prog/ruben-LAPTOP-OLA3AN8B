@@ -549,106 +549,65 @@
 
         function renderMethodology(text) {
             if (!text) return;
-
-            const sections = text.split(/\n(?=##\s+)/).map(s => s.trim()).filter(Boolean);
-            let detailedHtml = "";
-            let detailedIdx = 0;
-
-            sections.forEach((sec) => {
-                const lines = sec.split('\n');
-                const titleLine = lines[0].replace(/^##\s*/, '').trim();
-                const bodyText = lines.slice(1).join('\n').trim();
-
-                if (!titleLine) return;
-                detailedHtml += renderDetailedCard(titleLine, bodyText, detailedIdx);
-                detailedIdx++;
-            });
-
             const methContainer = document.getElementById('dynamic-methodology-content');
-            if (methContainer && detailedHtml) {
-                methContainer.innerHTML = detailedHtml;
-            }
-        }
+            if (!methContainer) return;
 
-        function renderDetailedCard(title, bodyText, index) {
-            const bodyLines = bodyText.split('\n');
-            let bodyHtml = '';
+            let html = text
+                .replace(/\\text\{([^}]*)\}/g, '$1')
+                .replace(/\$([^$]*)\$/g, '$1')
+                .replace(/\\\$([^$]*)\\\$/g, '$1')
+                .replace(/\\%/g, '%')
+                .replace(/\\#/g, '#')
+                .replace(/\\([^a-zA-Z{}]|$)/g, '$1')
+                .replace(/\\[a-zA-Z]+\{([^}]*)\}/g, '$1')
+                .replace(/\\[a-zA-Z]+/g, '');
+
+            // Convert ## headings
+            html = html.replace(/^##\s+(.*)$/gm, '<h3 class="text-xl font-bold text-amber-400 font-[\'Oswald\'] uppercase mt-6 mb-3 border-b border-slate-800 pb-2">$1</h3>');
+            // Convert ### headings
+            html = html.replace(/^###\s+(.*)$/gm, '<h4 class="text-sm font-bold text-teal-300 uppercase mt-4 mb-1">$1</h4>');
+            // Convert bullet points (* or -)
+            html = html.replace(/^\*\s+(.*)$/gm, '<li class="text-slate-300 text-xs ml-4 my-1">$1</li>');
+            html = html.replace(/^-\s+(.*)$/gm, '<li class="text-slate-300 text-xs ml-4 my-1">$1</li>');
+
+            // Convert bold and italic
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>');
+            html = html.replace(/_(.*?)_/g, '<em class="text-slate-300 underline">$1</em>');
+
+            // Parse lines into paragraphs and lists
+            const lines = html.split('\n');
+            let finalHtml = '';
             let inList = false;
 
-            for (let i = 0; i < bodyLines.length; i++) {
-                let line = bodyLines[i].trim();
-                if (!line) continue;
+            for (let line of lines) {
+                let trimmed = line.trim();
+                if (!trimmed) continue;
 
-                if (line.startsWith('* ') || line.startsWith('- ')) {
-                    if (!inList) {
-                        bodyHtml += '<ul class="list-disc pl-5 text-xs text-slate-300 space-y-1.5 leading-relaxed my-2">';
-                        inList = true;
-                    }
-                    let content = line.substring(2)
-                        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
-                        .replace(/_(.*?)_/g, '<em class="text-slate-300 underline">$1</em>')
-                        .replace(/\\text\{([^}]*)\}/g, '$1')
-                        .replace(/\$([^$]*)\$/g, '$1')
-                        .replace(/\\\$([^$]*)\\\$/g, '$1')
-                        .replace(/\\%/g, '%')
-                        .replace(/\\#/g, '#')
-                        .replace(/\\([^a-zA-Z{}]|$)/g, '$1')
-                        .replace(/\\[a-zA-Z]+\{([^}]*)\}/g, '$1')
-                        .replace(/\\[a-zA-Z]+/g, '');
-                    bodyHtml += `<li>${content}</li>`;
-                } else {
+                if (trimmed.startsWith('<h3') || trimmed.startsWith('<h4')) {
                     if (inList) {
-                        bodyHtml += '</ul>';
+                        finalHtml += '</ul>\n';
                         inList = false;
                     }
-
-                    if (line.startsWith('### ')) {
-                        let subTitle = line.replace(/^###\s*/, '')
-                            .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
-                            .replace(/_(.*?)_/g, '<em class="text-slate-300 underline">$1</em>')
-                            .replace(/\\text\{([^}]*)\}/g, '$1')
-                            .replace(/\$([^$]*)\$/g, '$1')
-                            .replace(/\\%/g, '%')
-                            .replace(/\\#/g, '#');
-                        bodyHtml += `<div class="bg-slate-900/80 p-3 rounded-lg border border-slate-700/60 my-2"><strong class="text-amber-300 text-xs uppercase tracking-wide block">${subTitle}</strong></div>`;
-                    } else if (line.startsWith('**Rutina') || (line.startsWith('**') && line.endsWith('**') && line.length < 60)) {
-                        let subTitle = line.replace(/\*\*/g, '')
-                            .replace(/\\text\{([^}]*)\}/g, '$1')
-                            .replace(/\$([^$]*)\$/g, '$1')
-                        .replace(/\\\$([^$]*)\\\$/g, '$1')
-                            .replace(/\\%/g, '%')
-                            .replace(/\\#/g, '#')
-                            .replace(/\\([^a-zA-Z{}]|$)/g, '$1')
-                            .replace(/\\[a-zA-Z]+\{([^}]*)\}/g, '$1')
-                            .replace(/\\[a-zA-Z]+/g, '');
-                        bodyHtml += `<div class="bg-slate-900 p-3.5 rounded-lg border border-slate-700/80 my-3"><span class="text-teal-300 font-bold text-xs uppercase tracking-wide block mb-1">${subTitle}</span>`;
-                    } else {
-                        let content = line
-                            .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
-                            .replace(/_(.*?)_/g, '<em class="text-slate-300 underline">$1</em>')
-                            .replace(/\\text\{([^}]*)\}/g, '$1')
-                            .replace(/\$([^$]*)\$/g, '$1')
-                            .replace(/\\%/g, '%')
-                            .replace(/\\#/g, '#')
-                            .replace(/\\([^a-zA-Z{}]|$)/g, '$1')
-                            .replace(/\\[a-zA-Z]+\{([^}]*)\}/g, '$1')
-                            .replace(/\\[a-zA-Z]+/g, '');
-                        bodyHtml += `<p class="text-slate-300 text-xs leading-relaxed mb-2">${content}</p>`;
+                    finalHtml += trimmed + '\n';
+                } else if (trimmed.startsWith('<li')) {
+                    if (!inList) {
+                        finalHtml += '<ul class="list-disc pl-4 space-y-1 my-2">\n';
+                        inList = true;
                     }
+                    finalHtml += trimmed + '\n';
+                } else {
+                    if (inList) {
+                        finalHtml += '</ul>\n';
+                        inList = false;
+                    }
+                    finalHtml += `<p class="text-slate-300 text-xs leading-relaxed mb-2">${trimmed}</p>\n`;
                 }
             }
             if (inList) {
-                bodyHtml += '</ul>';
+                finalHtml += '</ul>\n';
             }
 
-            const titleColor = (index % 2 === 0) ? 'text-amber-400' : 'text-teal-400';
-
-            return `
-                <div class="bg-navy p-6 rounded-lg border border-slate-800 space-y-3 shadow-lg">
-                    <strong class="${titleColor} text-base block font-['Oswald'] uppercase tracking-wide border-b border-slate-800 pb-2">${title}</strong>
-                    <div class="space-y-2">${bodyHtml}</div>
-                </div>
-            `;
+            methContainer.innerHTML = `<div class="bg-navy p-6 md:p-8 rounded-lg border border-slate-800 shadow-inner space-y-2">${finalHtml}</div>`;
         }
 
         function renderWorkout(workout) {

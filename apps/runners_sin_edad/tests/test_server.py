@@ -39,6 +39,22 @@ def test_local_server_integration():
     assert res.status_code == 200
     assert "whatsapp_text" in res.json()
 
+    # 7. Test Analytics API
+    res = client.get("/api/members/runner-demo/analytics")
+    assert res.status_code == 200
+    analytics = res.json()
+    assert "compliance_rate" in analytics
+    assert "load_status" in analytics
+    assert "vo2_history" in analytics
+    assert "predictions" in analytics
+
+    # 8. Test AI Feedback API
+    res = client.post("/api/members/runner-demo/feedback")
+    assert res.status_code == 200
+    feedback = res.json()
+    assert "feedback" in feedback
+    assert "completion_rate" in feedback
+
     print("All local server integration tests passed successfully!")
 
 if __name__ == "__main__":
