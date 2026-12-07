@@ -322,7 +322,7 @@ def health_check():
 @app.get("/dashboard.html")
 def read_dashboard():
     if os.path.exists("dashboard.html"):
-        return FileResponse("dashboard.html")
+        return FileResponse("dashboard.html", headers={"Cache-Control": "no-cache, no-store, must-revalidate"})
     raise HTTPException(status_code=404, detail="dashboard.html not found")
 
 @app.post("/humanize/", response_model=HumanizeResponse)
