@@ -107,6 +107,53 @@ class SQLiteMemberRepository(MemberRepository):
                     role TEXT NOT NULL
                 )
             """)
+            conn.commit()
+
+            # Load seed data if available to synchronize database state across environments (Local & Vercel)
+            seed_path = os.path.join(os.path.dirname(__file__), "seed_data.json")
+            if os.path.exists(seed_path):
+                try:
+                    with open(seed_path, "r", encoding="utf-8") as sf:
+                        seed_data = json.load(sf)
+
+                        # Seed members if none
+                        cursor = conn.cursor()
+                        cursor.execute("SELECT COUNT(*) FROM members")
+                        if cursor.fetchone()[0] == 0:
+                            for m in seed_data.get("members", []):
+                                conn.execute(
+                                    "INSERT OR REPLACE INTO members (id, name, email, birth_date, current_phase, start_date, end_date, paid, methodology_markdown) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                                    (m["id"], m["name"], m["email"], m["birth_date"], m["current_phase"], m["start_date"], m["end_date"], m["paid"], m["methodology_markdown"])
+                                )
+
+                        # Seed workouts if none
+                        cursor.execute("SELECT COUNT(*) FROM workouts")
+                        if cursor.fetchone()[0] == 0:
+                            for w in seed_data.get("workouts", []):
+                                conn.execute(
+                                    "INSERT OR REPLACE INTO workouts (id, member_id, date, description, target_rpe, actual_rpe, completed, notes) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                                    (w["id"], w["member_id"], w["date"], w["description"], w["target_rpe"], w.get("actual_rpe"), w.get("completed", 0), w.get("notes"))
+                                )
+
+                        # Seed metrics if none
+                        cursor.execute("SELECT COUNT(*) FROM metrics")
+                        if cursor.fetchone()[0] == 0:
+                            for me in seed_data.get("metrics", []):
+                                conn.execute(
+                                    "INSERT INTO metrics (member_id, name, value, unit, recorded_at) VALUES (?, ?, ?, ?, ?)",
+                                    (me["member_id"], me["name"], me["value"], me["unit"], me["recorded_at"])
+                                )
+
+                        # Seed coach_users
+                        for cu in seed_data.get("coach_users", []):
+                            conn.execute(
+                                "INSERT OR IGNORE INTO coach_users (username, password_hash, role) VALUES (?, ?, ?)",
+                                (cu["username"], cu["password_hash"], cu["role"])
+                            )
+                        conn.commit()
+                except Exception as e:
+                    print(f"Error loading seed data: {e}")
+
             # Insert default coach if not exists (password: atumarca2026)
             cursor = conn.cursor()
             cursor.execute("SELECT COUNT(*) FROM coach_users WHERE username = 'coach'")
@@ -119,7 +166,7 @@ class SQLiteMemberRepository(MemberRepository):
                     "INSERT INTO coach_users (username, password_hash, role) VALUES (?, ?, ?)",
                     ("ruben", "atumarca2026", "admin")
                 )
-            conn.commit()
+                conn.commit()
 
     def save(self, member: Member) -> None:
         with sqlite3.connect(self.db_path) as conn:
