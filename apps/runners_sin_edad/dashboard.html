@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Runners Sin Edad">
+    <meta name="theme-color" content="#0a192f">
+    <title>Runners Sin Edad - Dashboard y Seguimiento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a192f;
+            --charcoal: #112240;
+            --amber: #f59e0b;
+            --teal: #14b8a6;
+            --slate: #8892b0;
+        }
+        html {
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background-color: var(--navy);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            padding-bottom: calc(env(safe-area-inset-bottom) + 80px);
+        }
+        @media (min-width: 768px) {
+            body {
+                padding-bottom: 2rem;
+            }
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+        .metric-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .card {
+            background-color: var(--charcoal);
+            border: 1px solid #233554;
+        }
+        .progress-bar-bg {
+            background-color: #233554;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+        .phase-base { background-color: var(--teal); }
+        .phase-strength { background-color: var(--amber); }
+        .phase-speed { background-color: #ff4500; }
+        .phase-taper { background-color: #adff2f; }
+        /* Mobile touch optimization */
+        button, input, select {
+            min-height: 44px;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-4 md:p-8">
+    <!-- Payment Block Overlay -->
+    <div id="payment-block-overlay" class="fixed inset-0 bg-navy/95 z-40 hidden flex items-center justify-center p-4">
+        <div class="card p-8 rounded-xl shadow-2xl max-w-lg w-full text-center border-2 border-red-500/60">
+            <div class="text-5xl mb-3">🔒</div>
+            <h2 class="text-3xl mb-2 text-red-400">Acceso Bloqueado: Pago Pendiente</h2>
+            <p id="payment-block-name" class="text-teal-300 font-bold text-lg mb-2">Atleta</p>
+            <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                Tu membresía o pago de la cuota para el plan de entrenamiento de 12 semanas se encuentra pendiente. Para desbloquear tu tablero, entrenamientos y seguimiento personalizado, contacta al Coach Ruben Ramírez.
+            </p>
+            <div class="bg-slate-900 p-4 rounded-lg border border-slate-800 text-xs text-slate-400 mb-6 text-left space-y-1">
+                <p>• <strong class="text-white">Coach:</strong> Ruben Omar Ramírez Gutiérrez</p>
+                <p>• <strong class="text-white">Metodología:</strong> A Tu Marca (Adultos 35+)</p>
+                <p>• <strong class="text-white">Estado:</strong> Suscripción Inactiva / Pago Requerido</p>
+            </div>
+            <button onclick="location.reload()" class="w-full bg-teal-500 hover:bg-teal-600 text-navy font-bold py-3 rounded text-xs uppercase transition-colors">
+                Verificar de Nuevo
+            </button>
+        </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 border-b border-slate-800 pb-4 gap-4">
+            <div>
+                <h1 class="text-4xl font-bold text-white">Runners <span class="text-teal-400">Sin Edad</span></h1>
+                <p class="text-slate-400">Metodología A Tu Marca · Plan Personalizado</p>
+            </div>
+            <div class="flex flex-col md:flex-row items-start md:items-center gap-3">
+                <div class="flex items-center gap-2 bg-slate-900 px-3 py-1.5 rounded border border-slate-700">
+                    <label class="text-xs text-slate-400 font-bold uppercase">Atleta:</label>
+                    <select id="athlete-selector" onchange="switchAthlete(this.value)" class="bg-slate-900 text-teal-300 text-xs rounded font-bold outline-none cursor-pointer">
+                        <option value="luis-arturo-gutierrez">Luis Arturo Gutiérrez (Sub-22)</option>
+                        <option value="runner-demo">Renata Ramirez (Nivel 1)</option>
+                    </select>
+                </div>
+                <div class="text-right flex flex-col items-end gap-1">
+                    <div id="current-date" class="metric-font text-xs text-slate-400"></div>
+                    <div id="member-name" class="text-xl font-semibold text-teal-300">Cargando...</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Phase & Timeline Tracker -->
+        <section class="mb-10 card p-6 rounded-xl shadow-xl">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-3 gap-2">
+                <h2 class="text-xl flex items-center text-teal-400">
+                    <span class="mr-2">🏃</span> Periodización y Calendario
+                </h2>
+                <div id="plan-dates-badge" class="metric-font text-xs bg-slate-900 px-3 py-1.5 rounded border border-slate-700 text-slate-300">
+                    Plan: -- &rarr; --
+                </div>
+            </div>
+            <div class="grid grid-cols-4 gap-2 mb-2">
+                <div class="text-center text-xs uppercase font-bold text-teal-400">Base (Sem 1-3)</div>
+                <div class="text-center text-xs uppercase font-bold text-amber-400">Fuerza (Sem 4-6)</div>
+                <div class="text-center text-xs uppercase font-bold text-orange-400">Velocidad (Sem 7-9)</div>
+                <div class="text-center text-xs uppercase font-bold text-lime-400">Taper (Sem 10-12)</div>
+            </div>
+            <div class="progress-bar-bg w-full">
+                <div id="phase-progress" class="progress-bar-fill phase-base" style="width: 25%"></div>
+            </div>
+            <p id="phase-desc" class="text-sm text-slate-300 mt-2 italic text-center">Fase 1: Construcción de Base Aeróbica.</p>
+        </section>
+
+        <!-- Main Grid: Today (smaller) + Metrics & Chart (larger) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+
+            <!-- Today's Workout (Smaller Window) -->
+            <div class="md:col-span-1 card p-5 rounded-xl shadow-xl flex flex-col justify-between">
+                <div>
+                    <h3 class="text-xl mb-3 text-teal-400 flex items-center justify-between">
+                        <span>Entrenamiento de Hoy</span>
+                        <span id="workout-phase-tag" class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-teal-300">Hoy</span>
+                    </h3>
+                    <div id="workout-card" class="space-y-3">
+                        <div class="bg-slate-900 p-4 rounded-lg border border-slate-700">
+                            <p id="workout-desc" class="text-sm font-medium leading-relaxed text-white">Cargando sesión...</p>
+                            <div class="flex flex-wrap justify-between items-center mt-3 pt-2 border-t border-slate-800 text-xs">
+                                <span class="text-slate-400">RPE Objetivo: <span id="target-rpe" class="metric-font text-amber-400 font-bold">--</span></span>
+                                <span id="workout-status" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-bold">Pendiente</span>
+                            </div>
+                        </div>
+
+                        <!-- Completion Form with Checkbox & Visible Text Boxes -->
+                        <div id="completion-form" class="pt-1 hidden space-y-2">
+                            <div class="flex items-center gap-2 bg-slate-900 p-2.5 rounded border border-slate-800">
+                                <input type="checkbox" id="today-checkbox" onchange="toggleTodayWorkout(this.checked)" class="w-4 h-4 accent-teal-400 cursor-pointer">
+                                <label for="today-checkbox" class="text-xs text-teal-300 font-bold cursor-pointer">✅ Entrenamiento realizado</label>
+                            </div>
+                            <div class="space-y-2">
+                                <input type="number" id="actual-rpe" min="1" max="10" class="bg-slate-900 border-2 border-slate-600 text-white placeholder-slate-400 p-2 rounded w-full metric-font text-sm" placeholder="RPE Real (1-10)">
+                                <input type="text" id="workout-notes" class="bg-slate-900 border-2 border-slate-600 text-white placeholder-slate-400 p-2 rounded w-full text-sm" placeholder="Notas breves (opcional)">
+                                <button onclick="submitWorkout()" class="w-full bg-teal-500 hover:bg-teal-600 text-navy font-bold py-2 px-4 rounded transition-colors uppercase text-xs">
+                                    Registrar Sesión
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diagnostics & Progress Chart (Larger Window) -->
+            <div class="md:col-span-2 card p-6 rounded-xl shadow-xl flex flex-col justify-between">
+                <div>
+                    <h3 class="text-2xl mb-3 text-amber-400 font-bold">Métricas y Avances</h3>
+                    <div id="metrics-list" class="grid grid-cols-2 gap-2 mb-4">
+                        <!-- Metric items injected here -->
+                    </div>
+                    <!-- Progress Chart Canvas (Larger) -->
+                    <div class="bg-slate-900 p-4 rounded-lg border border-slate-800">
+                        <p class="text-xs text-slate-300 uppercase mb-2 font-bold">Progreso de Sesiones (Semanas 1 a <span id="total-weeks-label">12</span>)</p>
+                        <div class="relative h-64">
+                            <canvas id="progressChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- AI Assistant & Physiological Analytics (VO2max, Training Load, Race Predictions) -->
+        <section class="card p-6 md:p-8 rounded-xl shadow-2xl mb-12 border-t-4 border-amber-400">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 pb-4 border-b border-slate-800 gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-amber-400">Analítica Fisiológica & Asistente IA</h2>
+                    <p class="text-slate-400 text-sm">Monitoreo de VO2max, estado de fatiga y recomendaciones automáticas de entrenamiento</p>
+                </div>
+                <button onclick="fetchAiFeedback()" class="bg-amber-500 hover:bg-amber-600 text-navy px-4 py-2.5 rounded-lg text-xs font-bold uppercase transition-colors shadow">
+                    🤖 Generar Feedback Semanal IA
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- VO2max History Chart -->
+                <div class="bg-slate-900 p-5 rounded-lg border border-slate-800">
+                    <h3 class="text-lg text-teal-400 mb-2">Evolución de VO2max & Prueba de Cooper</h3>
+                    <div class="relative h-48">
+                        <canvas id="vo2Chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Training Load & Race Predictor -->
+                <div class="bg-slate-900 p-5 rounded-lg border border-slate-800 space-y-4">
+                    <h3 class="text-lg text-teal-400 mb-1">Estado de Carga y Fatiga</h3>
+                    <div id="load-status-box" class="bg-navy p-3 rounded border border-slate-700 text-xs text-slate-300">
+                        Cargando estado de fatiga...
+                    </div>
+
+                    <h3 class="text-lg text-teal-400 mt-2 mb-1">Predicciones de Carrera (IA)</h3>
+                    <div class="grid grid-cols-2 gap-3 text-center">
+                        <div class="bg-navy p-3 rounded border border-slate-700">
+                            <span class="text-xs text-slate-400 block uppercase">Pronóstico 5K</span>
+                            <span id="pred-5k" class="text-lg font-bold text-amber-400 metric-font">--:--</span>
+                        </div>
+                        <div class="bg-navy p-3 rounded border border-slate-700">
+                            <span class="text-xs text-slate-400 block uppercase">Pronóstico 10K</span>
+                            <span id="pred-10k" class="text-lg font-bold text-amber-400 metric-font">--:--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Feedback Output Box -->
+            <div id="ai-feedback-container" class="mt-6 bg-slate-900 p-5 rounded-lg border border-amber-500/40 hidden">
+                <h4 class="text-sm font-bold text-amber-300 uppercase mb-2">💡 Mensaje y Recomendación del Coach (IA):</h4>
+                <p id="ai-feedback-text" class="text-xs text-slate-200 leading-relaxed italic"></p>
+            </div>
+        </section>
+
+        <!-- CALENDARIO SEMANAL EN CURSO -->
+        <section class="card p-6 md:p-8 rounded-xl shadow-2xl mb-12 border-t-4 border-teal-400">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 pb-4 border-b border-slate-800 gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-white">Calendario Semanal en Curso</h2>
+                    <p class="text-slate-400 text-sm">Sesiones programadas de lunes a domingo para la semana actual de entrenamiento (Metodología A Tu Marca)</p>
+                </div>
+            </div>
+
+            <!-- WEEKLY VIEW MODE (Único Modo Activo) -->
+            <div id="view-week-container">
+                <div id="week-detail-container" class="card p-5 rounded-lg bg-slate-900 border border-slate-800">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Monthly View Toggle -->
+            <div class="mt-4 flex gap-2">
+            </div>
+        </section>
+
+        <!-- Monthly Detail Container (for Monthly View) -->
+        <div id="month-detail-container" class="card p-5 rounded-lg bg-slate-900 border border-slate-800 mt-4 hidden">
+            <!-- Populated by renderMonthlyView() -->
+        </div>
+
+        <!-- 8 POINTS METHODOLOGY GUIDELINE (Official Coach Template) -->
+        <section class="card p-6 md:p-8 rounded-xl shadow-2xl mb-12 border-t-4 border-amber-400">
+            <h2 class="text-3xl font-bold text-white mb-2">Guía Metodológica · Los 8 Puntos Clave</h2>
+            <p class="text-slate-400 text-sm mb-6">Fundamentos del plan oficial de 12 semanas (Metodología A Tu Marca)</p>
+
+            <!-- All Methodology Points Fully Detailed -->
+            <div id="dynamic-methodology-content" class="space-y-6 text-sm">
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://127.0.0.1:8000' : '';
+        let CURRENT_MEMBER_ID = null;
+        let CURRENT_WORKOUT_ID = null;
+        let currentMemberData = null;
+        let activeWeekNumber = 1;
+        let activeMonthNumber = 1;
+        let currentViewMode = 'block';
+        let progressChartInstance = null;
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlMemberId = urlParams.get('id');
+
+        async function initDashboard() {
+            try {
+                const targetId = urlMemberId || 'luis-arturo-gutierrez';
+                const sel = document.getElementById('athlete-selector');
+                if (sel) sel.value = targetId;
+                await loadAthlete(targetId);
+            } catch (err) {
+                console.error("Error inicializando dashboard:", err);
+                await loadAthlete(urlMemberId || 'luis-arturo-gutierrez');
+            }
+        }
+
+        async function switchAthlete(id) {
+            if (!id) return;
+            window.location.search = `?id=${id}`;
+        }
+
+        async function loadAthlete(id) {
+            if (!id) return;
+            try {
+                const response = await fetch(`${API_BASE}/members/${id}`);
+                if (!response.ok) throw new Error("Miembro no encontrado en el sistema.");
+
+                const member = await response.json();
+                CURRENT_MEMBER_ID = id;
+                currentMemberData = member;
+
+                const paymentOverlay = document.getElementById('payment-block-overlay');
+                if (paymentOverlay) {
+                    if (member.paid === false) {
+                        document.getElementById('payment-block-name').innerText = `Atleta: ${member.name} (${member.id})`;
+                        paymentOverlay.classList.remove('hidden');
+                        return;
+                    } else {
+                        paymentOverlay.classList.add('hidden');
+                    }
+                }
+
+                const selector = document.getElementById('athlete-selector');
+                if (selector) selector.value = id;
+
+                renderDashboard(member);
+                loadAdvancedAnalytics(id);
+            } catch (err) {
+                console.error("Error cargando datos del atleta:", err);
+                const nameEl = document.getElementById('member-name');
+                if (nameEl) nameEl.innerText = "Atleta no encontrado";
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initDashboard();
+        });
+
+        function getActiveCycleWorkouts(workouts) {
+            if (!workouts) return [];
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = now.getMonth();
+            const d = now.getDate();
+
+            let cycleStart, cycleEnd;
+            if (d >= 15) {
+                cycleStart = new Date(y, m, 15);
+                cycleEnd = new Date(y, m + 1, 14, 23, 59, 59);
+            } else {
+                cycleStart = new Date(y, m - 1, 15);
+                cycleEnd = new Date(y, m, 14, 23, 59, 59);
+            }
+
+            return workouts.filter(w => {
+                const wDate = new Date(w.date + 'T00:00:00');
+                return wDate >= cycleStart && wDate <= cycleEnd;
+            });
+        }
+
+        function renderMarkdown(text) {
+            if (!text) return '';
+            // Strip LaTeX math commands before rendering
+            let cleaned = text
+                // Replace \text{content} with just content
+                .replace(/\\text\{([^}]*)\}/g, '$1')
+                // Remove inline math delimiters $...$ (unescaped)
+                .replace(/\$([^$]*)\$/g, '$1')
+                        .replace(/\\\$([^$]*)\\\$/g, '$1')
+                // Remove inline math delimiters \(...\)
+                .replace(/\\\((.*?)\\\)/g, '$1')
+                // Convert \% to %
+                .replace(/\\%/g, '%')
+                // Convert \# to #
+                .replace(/\\#/g, '#')
+                // Remove any remaining standalone backslashes before special chars
+                .replace(/\\([^a-zA-Z{}]|$)/g, '$1')
+                // Remove LaTeX command remnants like \begin, \end, etc.
+                .replace(/\\[a-zA-Z]+\{([^}]*)\}/g, '$1')
+                .replace(/\\[a-zA-Z]+/g, '');
+            return cleaned
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
+                .replace(/_(.*?)_/g, '<em class="text-slate-300 underline">$1</em>')
+                .replace(/\n/g, '<br>');
+        }
+
+        function renderDashboard(member) {
+            document.getElementById('current-date').innerText = new Date().toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('member-name').innerText = `Atleta: ${member.name}`;
+
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = now.getMonth();
+            const d = now.getDate();
+            let cStart, cEnd;
+            if (d >= 15) {
+                cStart = new Date(y, m, 15);
+                cEnd = new Date(y, m + 1, 14);
+            } else {
+                cStart = new Date(y, m - 1, 15);
+                cEnd = new Date(y, m, 14);
+            }
+            const fmt = (dt) => dt.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+            document.getElementById('plan-dates-badge').innerText = `Ciclo Mensual Pagado (15-14): ${fmt(cStart)} → ${fmt(cEnd)}`;
+
+            renderPhase(member.current_phase);
+            renderMetrics(member.metrics);
+
+            if (member.methodology_markdown) {
+                renderMethodology(member.methodology_markdown);
+            }
+
+            renderProgressChart(member.workouts);
+
+            // Update dynamic total weeks label in chart section (always update)
+            if (member.workouts && member.workouts.length > 0) {
+                const maxWeek = Math.max(...member.workouts.map(wk => {
+                    const m = wk.id ? wk.id.match(/s(\d+)-/) : null;
+                    return m ? parseInt(m[1]) : 1;
+                }).filter(n => !isNaN(n)));
+                const labelEl = document.getElementById('total-weeks-label');
+                if (labelEl) labelEl.innerText = maxWeek;
+            }
+
+            // Use LOCAL date (not UTC) to avoid off-by-one day near midnight
+            const localNow = new Date();
+            const todayStr = `${localNow.getFullYear()}-${String(localNow.getMonth() + 1).padStart(2, '0')}-${String(localNow.getDate()).padStart(2, '0')}`;
+            // Collect all workouts for today's date
+            const todayWorkouts = (member.workouts || []).filter(w => w.date === todayStr);
+
+            if (todayWorkouts.length > 0) {
+                // Prefer plan workouts (s1-, s2-, etc.) over off-day/rest workouts
+                const planWorkouts = todayWorkouts.filter(w => /^s\d+-/.test(w.id));
+                const todayWorkout = planWorkouts.length > 0 ? planWorkouts[0] : todayWorkouts[0];
+
+                CURRENT_WORKOUT_ID = todayWorkout.id;
+                renderWorkout(todayWorkout);
+            } else {
+                document.getElementById('workout-desc').innerText = "Hoy no hay sesión programada (o es día de descanso). Consulta tu calendario semanal abajo.";
+                document.getElementById('target-rpe').innerText = "--";
+                document.getElementById('workout-status').innerText = "Descanso / Sin sesión hoy";
+                document.getElementById('workout-status').className = "text-xs px-3 py-1 rounded bg-slate-800 text-slate-400 font-bold";
+                document.getElementById('completion-form').classList.add('hidden');
+            }
+
+            renderWeeklyView();
+        }
+
+        function renderPhase(phase) {
+            const progress = document.getElementById('phase-progress');
+            const desc = document.getElementById('phase-desc');
+
+            const phases = {
+                "Base": { width: "25%", class: "phase-base", text: "Fase 1: Construcción de Base Aeróbica (Semanas 1 a 3)." },
+                "Fuerza": { width: "50%", class: "phase-strength", text: "Fase 2: Fuerza y Resistencia Muscular (Semanas 4 a 6)." },
+                "Velocidad": { width: "75%", class: "phase-speed", text: "Fase 3: Velocidad, Ritmo y Fartlek (Semanas 7 a 9)." },
+                "Taper": { width: "100%", class: "phase-taper", text: "Fase 4: Taper y Consolidación para el 5K (Semanas 10 a 12)." }
+            };
+
+            const config = phases[phase] || phases["Base"];
+            progress.style.width = config.width;
+            progress.className = `progress-bar-fill ${config.class}`;
+            desc.innerText = config.text;
+        }
+
+        function renderMetrics(metrics) {
+            const container = document.getElementById('metrics-list');
+            if (!metrics || metrics.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-500 italic">No hay métricas registradas aún.</p>';
+                return;
+            }
+            container.innerHTML = metrics.map(m => `
+                <div class="flex justify-between items-center p-2 bg-navy rounded border border-slate-800 text-xs">
+                    <span class="text-slate-400">${m.name}</span>
+                    <span class="metric-font text-amber-400 font-bold">${m.value} <small class="text-[9px]">${m.unit}</small></span>
+                </div>
+            `).join('');
+        }
+
+        function renderProgressChart(workouts) {
+            const ctx = document.getElementById('progressChart').getContext('2d');
+
+            // Determine the actual number of weeks from workout IDs, ensuring at least 12 weeks for full program view
+            let maxWeek = 12;
+            if (workouts && workouts.length > 0) {
+                const weekNumbers = workouts
+                    .map(wk => wk.id ? parseInt(wk.id.match(/s(\d+)-/) ? wk.id.match(/s(\d+)-/)[1] : 1) : 1)
+                    .filter(n => !isNaN(n) && n > 0);
+                if (weekNumbers.length > 0) {
+                    maxWeek = Math.max(12, ...weekNumbers);
+                }
+            }
+
+            const startWeek = 1;
+
+            const weeklyCompleted = [];
+            const weeklyTotal = [];
+            const labels = [];
+            for (let w = startWeek; w <= maxWeek; w++) {
+                const wkst = workouts.filter(wk => wk.id && wk.id.startsWith(`s${w}-`));
+                const comp = wkst.filter(wk => wk.completed).length;
+                weeklyCompleted.push(comp);
+                weeklyTotal.push(wkst.length > 0 ? wkst.length : 6);
+                labels.push(`S${w}`);
+            }
+
+            if (progressChartInstance) {
+                progressChartInstance.destroy();
+            }
+
+            progressChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Completadas',
+                            data: weeklyCompleted,
+                            backgroundColor: '#14b8a6',
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Total Asignadas',
+                            data: weeklyTotal,
+                            backgroundColor: '#233554',
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'bottom',
+                            labels: {
+                                color: '#8892b0',
+                                font: { size: 10 }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: '#8892b0', font: { size: 9 } },
+                            grid: { display: false }
+                        },
+                        y: {
+                            ticks: { color: '#8892b0', font: { size: 9 }, stepSize: 1 },
+                            grid: { color: '#233554' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderMethodology(text) {
+            if (!text) return;
+            const methContainer = document.getElementById('dynamic-methodology-content');
+            if (!methContainer) return;
+
+            let html = text
+                .replace(/\\text\{([^}]*)\}/g, '$1')
+                .replace(/\$([^$]*)\$/g, '$1')
+                .replace(/\\\$([^$]*)\\\$/g, '$1')
+                .replace(/\\%/g, '%')
+                .replace(/\\#/g, '#')
+                .replace(/\\([^a-zA-Z{}]|$)/g, '$1')
+                .replace(/\\[a-zA-Z]+\{([^}]*)\}/g, '$1')
+                .replace(/\\[a-zA-Z]+/g, '');
+
+            // Convert ## headings
+            html = html.replace(/^##\s+(.*)$/gm, '<h3 class="text-xl font-bold text-amber-400 font-[\'Oswald\'] uppercase mt-6 mb-3 border-b border-slate-800 pb-2">$1</h3>');
+            // Convert ### headings
+            html = html.replace(/^###\s+(.*)$/gm, '<h4 class="text-sm font-bold text-teal-300 uppercase mt-4 mb-1">$1</h4>');
+            // Convert bullet points (* or -)
+            html = html.replace(/^\*\s+(.*)$/gm, '<li class="text-slate-300 text-xs ml-4 my-1">$1</li>');
+            html = html.replace(/^-\s+(.*)$/gm, '<li class="text-slate-300 text-xs ml-4 my-1">$1</li>');
+
+            // Convert bold and italic
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>');
+            html = html.replace(/_(.*?)_/g, '<em class="text-slate-300 underline">$1</em>');
+
+            // Parse lines into paragraphs and lists
+            const lines = html.split('\n');
+            let finalHtml = '';
+            let inList = false;
+
+            for (let line of lines) {
+                let trimmed = line.trim();
+                if (!trimmed) continue;
+
+                if (trimmed.startsWith('<h3') || trimmed.startsWith('<h4')) {
+                    if (inList) {
+                        finalHtml += '</ul>\n';
+                        inList = false;
+                    }
+                    finalHtml += trimmed + '\n';
+                } else if (trimmed.startsWith('<li')) {
+                    if (!inList) {
+                        finalHtml += '<ul class="list-disc pl-4 space-y-1 my-2">\n';
+                        inList = true;
+                    }
+                    finalHtml += trimmed + '\n';
+                } else {
+                    if (inList) {
+                        finalHtml += '</ul>\n';
+                        inList = false;
+                    }
+                    finalHtml += `<p class="text-slate-300 text-xs leading-relaxed mb-2">${trimmed}</p>\n`;
+                }
+            }
+            if (inList) {
+                finalHtml += '</ul>\n';
+            }
+
+            methContainer.innerHTML = `<div class="bg-navy p-6 md:p-8 rounded-lg border border-slate-800 shadow-inner space-y-2">${finalHtml}</div>`;
+        }
+
+        function renderWorkout(workout) {
+            document.getElementById('workout-desc').innerHTML = renderMarkdown(workout.description);
+            document.getElementById('target-rpe').innerText = workout.target_rpe;
+            const todayCb = document.getElementById('today-checkbox');
+            if (todayCb) todayCb.checked = workout.completed;
+
+            if (workout.completed) {
+                document.getElementById('workout-status').innerText = "Completado";
+                document.getElementById('workout-status').className = "text-xs px-2 py-0.5 rounded bg-green-900 text-green-300 font-bold";
+            } else {
+                document.getElementById('workout-status').innerText = "Pendiente";
+                document.getElementById('workout-status').className = "text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-bold";
+            }
+            document.getElementById('completion-form').classList.remove('hidden');
+        }
+
+        async function toggleTodayWorkout(checked) {
+            if (!CURRENT_WORKOUT_ID) return;
+            const rpe = checked ? (document.getElementById('actual-rpe').value || 5) : 5;
+            const notes = document.getElementById('workout-notes').value || (checked ? 'Completado desde hoy' : 'Pendiente');
+            await toggleWorkoutStatus(CURRENT_WORKOUT_ID, checked, parseInt(rpe), notes);
+        }
+
+        async function toggleWorkoutStatus(workoutId, completed, rpeVal = 5, notesVal = 'Actualizado desde calendario') {
+            if (!CURRENT_MEMBER_ID) return;
+            try {
+                const response = await fetch(`${API_BASE}/members/${CURRENT_MEMBER_ID}/workouts/${workoutId}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        completed: completed,
+                        rpe: completed ? (rpeVal || 5) : 5,
+                        notes: notesVal
+                    })
+                });
+                if (response.ok) {
+                    const memberRes = await fetch(`${API_BASE}/members/${CURRENT_MEMBER_ID}`);
+                    if (memberRes.ok) {
+                        currentMemberData = await memberRes.json();
+                        renderDashboard(currentMemberData);
+                    }
+                } else {
+                    alert("Error al actualizar el estado del entrenamiento.");
+                }
+            } catch (err) {
+                alert("Error de conexión con el servidor.");
+            }
+        }
+
+        function calculateCurrentWeekNumber(member) {
+            if (!member || !member.start_date) return 1;
+            try {
+                const start = new Date(member.start_date + 'T00:00:00');
+                const now = new Date();
+                const diffDays = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+                if (diffDays < 0) return 1;
+                const weekNum = Math.floor(diffDays / 7) + 1;
+                // Don't cap at 12 - allow any number of weeks
+                return Math.max(1, weekNum);
+            } catch (e) {
+                return 1;
+            }
+        }
+
+        function renderWeeklyView() {
+            if (!currentMemberData) return;
+
+            const activeWeek = calculateCurrentWeekNumber(currentMemberData);
+            activeWeekNumber = activeWeek;
+
+            const detailContainer = document.getElementById('week-detail-container');
+            if (!detailContainer) return;
+
+            const allWorkouts = currentMemberData.workouts || [];
+            let weekWorkouts = allWorkouts.filter(w => w.id && w.id.toLowerCase().startsWith(`s${activeWeek}-`));
+
+            let weekRangeText = "";
+            if (currentMemberData.start_date) {
+                try {
+                    const sDate = new Date(currentMemberData.start_date + 'T00:00:00');
+                    const wStart = new Date(sDate);
+                    wStart.setDate(sDate.getDate() + (activeWeek - 1) * 7);
+                    const wEnd = new Date(wStart);
+                    wEnd.setDate(wStart.getDate() + 6);
+                    const startStr = wStart.toISOString().split('T')[0];
+                    const endStr = wEnd.toISOString().split('T')[0];
+                    const fmt = (dt) => dt.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+                    weekRangeText = `Del ${fmt(wStart)} al ${fmt(wEnd)}`;
+
+                    if (weekWorkouts.length === 0) {
+                        weekWorkouts = allWorkouts.filter(w => w.date >= startStr && w.date <= endStr);
+                    }
+                } catch (e) {}
+            }
+
+            if (weekWorkouts.length === 0 && allWorkouts.length > 0) {
+                const startIdx = Math.max(0, (activeWeek - 1) * 7);
+                weekWorkouts = allWorkouts.slice(startIdx, startIdx + 7);
+            }
+
+            weekWorkouts.sort((a, b) => (a.date > b.date ? 1 : -1));
+
+            // Total weeks = highest week number present in workout IDs (not length/7)
+            let totalWeeks = 12;
+            if (allWorkouts.length > 0) {
+                const wNums = allWorkouts.map(wk => {
+                    const mm = wk.id ? wk.id.match(/^s(\d+)-/) : null;
+                    return mm ? parseInt(mm[1]) : null;
+                }).filter(n => n !== null && !isNaN(n));
+                if (wNums.length > 0) totalWeeks = Math.max(...wNums);
+            }
+
+            let html = `
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 pb-3 border-b border-slate-800 gap-2">
+                    <div>
+                        <h4 class="text-xl text-teal-400 font-bold">Semana ${activeWeek} en Curso — Sesiones de Lunes a Domingo</h4>
+                        <p class="text-xs text-slate-400">${weekRangeText || 'Calendario exclusivo de la semana actual'} (Metodología A Tu Marca)</p>
+                    </div>
+                    <span class="text-xs bg-teal-950 text-teal-300 border border-teal-500/40 px-3 py-1 rounded font-bold uppercase">Semana ${activeWeek} / ${totalWeeks}</span>
+                </div>
+            `;
+
+            if (weekWorkouts.length === 0) {
+                html += `<p class="text-sm text-slate-500 py-4 text-center italic">No hay entrenamientos registrados para la Semana ${activeWeek}.</p>`;
+            } else {
+                const dayNames = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+                html += `
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-700 text-xs text-slate-400 uppercase">
+                                    <th class="p-3">Día / Fecha</th>
+                                    <th class="p-3">Sesión / Detalle</th>
+                                    <th class="p-3 text-center">Objetivo RPE</th>
+                                    <th class="p-3 text-center">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800 text-sm">
+                `;
+                weekWorkouts.forEach(w => {
+                    let dayLabel = w.date;
+                    try {
+                        const dObj = new Date(w.date + 'T00:00:00');
+                        if (!isNaN(dObj.getTime())) {
+                            // Adjust day index: JS getDay() returns 0=Sun, 1=Mon... our array is 0=Mon, 1=Tue...
+                            const jsDay = dObj.getDay();
+                            const arrayIndex = jsDay === 0 ? 6 : jsDay - 1;
+                            dayLabel = `${dayNames[arrayIndex]} ${dObj.getDate()}/${dObj.getMonth()+1}`;
+                        }
+                    } catch (e) {}
+
+                    html += `
+                        <tr class="hover:bg-slate-800/50 transition-colors">
+                            <td class="p-3 font-semibold text-teal-300 metric-font whitespace-nowrap">${dayLabel}</td>
+                            <td class="p-3 text-slate-200">${renderMarkdown(w.description)}</td>
+                            <td class="p-3 text-center metric-font font-bold text-amber-400">${w.target_rpe}</td>
+                            <td class="p-3 text-center whitespace-nowrap">
+                                <label class="flex items-center justify-center gap-2 cursor-pointer">
+                                    <input type="checkbox" ${w.completed ? 'checked' : ''} onchange="toggleWorkoutStatus('${w.id}', this.checked)" class="w-4 h-4 accent-teal-400 cursor-pointer">
+                                    <span class="text-xs ${w.completed ? 'text-green-300 font-bold' : 'text-slate-400'}">${w.completed ? `Realizado (RPE: ${w.actual_rpe || '-'})` : 'Pendiente'}</span>
+                                </label>
+                            </td>
+                        </tr>
+                    `;
+                });
+                html += `</tbody></table></div>`;
+            }
+            detailContainer.innerHTML = html;
+        }
+
+        function selectWeek(w) {
+            activeWeekNumber = w;
+            renderWeeklyView();
+        }
+
+        function selectMonth(m) {
+            activeMonthNumber = m;
+            ['1', '2', '3'].forEach(mn => {
+                const btn = document.getElementById(`month-btn-${mn}`);
+                if (btn) {
+                    btn.className = parseInt(mn) === m
+                        ? 'px-4 py-2 rounded text-xs font-bold uppercase bg-teal-500 text-navy'
+                        : 'px-4 py-2 rounded text-xs font-bold uppercase bg-slate-800 text-slate-300 hover:bg-slate-700';
+                }
+            });
+            renderMonthlyView();
+        }
+
+        function renderMonthlyView() {
+            const container = document.getElementById('month-detail-container');
+            const startWeek = (activeMonthNumber - 1) * 4 + 1;
+            const endWeek = startWeek + 3;
+
+            let html = `
+                <div class="mb-4 pb-3 border-b border-slate-800">
+                    <h4 class="text-xl text-teal-400 font-bold">Mes ${activeMonthNumber} (Semanas ${startWeek} a ${endWeek})</h4>
+                    <p class="text-xs text-slate-400">Resumen y consolidación mensual del ciclo</p>
+                </div>
+                <div class="space-y-4">
+            `;
+
+            for (let w = startWeek; w <= endWeek; w++) {
+                const weekWkst = currentMemberData.workouts.filter(wk => wk.id && wk.id.startsWith(`s${w}-`));
+                const completedCount = weekWkst.filter(wk => wk.completed).length;
+                html += `
+                    <div class="bg-navy p-4 rounded border border-slate-800">
+                        <div class="flex justify-between items-center mb-2">
+                            <strong class="text-amber-400">Semana ${w}</strong>
+                            <span class="text-xs text-slate-400 metric-font">${completedCount} / ${weekWkst.length} completadas</span>
+                        </div>
+                        <ul class="text-xs text-slate-300 space-y-1">
+                            ${weekWkst.length === 0 ? '<li class="text-slate-500 italic">Sin sesiones registradas</li>' : weekWkst.map(wk => `<li>• [${wk.date}] ${wk.description} <span class="text-teal-400">(${wk.completed ? '✓' : '•'})</span></li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        function renderFullCycleView() {
+            const container = document.getElementById('full-cycle-container');
+            const allWorkouts = currentMemberData ? (currentMemberData.workouts || []) : [];
+            const allWeekNums = allWorkouts.map(wk => {
+                const mm = wk.id ? wk.id.match(/^s(\d+)-/) : null;
+                return mm ? parseInt(mm[1]) : null;
+            }).filter(n => n !== null && !isNaN(n));
+            const maxWeek = allWeekNums.length > 0 ? Math.max(...allWeekNums) : 12;
+            let html = `
+                <div class="mb-4 pb-3 border-b border-slate-800">
+                    <h4 class="text-xl text-amber-400 font-bold">Ciclo Completo del Plan (Año / Periodización)</h4>
+                    <p class="text-xs text-slate-400">Vista general de todas las semanas del plan de entrenamiento</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            `;
+
+            for (let w = 1; w <= maxWeek; w++) {
+                const weekWkst = currentMemberData.workouts.filter(wk => wk.id && wk.id.startsWith(`s${w}-`));
+                const completedCount = weekWkst.filter(wk => wk.completed).length;
+                html += `
+                    <div class="bg-navy p-4 rounded-lg border border-slate-700">
+                        <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
+                            <span class="font-bold text-teal-300">Semana ${w}</span>
+                            <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-amber-400">${completedCount}/${weekWkst.length} listas</span>
+                        </div>
+                        <div class="space-y-1 max-h-[100px] overflow-y-auto text-xs text-slate-300">
+                            ${weekWkst.length === 0 ? '<p class="text-slate-500 italic text-[11px]">Sin asignar</p>' : weekWkst.map(wk => `<p>• ${wk.date.slice(5)}: ${wk.description.substring(0, 35)}...</p>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        async function submitWorkout() {
+            const rpe = document.getElementById('actual-rpe').value;
+            const notes = document.getElementById('workout-notes').value || "Registrado desde el Dashboard";
+
+            if (!rpe || rpe < 1 || rpe > 10) {
+                alert("Por favor ingresa un RPE válido (1-10)");
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/members/${CURRENT_MEMBER_ID}/workouts/${CURRENT_WORKOUT_ID}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        completed: true,
+                        rpe: parseInt(rpe),
+                        notes: notes
+                    })
+                });
+
+                if (response.ok) {
+                    alert("¡Sesión registrada con éxito! Excelente trabajo.");
+                    location.reload();
+                } else {
+                    alert("Error al registrar la sesión en el servidor.");
+                }
+            } catch (err) {
+                alert("Error de conexión con el servidor.");
+            }
+        }
+
+        async function exportData() {
+            if (!CURRENT_MEMBER_ID) return alert("Primero inicia sesión");
+            const response = await fetch(`${API_BASE}/members/${CURRENT_MEMBER_ID}`);
+            const data = await response.json();
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `atleta_${CURRENT_MEMBER_ID}_12_weeks_progress.json`;
+            a.click();
+        }
+
+        let vo2ChartInstance = null;
+
+        async function loadAdvancedAnalytics(memberId) {
+            try {
+                const res = await fetch(`${API_BASE}/api/members/${memberId}/analytics`);
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById('load-status-box').innerHTML = `• <strong class="text-white">Estado de Carga:</strong> <span class="text-teal-300 font-bold">${data.load_status}</span><br>• <strong class="text-white">Adherencia:</strong> ${data.compliance_rate.toFixed(0)}%`;
+                    document.getElementById('pred-5k').innerText = data.predictions["5k"];
+                    document.getElementById('pred-10k').innerText = data.predictions["10k"];
+
+                    renderVo2Chart(data.vo2_history);
+                }
+            } catch (err) {
+                console.error("Error loading analytics:", err);
+            }
+        }
+
+        function renderVo2Chart(history) {
+            const ctx = document.getElementById('vo2Chart');
+            if (!ctx) return;
+            if (vo2ChartInstance) vo2ChartInstance.destroy();
+
+            vo2ChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: history.map(h => h.date),
+                    datasets: [{
+                        label: 'VO2max (ml/kg/min)',
+                        data: history.map(h => h.vo2max),
+                        borderColor: '#14b8a6',
+                        backgroundColor: 'rgba(20, 184, 166, 0.1)',
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { color: '#8892b0', font: { size: 10 } }, grid: { color: '#233554' } },
+                        y: { ticks: { color: '#8892b0', font: { size: 10 } }, grid: { color: '#233554' } }
+                    }
+                }
+            });
+        }
+
+        async function fetchAiFeedback() {
+            if (!CURRENT_MEMBER_ID) return;
+            try {
+                const res = await fetch(`${API_BASE}/api/members/${CURRENT_MEMBER_ID}/feedback`, { method: 'POST' });
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById('ai-feedback-text').innerText = data.feedback;
+                    document.getElementById('ai-feedback-container').classList.remove('hidden');
+                }
+            } catch (err) {
+                alert("Error al generar feedback de IA");
+            }
+        }
+    </script>
+
+    <!-- Mobile Bottom Navigation Bar (iOS & Android Native App Feel) -->
+    <nav aria-label="Navegación móvil" class="fixed bottom-0 left-0 right-0 bg-[#0a192f]/95 backdrop-blur-md border-t border-slate-800 p-2 flex justify-around items-center z-30 md:hidden shadow-2xl">
+        <a href="#workout-card" class="flex flex-col items-center text-teal-400 hover:text-white p-2 text-[11px] font-bold uppercase transition-colors">
+            <span class="text-lg">🏃</span>
+            <span>Hoy</span>
+        </a>
+        <a href="#view-week-container" class="flex flex-col items-center text-slate-400 hover:text-white p-2 text-[11px] font-bold uppercase transition-colors">
+            <span class="text-lg">📅</span>
+            <span>Calendario</span>
+        </a>
+        <a href="#ai-feedback-container" class="flex flex-col items-center text-amber-400 hover:text-white p-2 text-[11px] font-bold uppercase transition-colors">
+            <span class="text-lg">🤖</span>
+            <span>IA Coach</span>
+        </a>
+        <a href="#dynamic-methodology-content" class="flex flex-col items-center text-slate-400 hover:text-white p-2 text-[11px] font-bold uppercase transition-colors">
+            <span class="text-lg">📖</span>
+            <span>Guía</span>
+        </a>
+    </nav>
+</body>
+</html>
