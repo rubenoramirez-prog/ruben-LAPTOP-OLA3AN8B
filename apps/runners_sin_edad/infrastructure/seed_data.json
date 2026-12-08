@@ -93,6 +93,916 @@
       "actual_rpe": null,
       "completed": 0,
       "notes": null
+    },
+    {
+      "id": "s2-lunes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-07",
+      "description": "Descanso activo: Caminata suave (30 min) y estiramientos",
+      "target_rpe": 2,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s2-martes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-08",
+      "description": "Series de umbral + Fuerza: 8 min calentamiento + 4 x 1000m a ritmo objetivo (~4:25/km) rec 2 min + Fuerza de piernas",
+      "target_rpe": 8,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s2-miercoles",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-09",
+      "description": "Squash técnico + Movilidad: Sesión de squash (45 min) enfocado en agilidad + 10 min movilidad",
+      "target_rpe": 6,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s2-jueves",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-10",
+      "description": "Rodaje aeróbico: 8 min calentamiento + 7 km a ritmo constante (~5:15/km) + 5 min enfriamiento",
+      "target_rpe": 6,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s2-viernes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-11",
+      "description": "Trote suave + Core: 8 min calentamiento + 30 min trote suave + Core y postura",
+      "target_rpe": 5,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s2-sabado",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-12",
+      "description": "Tirada larga progresiva: 8 min calentamiento + 11 km (primeros 7 km cómodos, últimos 4 km alegre) + enfriamiento",
+      "target_rpe": 7,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s2-domingo",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-13",
+      "description": "Descanso total: Recuperación muscular completa",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s3-lunes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-14",
+      "description": "Descanso: Descanso total o estiramientos suaves en casa",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s3-martes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-15",
+      "description": "Cuestas de potencia + Fuerza: 8 min calentamiento + 8 x 150m cuestas rítmicas + Fuerza de tren inferior",
+      "target_rpe": 8,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s3-miercoles",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-16",
+      "description": "Squash + Movilidad: Partido de squash (45 min) a intensidad moderada",
+      "target_rpe": 6,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s3-jueves",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-17",
+      "description": "Fartlek aeróbico: 8 min calentamiento + 5 x (3 min ritmo 4:40 / 2 min trote) + enfriamiento",
+      "target_rpe": 7,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s3-viernes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-18",
+      "description": "Trote suave + Propiocepción: 8 min calentamiento + 25 min trote + ejercicios de tobillo",
+      "target_rpe": 5,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s3-sabado",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-19",
+      "description": "Tirada larga base: 8 min calentamiento + 12 km aeróbico cómodo (~5:30/km) + enfriamiento",
+      "target_rpe": 6,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s3-domingo",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-20",
+      "description": "Descanso activo: Caminata o paseo al aire libre",
+      "target_rpe": 2,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s4-lunes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-21",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s4-martes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-22",
+      "description": "Series en pista Sub-22: 8 min calentamiento + 5 x 600m a ritmo ~4:20/km rec 90s + Fuerza",
+      "target_rpe": 8,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s4-miercoles",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-23",
+      "description": "Squash + Movilidad",
+      "target_rpe": 6,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s4-jueves",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-24",
+      "description": "Rodaje medio: 8 min calentamiento + 8 km ritmo aeróbico + enfriamiento",
+      "target_rpe": 6,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s4-viernes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-25",
+      "description": "Trote suave + Core",
+      "target_rpe": 5,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s4-sabado",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-26",
+      "description": "Tirada larga con cambios: 8 min calentamiento + 12 km (con 3 km finales a ritmo meta) + enfriamiento",
+      "target_rpe": 7,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s4-domingo",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-27",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s5-lunes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-28",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s5-martes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-29",
+      "description": "Intervalos largos: 8 min calentamiento + 3 x 1500m a ritmo Sub-22 (~4:25/km) rec 2:30 + Fuerza",
+      "target_rpe": 9,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s5-miercoles",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-30",
+      "description": "Squash + Movilidad",
+      "target_rpe": 6,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s5-jueves",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2026-12-31",
+      "description": "Fartlek de calidad: 8 min calentamiento + 20 min fartlek variado + enfriamiento",
+      "target_rpe": 7,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s5-viernes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-01",
+      "description": "Trote regenerativo: 25 min muy suave",
+      "target_rpe": 4,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s5-sabado",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-02",
+      "description": "Tirada larga: 13 km ritmo aeróbico cómodo",
+      "target_rpe": 6,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s5-domingo",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-03",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s6-lunes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-04",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s6-martes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-05",
+      "description": "Trote regenerativo + Técnica: 6 km suave + técnica de carrera",
+      "target_rpe": 4,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s6-miercoles",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-06",
+      "description": "Squash suave + Movilidad",
+      "target_rpe": 5,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s6-jueves",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-07",
+      "description": "Control aeróbico: 6 km a ritmo cómodo",
+      "target_rpe": 5,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s6-viernes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-08",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s6-sabado",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-09",
+      "description": "Test parcial o tirada suave: 8 km con 2 km alegres",
+      "target_rpe": 6,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s6-domingo",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-10",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s7-lunes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-11",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s7-martes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-12",
+      "description": "Series de 1000m: 8 min calentamiento + 5 x 1000m a ritmo ~4:25/km rec 90s + Fuerza",
+      "target_rpe": 8,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s7-miercoles",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-13",
+      "description": "Squash + Movilidad",
+      "target_rpe": 6,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s7-jueves",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-14",
+      "description": "Rodaje aeróbico: 8 km ritmo constante",
+      "target_rpe": 6,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s7-viernes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-15",
+      "description": "Trote suave + Core",
+      "target_rpe": 5,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s7-sabado",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-16",
+      "description": "Tirada larga: 14 km ritmo cómodo",
+      "target_rpe": 6,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s7-domingo",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-17",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s8-lunes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-18",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s8-martes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-19",
+      "description": "Cuestas de fuerza + Pista: 8 min calentamiento + 6 x 400m fuertes + Fuerza",
+      "target_rpe": 8,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s8-miercoles",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-20",
+      "description": "Squash + Movilidad",
+      "target_rpe": 6,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s8-jueves",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-21",
+      "description": "Fartlek: 6 x (2 min fuerte / 2 min suave)",
+      "target_rpe": 7,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s8-viernes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-22",
+      "description": "Trote regenerativo",
+      "target_rpe": 4,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s8-sabado",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-23",
+      "description": "Tirada larga: 14 km con ritmo progresivo",
+      "target_rpe": 7,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s8-domingo",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-24",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s9-lunes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-25",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s9-martes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-26",
+      "description": "Pico de calidad: 8 min calentamiento + 2000m + 3 x 1000m a ritmo Sub-22 + Fuerza",
+      "target_rpe": 9,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s9-miercoles",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-27",
+      "description": "Squash + Movilidad",
+      "target_rpe": 6,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s9-jueves",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-28",
+      "description": "Rodaje aeróbico: 8 km",
+      "target_rpe": 6,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s9-viernes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-29",
+      "description": "Trote suave + Core",
+      "target_rpe": 5,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s9-sabado",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-30",
+      "description": "Tirada larga: 15 km (pico de distancia)",
+      "target_rpe": 7,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s9-domingo",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-01-31",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s10-lunes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-01",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s10-martes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-02",
+      "description": "Trote suave + Técnica: 6 km",
+      "target_rpe": 4,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s10-miercoles",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-03",
+      "description": "Squash suave + Movilidad",
+      "target_rpe": 5,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s10-jueves",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-04",
+      "description": "Rodaje regenerativo: 6 km",
+      "target_rpe": 4,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s10-viernes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-05",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s10-sabado",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-06",
+      "description": "Tirada suave: 10 km cómodo",
+      "target_rpe": 5,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s10-domingo",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-07",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s11-lunes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-08",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s11-martes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-09",
+      "description": "Ritmo específico Sub-22: 8 min calentamiento + 4 x 1200m a ritmo 4:25/km + Fuerza",
+      "target_rpe": 8,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s11-miercoles",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-10",
+      "description": "Squash + Movilidad",
+      "target_rpe": 6,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s11-jueves",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-11",
+      "description": "Fartlek controlado: 25 min",
+      "target_rpe": 6,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s11-viernes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-12",
+      "description": "Trote regenerativo",
+      "target_rpe": 4,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s11-sabado",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-13",
+      "description": "Tirada larga de afinación: 12 km con 4 km a ritmo objetivo",
+      "target_rpe": 7,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s11-domingo",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-14",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s12-lunes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-15",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s12-martes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-16",
+      "description": "Último estímulo fuerte: 8 min calentamiento + 3 x 1000m a ritmo Sub-22 + Fuerza ligera",
+      "target_rpe": 8,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s12-miercoles",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-17",
+      "description": "Squash suave + Movilidad",
+      "target_rpe": 5,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s12-jueves",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-18",
+      "description": "Rodaje aeróbico corto: 6 km",
+      "target_rpe": 5,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s12-viernes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-19",
+      "description": "Trote suave",
+      "target_rpe": 4,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s12-sabado",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-20",
+      "description": "Tirada media: 10 km cómodo",
+      "target_rpe": 5,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s12-domingo",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-21",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s13-lunes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-22",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s13-martes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-23",
+      "description": "Tapering calidad: 8 min calentamiento + 3 x 400m alegre rec 2 min",
+      "target_rpe": 6,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s13-miercoles",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-24",
+      "description": "Movilidad y estiramientos",
+      "target_rpe": 3,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s13-jueves",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-25",
+      "description": "Rodaje suave: 5 km",
+      "target_rpe": 4,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s13-viernes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-26",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s13-sabado",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-27",
+      "description": "Tirada corta con progresivos: 6 km",
+      "target_rpe": 5,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s13-domingo",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-02-28",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s14-lunes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-03-01",
+      "description": "Descanso total",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s14-martes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-03-02",
+      "description": "Activación suave: 4 km + 3 rectas progresivas",
+      "target_rpe": 4,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s14-miercoles",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-03-03",
+      "description": "Descanso y visualización",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s14-jueves",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-03-04",
+      "description": "PRUEBA FINAL 5K SUB-22: Calentamiento de 8 min + 5K a ritmo objetivo + Enfriamiento",
+      "target_rpe": 10,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s14-viernes",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-03-05",
+      "description": "Descanso activo / Masaje",
+      "target_rpe": 2,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s14-sabado",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-03-06",
+      "description": "Descanso activo",
+      "target_rpe": 2,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
+    },
+    {
+      "id": "s14-domingo",
+      "member_id": "luis-arturo-gutierrez",
+      "date": "2027-03-07",
+      "description": "Celebración y evaluación del ciclo Sub-22",
+      "target_rpe": 1,
+      "actual_rpe": null,
+      "completed": 0,
+      "notes": null
     }
   ],
   "metrics": [
@@ -133,7 +1043,6 @@
       "role": "admin"
     }
   ],
-  "payments": [],
   "audit_logs": [
     {
       "id": 1,
