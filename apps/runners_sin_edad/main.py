@@ -313,6 +313,20 @@ class WebhookPaymentRequest(BaseModel):
 
 # --- Endpoints ---
 
+def find_file(filename: str) -> Optional[str]:
+    candidates = [
+        filename,
+        os.path.join(PROJECT_ROOT, filename),
+        os.path.join(os.getcwd(), filename),
+        os.path.join("/var/task", filename),
+        os.path.join("/var/task/apps/runners_sin_edad", filename),
+        os.path.abspath(filename)
+    ]
+    for c in candidates:
+        if os.path.exists(c):
+            return c
+    return None
+
 @app.get("/health")
 def health_check():
     return {"message": "Runners Sin Edad API is online", "docs": "/docs"}
@@ -322,28 +336,28 @@ def debug_info():
     return {
         "project_root": PROJECT_ROOT,
         "cwd": os.getcwd(),
-        "files_in_cwd": os.listdir(os.getcwd()),
-        "files_in_project_root": os.listdir(PROJECT_ROOT) if os.path.exists(PROJECT_ROOT) else "not found",
-        "dashboard_exists_cwd": os.path.exists("dashboard.html"),
-        "dashboard_exists_project": os.path.exists(os.path.join(PROJECT_ROOT, "dashboard.html")),
+        "dashboard_found": find_file("dashboard.html"),
+        "coach_found": find_file("coach.html"),
+        "seed_found": find_file("infrastructure/seed_data.json"),
+        "db_found": find_file("runners_sin_edad.db"),
     }
 
 @app.get("/")
 @app.get("/dashboard")
 @app.get("/dashboard.html")
 def read_dashboard():
-    path = os.path.join(PROJECT_ROOT, "dashboard.html")
-    if os.path.exists(path):
+    path = find_file("dashboard.html")
+    if path:
         return FileResponse(path, headers={"Cache-Control": "no-cache, no-store, must-revalidate"})
-    raise HTTPException(status_code=404, detail="dashboard.html not found")
+    raise HTTPException(status_code=404, detail=f"dashboard.html not found. Checked: {PROJECT_ROOT}, {os.getcwd()}")
 
 @app.get("/coach")
 @app.get("/coach.html")
 def read_coach():
-    path = os.path.join(PROJECT_ROOT, "coach.html")
-    if os.path.exists(path):
+    path = find_file("coach.html")
+    if path:
         return FileResponse(path, headers={"Cache-Control": "no-cache, no-store, must-revalidate"})
-    raise HTTPException(status_code=404, detail="coach.html not found")
+    raise HTTPException(status_code=404, detail=f"coach.html not found. Checked: {PROJECT_ROOT}, {os.getcwd()}")
 
 @app.post("/humanize/", response_model=HumanizeResponse)
 def api_humanize(request: HumanizeRequest):
