@@ -105,7 +105,7 @@
       "recorded_at": "2026-11-30"
     },
     {
-      "id": 184,
+      "id": 244,
       "member_id": "luis-arturo-gutierrez",
       "name": "VO2max",
       "value": 51.2,
@@ -113,7 +113,7 @@
       "recorded_at": "2026-11-30"
     },
     {
-      "id": 185,
+      "id": 245,
       "member_id": "runner-demo",
       "name": "VO2max",
       "value": 42.4,
@@ -396,6 +396,76 @@
     },
     {
       "id": 38,
+      "timestamp": "2026-12-07",
+      "username": "coach",
+      "action": "LOGIN_SUCCESS",
+      "details": "Coach logged in successfully"
+    },
+    {
+      "id": 39,
+      "timestamp": "2026-12-07",
+      "username": "coach",
+      "action": "LOGIN_SUCCESS",
+      "details": "Coach logged in successfully"
+    },
+    {
+      "id": 40,
+      "timestamp": "2026-12-07",
+      "username": "coach",
+      "action": "LOGIN_SUCCESS",
+      "details": "Coach logged in successfully"
+    },
+    {
+      "id": 41,
+      "timestamp": "2026-12-07",
+      "username": "coach",
+      "action": "LOGIN_SUCCESS",
+      "details": "Coach logged in successfully"
+    },
+    {
+      "id": 42,
+      "timestamp": "2026-12-07",
+      "username": "coach",
+      "action": "LOGIN_SUCCESS",
+      "details": "Coach logged in successfully"
+    },
+    {
+      "id": 43,
+      "timestamp": "2026-12-07",
+      "username": "coach",
+      "action": "LOGIN_SUCCESS",
+      "details": "Coach logged in successfully"
+    },
+    {
+      "id": 44,
+      "timestamp": "2026-12-07",
+      "username": "coach",
+      "action": "LOGIN_SUCCESS",
+      "details": "Coach logged in successfully"
+    },
+    {
+      "id": 45,
+      "timestamp": "2026-12-07",
+      "username": "coach",
+      "action": "LOGIN_SUCCESS",
+      "details": "Coach logged in successfully"
+    },
+    {
+      "id": 46,
+      "timestamp": "2026-12-07",
+      "username": "coach",
+      "action": "LOGIN_SUCCESS",
+      "details": "Coach logged in successfully"
+    },
+    {
+      "id": 47,
+      "timestamp": "2026-12-07",
+      "username": "coach",
+      "action": "LOGIN_SUCCESS",
+      "details": "Coach logged in successfully"
+    },
+    {
+      "id": 48,
       "timestamp": "2026-12-07",
       "username": "coach",
       "action": "LOGIN_SUCCESS",
