@@ -1,6 +1,7 @@
 import sqlite3
 import json
 import os
+import unicodedata
 from datetime import date
 from typing import List, Optional
 try:
@@ -9,6 +10,13 @@ try:
 except ImportError:
     from ..domain.models import Member, Workout, TrainingPhase, Metric
     from ..application.services import MemberRepository
+
+def normalize_id(identifier: str) -> str:
+    if not identifier:
+        return ""
+    nfkd_form = unicodedata.normalize('NFKD', identifier)
+    ascii_str = "".join([c for c in nfkd_form if not unicodedata.combining(c)])
+    return ascii_str.lower().strip()
 
 class SQLiteMemberRepository(MemberRepository):
     """Adapter: SQLite implementation of the MemberRepository port."""
@@ -197,15 +205,23 @@ class SQLiteMemberRepository(MemberRepository):
             conn.row_factory = sqlite3.Row
             row = conn.execute("SELECT * FROM members WHERE id = ?", (member_id,)).fetchone()
             if not row:
+                norm_target = normalize_id(member_id)
+                rows = conn.execute("SELECT * FROM members").fetchall()
+                for r in rows:
+                    if normalize_id(r["id"]) == norm_target:
+                        row = r
+                        break
+            if not row:
                 return None
 
+            actual_id = row["id"]
             s_date = date.fromisoformat(row["start_date"]) if row["start_date"] else None
             e_date = date.fromisoformat(row["end_date"]) if row["end_date"] else None
             is_paid = bool(row["paid"]) if "paid" in row.keys() and row["paid"] is not None else True
             meth_md = row["methodology_markdown"] if "methodology_markdown" in row.keys() else None
 
             member = Member(
-                id=row["id"],
+                id=actual_id,
                 name=row["name"],
                 email=row["email"],
                 birth_date=date.fromisoformat(row["birth_date"]),
@@ -217,7 +233,7 @@ class SQLiteMemberRepository(MemberRepository):
             )
 
             # Load Workouts
-            workout_rows = conn.execute("SELECT * FROM workouts WHERE member_id = ?", (member_id,)).fetchall()
+            workout_rows = conn.execute("SELECT * FROM workouts WHERE member_id = ?", (actual_id,)).fetchall()
             for wr in workout_rows:
                 member.workouts.append(Workout(
                     id=wr["id"],
@@ -230,7 +246,7 @@ class SQLiteMemberRepository(MemberRepository):
                 ))
 
             # Load Metrics
-            metric_rows = conn.execute("SELECT * FROM metrics WHERE member_id = ?", (member_id,)).fetchall()
+            metric_rows = conn.execute("SELECT * FROM metrics WHERE member_id = ?", (actual_id,)).fetchall()
             for mr in metric_rows:
                 member.metrics.append(Metric(
                     name=mr["name"],
