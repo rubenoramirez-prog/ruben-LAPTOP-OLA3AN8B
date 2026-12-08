@@ -321,9 +321,18 @@ def health_check():
 @app.get("/dashboard")
 @app.get("/dashboard.html")
 def read_dashboard():
-    if os.path.exists("dashboard.html"):
-        return FileResponse("dashboard.html", headers={"Cache-Control": "no-cache, no-store, must-revalidate"})
+    path = os.path.join(PROJECT_ROOT, "dashboard.html")
+    if os.path.exists(path):
+        return FileResponse(path, headers={"Cache-Control": "no-cache, no-store, must-revalidate"})
     raise HTTPException(status_code=404, detail="dashboard.html not found")
+
+@app.get("/coach")
+@app.get("/coach.html")
+def read_coach():
+    path = os.path.join(PROJECT_ROOT, "coach.html")
+    if os.path.exists(path):
+        return FileResponse(path, headers={"Cache-Control": "no-cache, no-store, must-revalidate"})
+    raise HTTPException(status_code=404, detail="coach.html not found")
 
 @app.post("/humanize/", response_model=HumanizeResponse)
 def api_humanize(request: HumanizeRequest):
