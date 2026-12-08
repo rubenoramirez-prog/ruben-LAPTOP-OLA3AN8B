@@ -3,7 +3,15 @@
   "builds": [
     {
       "src": "main.py",
-      "use": "@vercel/python"
+      "use": "@vercel/python",
+      "config": {
+        "includeFiles": [
+          "dashboard.html",
+          "coach.html",
+          "infrastructure/seed_data.json",
+          "runners_sin_edad.db"
+        ]
+      }
     }
   ],
   "routes": [
