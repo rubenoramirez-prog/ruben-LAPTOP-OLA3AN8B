@@ -160,7 +160,8 @@ Al terminar estas 12 semanas y completar tus 5K, tómate de 4 a 5 días de desca
 Eres un corredor con sólida base aeróbica y competitiva, respaldada por tu marca reciente de **23:14 en 5K** (~4:38 min/km), experiencia previa en fondo y práctica habitual de squash.
 
 ## 2. Cómo vas a entrenar
-Entrenarás de forma estructurada combinando rodajes aeróbicos, intervalos de velocidad y fuerza específica.
+
+Entrenarás de forma estructurada combinando rodajes aeróbicos, intervalos de velocidad en pista, series de umbral y fuerza específica para blindar tus articulaciones y mejorar tu economía de carrera, alternando con tus sesiones de squash.
 
 ## 3. Calendario semanal (Estructura de 14 Semanas)
 
@@ -187,20 +188,45 @@ Entrenarás de forma estructurada combinando rodajes aeróbicos, intervalos de v
 * **Semana 14:** Tapering final y Prueba 5K Sub-22
 
 ## 4. Fuerza y movilidad
-* **Rutina 1:** Piernas y estabilidad (3 series de 12 repeticiones)
-* **Rutina 2:** Core y postura (Planchas, Puente de glúteo)
+
+Realiza estas rutinas al terminar tus sesiones de martes y viernes (descansa 45-60 segundos entre series).
+
+**Rutina 1: Piernas y estabilidad (Blindaje articular)**
+* **Sentadilla libre:** 3 series de 12 repeticiones (baja controlando el movimiento, sin que las rodillas se metan hacia adentro).
+* **Desplantes hacia atrás alternados:** 3 series de 8 repeticiones por pierna (pasos cortos y estables).
+* **Elevación de talones (pantorrillas):** 3 series de 15 repeticiones (sube en 1 segundo, baja lento en 3 segundos).
+* **Movilidad de tobillo y cadera:** 2 minutos de círculos suaves con tobillos y balanceos controlados de pierna.
+
+**Rutina 2: Core y postura**
+* **Puente de glúteo en el piso:** 3 series de 15 repeticiones (aprieta glúteos arriba por 2 segundos).
+* **Plancha frontal sobre antebrazos:** 3 series de 35 a 45 segundos (mantén el abdomen firme y la espalda recta).
+* **Bird-Dog (perro de caza en cuatro puntos):** 3 series de 10 repeticiones por lado (estira brazo derecho y pierna izquierda manteniendo el equilibrio).
+* **Estiramiento de flexores y cadena posterior:** 2 minutos.
 
 ## 5. Hidratación, sueño y alimentación general
-* Agua constante, dormir 8-9 horas, comida ligera previa.
+
+* Toma agua natural de forma constante durante todo el día, no esperes a tener sed antes de salir a entrenar por la tarde.
+* Procura dormir entre 8 y 9 horas cada noche; el descanso nocturno es fundamental para que tus músculos y huesos se fortalezcan.
+* Haz una comida ligera rica en carbohidratos fáciles de digerir (como una fruta o un pan tostado con miel) entre 60 y 90 minutos antes de tu sesión vespertina.
+* Evita comidas muy grasosas, picantes o pesadas justo antes de correr para prevenir molestias estomacales.
+* Incluye alimentos naturales y variados en tus comidas principales (frutas, verduras, cereales integrales y fuentes de proteína) para recuperar energía después de entrenar.
 
 ## 6. Señales de alto: cuándo parar y consultar
-* Dolor agudo, mareos, opresión en el pecho.
 
-## 7. Día de carrera o prueba final
-* Calentamiento de 8 minutos, inicio conservador, acelerar al final.
+Detén de inmediato tu entrenamiento y avisa a tu coach o acude a valoración médica si presentas cualquiera de estas señales:
+* Dolor agudo o punzante en rodillas, tobillos, espinillas o cadera.
+* Mareos, sensación de desmayo o visión nublada durante o después del esfuerzo.
+* Dolor, opresión o pinchazos en el pecho.
+* Falta de aire anormal que no mejora al bajar el ritmo o empezar a caminar.
+* Cualquier molestia muscular o articular que te haga cojear o que persista por más de 48 horas.
+
+## 7. Día de carrera o prueba final (Semana 14)
+
+El jueves de la Semana 14 realizarás tu prueba oficial de 5K Buscando el Sub-22 en un tramo plano y seguro. Haz tu calentamiento completo de 8 minutos caminando a paso vivo y moviendo tus articulaciones; no salgas corriendo de golpe. Empieza con un ritmo controlado durante el primer kilómetro y medio para regular tu respiración; mantén un paso firme y constante a lo largo del circuito, y entrega tu máximo esfuerzo en el kilómetro final. ¡A por ese Sub-22!
 
 ## 8. Tu siguiente paso
-* Descanso activo post-prueba y evaluación para siguiente ciclo."""
+
+Al terminar estas 14 semanas y completar tu prueba Sub-22, tómate de 4 a 5 días de descanso activo (caminatas suaves y squash recreativo) para asimilar el esfuerzo y permitir que tu cuerpo descanse. Posteriormente evaluaremos tus resultados para planificar tu siguiente ciclo competitivo."""
 
     existing_luis = repo.find_by_id("luis-arturo-gutierrez")
     if not existing_luis:
