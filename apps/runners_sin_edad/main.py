@@ -317,6 +317,17 @@ class WebhookPaymentRequest(BaseModel):
 def health_check():
     return {"message": "Runners Sin Edad API is online", "docs": "/docs"}
 
+@app.get("/debug")
+def debug_info():
+    return {
+        "project_root": PROJECT_ROOT,
+        "cwd": os.getcwd(),
+        "files_in_cwd": os.listdir(os.getcwd()),
+        "files_in_project_root": os.listdir(PROJECT_ROOT) if os.path.exists(PROJECT_ROOT) else "not found",
+        "dashboard_exists_cwd": os.path.exists("dashboard.html"),
+        "dashboard_exists_project": os.path.exists(os.path.join(PROJECT_ROOT, "dashboard.html")),
+    }
+
 @app.get("/")
 @app.get("/dashboard")
 @app.get("/dashboard.html")
