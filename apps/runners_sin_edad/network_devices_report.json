@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-12-05T11:45:55.293023",
+  "subnet": "192.168.1",
+  "total_active_hosts": 10,
+  "devices": [
+    {
+      "ip": "192.168.1.72",
+      "hostname": "HP6BDBB9"
+    },
+    {
+      "ip": "192.168.1.100",
+      "hostname": "Desconocido / Sin Hostname"
+    },
+    {
+      "ip": "192.168.1.102",
+      "hostname": "Desconocido / Sin Hostname"
+    },
+    {
+      "ip": "192.168.1.106",
+      "hostname": "Desconocido / Sin Hostname"
+    },
+    {
+      "ip": "192.168.1.108",
+      "hostname": "Desconocido / Sin Hostname"
+    },
+    {
+      "ip": "192.168.1.111",
+      "hostname": "Desconocido / Sin Hostname"
+    },
+    {
+      "ip": "192.168.1.113",
+      "hostname": "Desconocido / Sin Hostname"
+    },
+    {
+      "ip": "192.168.1.126",
+      "hostname": "Desconocido / Sin Hostname"
+    },
+    {
+      "ip": "192.168.1.207",
+      "hostname": "host.docker.internal"
+    },
+    {
+      "ip": "192.168.1.254",
+      "hostname": "Desconocido / Sin Hostname"
+    }
+  ]
+}

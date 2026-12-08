@@ -1,0 +1,7 @@
+.vercel
+runners_sin_edad.db
+__pycache__/
+.pytest_cache/
+
+.vercel
+.env*
