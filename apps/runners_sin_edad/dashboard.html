@@ -94,13 +94,6 @@
                 <p class="text-slate-400">Metodología A Tu Marca · Plan Personalizado</p>
             </div>
             <div class="flex flex-col md:flex-row items-start md:items-center gap-3">
-                <div class="flex items-center gap-2 bg-slate-900 px-3 py-1.5 rounded border border-slate-700">
-                    <label class="text-xs text-slate-400 font-bold uppercase">Atleta:</label>
-                    <select id="athlete-selector" onchange="switchAthlete(this.value)" class="bg-slate-900 text-teal-300 text-xs rounded font-bold outline-none cursor-pointer">
-                        <option value="luis-arturo-gutierrez">Luis Arturo Gutiérrez (Sub-22)</option>
-                        <option value="runner-demo">Renata Ramirez (Nivel 1)</option>
-                    </select>
-                </div>
                 <div class="text-right flex flex-col items-end gap-1">
                     <div id="current-date" class="metric-font text-xs text-slate-400"></div>
                     <div id="member-name" class="text-xl font-semibold text-teal-300">Cargando...</div>
@@ -288,18 +281,11 @@
         async function initDashboard() {
             try {
                 const targetId = urlMemberId || 'luis-arturo-gutierrez';
-                const sel = document.getElementById('athlete-selector');
-                if (sel) sel.value = targetId;
                 await loadAthlete(targetId);
             } catch (err) {
                 console.error("Error inicializando dashboard:", err);
                 await loadAthlete(urlMemberId || 'luis-arturo-gutierrez');
             }
-        }
-
-        async function switchAthlete(id) {
-            if (!id) return;
-            window.location.search = `?id=${id}`;
         }
 
         async function loadAthlete(id) {
@@ -322,9 +308,6 @@
                         paymentOverlay.classList.add('hidden');
                     }
                 }
-
-                const selector = document.getElementById('athlete-selector');
-                if (selector) selector.value = id;
 
                 renderDashboard(member);
                 loadAdvancedAnalytics(id);
