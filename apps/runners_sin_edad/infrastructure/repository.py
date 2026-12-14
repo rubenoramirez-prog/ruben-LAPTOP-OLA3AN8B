@@ -232,18 +232,28 @@ class SQLiteMemberRepository(MemberRepository):
                 methodology_markdown=meth_md
             )
 
-            # Load Workouts
+            # Load Workouts (ensuring unique dates)
             workout_rows = conn.execute("SELECT * FROM workouts WHERE member_id = ?", (actual_id,)).fetchall()
+            seen_dates = {}
             for wr in workout_rows:
-                member.workouts.append(Workout(
+                w_date = date.fromisoformat(wr["date"])
+                w_obj = Workout(
                     id=wr["id"],
-                    date=date.fromisoformat(wr["date"]),
+                    date=w_date,
                     description=wr["description"],
                     target_rpe=wr["target_rpe"],
                     actual_rpe=wr["actual_rpe"],
                     completed=bool(wr["completed"]),
                     notes=wr["notes"]
-                ))
+                )
+                if w_date not in seen_dates:
+                    seen_dates[w_date] = w_obj
+                else:
+                    # Prefer completed workout if duplicate date exists
+                    if w_obj.completed and not seen_dates[w_date].completed:
+                        seen_dates[w_date] = w_obj
+            member.workouts = list(seen_dates.values())
+            member.workouts.sort(key=lambda x: x.date)
 
             # Load Metrics
             metric_rows = conn.execute("SELECT * FROM metrics WHERE member_id = ?", (actual_id,)).fetchall()
