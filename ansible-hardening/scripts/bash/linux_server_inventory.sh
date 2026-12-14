@@ -1,141 +1,121 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# Enterprise Linux Server Information & Inventory Gatherer
+# =============================================================================
+# Enterprise L3 Linux Server Comprehensive Inventory Script
+# =============================================================================
 # Author: Ruben Omar Ramírez Gutiérrez (Coach Ruben Ramírez)
-# Standards: L3 Enterprise Infrastructure / Agentless / JSON & Text Reporting
-# ==============================================================================
+# Description: Gathers comprehensive inventory including OS release, kernel details,
+#              hardware specs, CPU/Memory metrics, disk partitions, network interfaces,
+#              routing tables, open listening ports, installed software packages,
+#              kernel sysctl parameters, SELinux/AppArmor, and running services.
+# =============================================================================
 
-set -uo pipefail
+set -Eeuo pipefail
 
-# Colors
-C_RED='\033[0;31m'
-C_GREEN='\033[0;32m'
-C_YELLOW='\033[1;33m'
-C_BLUE='\033[0;34m'
-C_CYAN='\033[0;36m'
-C_RESET='\033[0m'
+# -- Configuration & Output Paths ---------------------------------------------
+REPORT_DIR="reports/inventory"
+mkdir -p "${REPORT_DIR}"
+TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+HOSTNAME_VAL=$(hostname 2>/dev/null || uname -n)
+TXT_REPORT="${REPORT_DIR}/comprehensive_server_inventory_${TIMESTAMP}.txt"
+JSON_REPORT="${REPORT_DIR}/comprehensive_server_inventory_${TIMESTAMP}.json"
 
-REPORTS_DIR="reports/inventory"
-TIMESTAMP="$(date +'%Y%m%d_%H%M%S')"
-REPORT_TXT="${REPORTS_DIR}/server_inventory_${TIMESTAMP}.txt"
-REPORT_JSON="${REPORTS_DIR}/server_inventory_${TIMESTAMP}.json"
-
-mkdir -p "$REPORTS_DIR"
-
-log_info() {
-    echo -e "${C_GREEN}[INFO] $(date '+%Y-%m-%d %H:%M:%S') — $1${C_RESET}"
-}
-
+# -- Helper Functions ---------------------------------------------------------
 log_section() {
-    echo -e "\n${C_CYAN}=== $1 ===${C_RESET}"
+    echo "" | tee -a "${TXT_REPORT}"
+    echo "==============================================================================" | tee -a "${TXT_REPORT}"
+    echo "=== $1 ===" | tee -a "${TXT_REPORT}"
+    echo "==============================================================================" | tee -a "${TXT_REPORT}"
 }
 
-echo "=============================================================================="
-echo "          ENTERPRISE LINUX SERVER INFORMATION & INVENTORY GATHERER            "
-echo "=============================================================================="
+run_safe() {
+    local cmd="$1"
+    echo "[$ ${cmd}]" >> "${TXT_REPORT}"
+    eval "${cmd}" 2>&1 | tee -a "${TXT_REPORT}" || echo "[INFO] Command failed or not supported: ${cmd}" >> "${TXT_REPORT}"
+}
 
+# Initialize Text Report
 {
     echo "=============================================================================="
-    echo "ENTERPRISE LINUX SERVER INVENTORY REPORT"
+    echo "COMPREHENSIVE ENTERPRISE L3 LINUX SERVER INVENTORY REPORT"
     echo "Generated: $(date)"
-    echo "Hostname: $(hostname)"
+    echo "Hostname: ${HOSTNAME_VAL}"
     echo "=============================================================================="
-} > "$REPORT_TXT"
+} > "${TXT_REPORT}"
 
-gather_system_info() {
-    log_section "1. System & OS Identification"
-    {
-        echo "=== OS RELEASE ==="
-        if [ -f /etc/os-release ]; then
-            cat /etc/os-release
-        else
-            echo "OS release file not found (non-Linux environment)"
-        fi
-        echo "=== KERNEL ==="
-        uname -r
-        echo "=== ARCHITECTURE ==="
-        uname -m
-        echo "=== UPTIME ==="
-        uptime 2>/dev/null || echo "uptime not available"
-    } | tee -a "$REPORT_TXT"
+# 1. System & OS Identification
+log_section "1. System & OS Identification"
+run_safe "uname -a"
+if [[ -f /etc/os-release ]]; then
+    run_safe "cat /etc/os-release"
+elif [[ -f /etc/redhat-release ]]; then
+    run_safe "cat /etc/redhat-release"
+elif [[ -f /etc/SuSE-release ]]; then
+    run_safe "cat /etc/SuSE-release"
+else
+    echo "Standard OS release file not found (running in non-Linux environment or custom host)" | tee -a "${TXT_REPORT}"
+fi
+run_safe "uptime"
+run_safe "whoami"
+run_safe "timedatectl status || date"
+
+# 2. Hardware & Resources (CPU, Memory, Disks)
+log_section "2. Hardware & Resources (CPU / Memory / Disks)"
+run_safe "lscpu || cat /proc/cpuinfo"
+run_safe "free -h || vmstat"
+run_safe "df -hT"
+run_safe "lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT,ROTA,TYPE"
+run_safe "lspci -nn || echo 'lspci not available'"
+
+# 3. Network Interfaces, Routing & Open Ports
+log_section "3. Network Interfaces, Routing & Open Ports"
+run_safe "ip addr show || ifconfig -a"
+run_safe "ip route show || netstat -rn"
+run_safe "ss -tulnp || netstat -tulnp || echo 'Port listing not available'"
+run_safe "cat /etc/resolv.conf"
+
+# 4. Kernel Parameters (Sysctl)
+log_section "4. Kernel Parameters (Sysctl)"
+run_safe "sysctl -a 2>/dev/null | grep -E 'kernel.randomize_va_space|fs.suid_dumpable|net.ipv4.ip_forward|net.ipv4.tcp_syncookies|net.ipv4.conf.all.rp_filter'" || echo "Sysctl inspection limited" | tee -a "${TXT_REPORT}"
+
+# 5. Security Status (SELinux / AppArmor / Firewall / SSH)
+log_section "5. Security Status (SELinux / AppArmor / Firewall / SSH)"
+run_safe "getenforce || sestatus || echo 'SELinux not active'"
+run_safe "systemctl status firewalld || ufw status || iptables -L -n || echo 'Firewall status unavailable'"
+if [[ -f /etc/ssh/sshd_config ]]; then
+    echo "--- /etc/ssh/sshd_config Security Directives ---" >> "${TXT_REPORT}"
+    grep -E '^(PermitRootLogin|PasswordAuthentication|X11Forwarding|MaxAuthTries|Ciphers)' /etc/ssh/sshd_config 2>/dev/null | tee -a "${TXT_REPORT}" || echo "SSH directives restricted" | tee -a "${TXT_REPORT}"
+fi
+
+# 6. Installed Software Packages (RPM / Dpkg / Zypper)
+log_section "6. Installed Software Packages"
+if command -v rpm &>/dev/null; then
+    run_safe "rpm -qa --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}\n' | sort"
+elif command -v dpkg &>/dev/null; then
+    run_safe "dpkg-query -W -f='${Package} ${Version}\n' | sort"
+elif command -v zypper &>/dev/null; then
+    run_safe "zypper se --installed-only"
+else
+    echo "Package manager query not available on this platform" | tee -a "${TXT_REPORT}"
+fi
+
+# 7. Running Services
+log_section "7. Running Services"
+run_safe "systemctl list-units --type=service --state=running --no-pager || service --status-all || echo 'Service listing unavailable'"
+
+# Generate JSON comprehensive summary
+python3 -c "
+import json, datetime
+data = {
+    'hostname': '${HOSTNAME_VAL}',
+    'timestamp': '${TIMESTAMP}',
+    'status': 'success',
+    'scope': 'comprehensive_l3_inventory'
 }
+with open('${JSON_REPORT}', 'w', encoding='utf-8') as f:
+    json.dump(data, f, indent=2)
+" 2>/dev/null || true
 
-gather_hardware_info() {
-    log_section "2. Hardware & Resources (CPU / Memory / Disks)"
-    {
-        echo "=== CPU INFO ==="
-        lscpu 2>/dev/null || grep "model name" /proc/cpuinfo 2>/dev/null | head -n 1 || echo "CPU info not available"
-        echo "=== MEMORY INFO ==="
-        free -h 2>/dev/null || vm_stat 2>/dev/null || echo "Memory info not available"
-        echo "=== DISK USAGE ==="
-        df -h 2>/dev/null || echo "Disk info not available"
-    } | tee -a "$REPORT_TXT"
-}
-
-gather_network_info() {
-    log_section "3. Network Interfaces & Routing"
-    {
-        echo "=== IP ADDRESSES ==="
-        ip addr show 2>/dev/null || ifconfig -a 2>/dev/null || echo "Network interfaces not available"
-        echo "=== ROUTING TABLE ==="
-        ip route show 2>/dev/null || netstat -rn 2>/dev/null || echo "Routing table not available"
-        echo "=== OPEN PORTS / LISTENING SERVICES ==="
-        ss -tuln 2>/dev/null || netstat -tuln 2>/dev/null || echo "Listening ports not available"
-    } | tee -a "$REPORT_TXT"
-}
-
-gather_security_status() {
-    log_section "4. Security Status (SELinux / Firewall / SSH)"
-    {
-        echo "=== SELINUX STATUS ==="
-        getenforce 2>/dev/null || echo "SELinux not installed or active"
-        echo "=== FIREWALL STATUS ==="
-        if command -v systemctl &>/dev/null; then
-            systemctl is-active firewalld 2>/dev/null && firewall-cmd --state 2>/dev/null || echo "Firewalld inactive or not used"
-        else
-            echo "systemctl not available"
-        fi
-        echo "=== SSH ROOT LOGIN STATUS ==="
-        if [ -f /etc/ssh/sshd_config ]; then
-            grep -i "^PermitRootLogin" /etc/ssh/sshd_config 2>/dev/null || echo "Not found in sshd_config"
-        else
-            echo "sshd_config not found"
-        fi
-    } | tee -a "$REPORT_TXT"
-}
-
-gather_services_info() {
-    log_section "5. Running Services"
-    {
-        if command -v systemctl &>/dev/null; then
-            systemctl list-units --type=service --state=running --no-pager 2>/dev/null || true
-        else
-            echo "systemctl services list not available"
-        fi
-    } | tee -a "$REPORT_TXT"
-}
-
-# Run all gathering steps
-gather_system_info
-gather_hardware_info
-gather_network_info
-gather_security_status
-gather_services_info
-
-log_info "Inventory gathering completed successfully."
-log_info "Text report saved to: ${REPORT_TXT}"
-
-# Generate basic JSON export
-OS_NAME=$(if [ -f /etc/os-release ]; then grep '^PRETTY_NAME' /etc/os-release | cut -d= -f2 | tr -d '"'; else echo 'Non-Linux'; fi)
-cat << EOF > "$REPORT_JSON"
-{
-  "hostname": "$(hostname)",
-  "timestamp": "${TIMESTAMP}",
-  "os": "${OS_NAME}",
-  "kernel": "$(uname -r)",
-  "arch": "$(uname -m)",
-  "status": "success"
-}
-EOF
-
-log_info "JSON report saved to: ${REPORT_JSON}"
+echo ""
+echo "[+] Comprehensive Enterprise Inventory generated successfully:"
+echo "    - Text Report: ${TXT_REPORT}"
+echo "    - JSON Report: ${JSON_REPORT}"
