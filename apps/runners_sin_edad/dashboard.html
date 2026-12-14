@@ -208,7 +208,7 @@
                     </div>
 
                     <h3 class="text-lg text-teal-400 mt-2 mb-1">Predicciones de Carrera (IA)</h3>
-                    <div class="grid grid-cols-2 gap-3 text-center">
+                    <div class="grid grid-cols-2 gap-3 text-center mb-3">
                         <div class="bg-navy p-3 rounded border border-slate-700">
                             <span class="text-xs text-slate-400 block uppercase">Pronóstico 5K</span>
                             <span id="pred-5k" class="text-lg font-bold text-amber-400 metric-font">--:--</span>
@@ -217,6 +217,11 @@
                             <span class="text-xs text-slate-400 block uppercase">Pronóstico 10K</span>
                             <span id="pred-10k" class="text-lg font-bold text-amber-400 metric-font">--:--</span>
                         </div>
+                    </div>
+
+                    <h3 class="text-lg text-teal-400 mt-2 mb-1">Equivalencia por Edad (WMA Age-Grading)</h3>
+                    <div id="wma-status-box" class="bg-navy p-3 rounded border border-slate-700 text-xs text-slate-300">
+                        Cargando WMA Age-Grading...
                     </div>
                 </div>
             </div>
@@ -315,6 +320,141 @@
                 console.error("Error cargando datos del atleta:", err);
                 const nameEl = document.getElementById('member-name');
                 if (nameEl) nameEl.innerText = "Atleta no encontrado";
+            }
+        }
+
+        let vo2ChartInstance = null;
+
+        async function loadAdvancedAnalytics(id) {
+            try {
+                const resAna = await fetch(`${API_BASE}/api/members/${id}/analytics`);
+                if (resAna.ok) {
+                    const dataAna = await resAna.json();
+                    if (dataAna.predictions) {
+                        document.getElementById('pred-5k').innerText = dataAna.predictions['5k'] || '--:--';
+                        document.getElementById('pred-10k').innerText = dataAna.predictions['10k'] || '--:--';
+                    }
+                    renderVo2Chart(dataAna.vo2_history || []);
+                }
+
+                const resLoad = await fetch(`${API_BASE}/api/members/${id}/training-load`);
+                if (resLoad.ok) {
+                    const loadData = await resLoad.json();
+                    const loadBox = document.getElementById('load-status-box');
+                    if (loadBox) {
+                        let acwrColor = "text-teal-400";
+                        if (loadData.acwr > 1.5) acwrColor = "text-red-400 font-bold animate-pulse";
+                        else if (loadData.acwr > 1.3) acwrColor = "text-amber-400 font-bold";
+                        else if (loadData.acwr < 0.8) acwrColor = "text-blue-400";
+
+                        loadBox.innerHTML = `
+                            <div class="grid grid-cols-2 gap-2 mb-2 text-xs">
+                                <div><span class="text-slate-400">Carga Aguda (7d):</span> <strong class="text-white metric-font">${loadData.acute_load} u</strong></div>
+                                <div><span class="text-slate-400">Carga Crónica (28d):</span> <strong class="text-white metric-font">${loadData.chronic_load} u</strong></div>
+                            </div>
+                            <div class="flex justify-between items-center bg-slate-900 p-2 rounded border border-slate-800 text-xs mt-1">
+                                <span class="text-slate-300 font-bold">Ratio ACWR (Aguda/Crónica):</span>
+                                <span class="metric-font text-base ${acwrColor}">${loadData.acwr}</span>
+                            </div>
+                            <div class="mt-2 text-xs font-semibold text-teal-300 bg-navy p-1.5 rounded border border-slate-800 text-center">
+                                📊 Estado: ${loadData.zone}
+                            </div>
+                        `;
+                    }
+                }
+
+                const resWma = await fetch(`${API_BASE}/api/members/${id}/wma`);
+                if (resWma.ok) {
+                    const wmaData = await resWma.json();
+                    const wmaBox = document.getElementById('wma-status-box');
+                    if (wmaBox) {
+                        wmaBox.innerHTML = `
+                            <div class="grid grid-cols-2 gap-2 mb-2 text-xs">
+                                <div><span class="text-slate-400">Edad / Género:</span> <strong class="text-white">${wmaData.age} años (${wmaData.gender})</strong></div>
+                                <div><span class="text-slate-400">Factor WMA:</span> <strong class="text-amber-400 metric-font">${wmaData.wma_factor}</strong></div>
+                            </div>
+                            <div class="flex justify-between items-center bg-slate-900 p-2 rounded border border-slate-800 text-xs mt-1">
+                                <span class="text-slate-300 font-bold">Rendimiento Edad-Graduado (AGP):</span>
+                                <span class="metric-font text-base text-teal-400 font-bold">${wmaData.age_graded_percentage}%</span>
+                            </div>
+                            <div class="mt-2 text-xs font-semibold text-amber-300 bg-navy p-1.5 rounded border border-slate-800 text-center">
+                                🏅 Categoría: ${wmaData.category}
+                            </div>
+                        `;
+                    }
+                }
+            } catch (err) {
+                console.error("Error loading advanced analytics:", err);
+            }
+        }
+
+        function renderVo2Chart(vo2History) {
+            const ctx = document.getElementById('vo2Chart');
+            if (!ctx) return;
+            const chartCtx = ctx.getContext('2d');
+
+            if (vo2ChartInstance) {
+                vo2ChartInstance.destroy();
+            }
+
+            const labels = vo2History.map(item => item.date);
+            const values = vo2History.map(item => item.vo2max);
+
+            vo2ChartInstance = new Chart(chartCtx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'VO2max (ml/kg/min)',
+                        data: values,
+                        borderColor: '#14b8a6',
+                        backgroundColor: 'rgba(20, 184, 166, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.3,
+                        pointBackgroundColor: '#f59e0b',
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: '#8892b0', font: { size: 9 } },
+                            grid: { display: false }
+                        },
+                        y: {
+                            ticks: { color: '#8892b0', font: { size: 9 } },
+                            grid: { color: '#233554' },
+                            suggestedMin: 35,
+                            suggestedMax: 60
+                        }
+                    }
+                }
+            });
+        }
+
+        async function fetchAiFeedback() {
+            if (!CURRENT_MEMBER_ID) return;
+            const container = document.getElementById('ai-feedback-container');
+            const textEl = document.getElementById('ai-feedback-text');
+            container.classList.remove('hidden');
+            textEl.innerText = "Analizando rendimiento y generando recomendación personalizada...";
+
+            try {
+                const res = await fetch(`${API_BASE}/api/members/${CURRENT_MEMBER_ID}/feedback`, { method: 'POST' });
+                if (res.ok) {
+                    const data = await res.json();
+                    textEl.innerText = data.feedback;
+                } else {
+                    textEl.innerText = "No se pudo generar el feedback en este momento.";
+                }
+            } catch (e) {
+                textEl.innerText = "Error de conexión al generar feedback.";
             }
         }
 
@@ -899,68 +1039,6 @@
             a.href = url;
             a.download = `atleta_${CURRENT_MEMBER_ID}_12_weeks_progress.json`;
             a.click();
-        }
-
-        let vo2ChartInstance = null;
-
-        async function loadAdvancedAnalytics(memberId) {
-            try {
-                const res = await fetch(`${API_BASE}/api/members/${memberId}/analytics`);
-                if (res.ok) {
-                    const data = await res.json();
-                    document.getElementById('load-status-box').innerHTML = `• <strong class="text-white">Estado de Carga:</strong> <span class="text-teal-300 font-bold">${data.load_status}</span><br>• <strong class="text-white">Adherencia:</strong> ${data.compliance_rate.toFixed(0)}%`;
-                    document.getElementById('pred-5k').innerText = data.predictions["5k"];
-                    document.getElementById('pred-10k').innerText = data.predictions["10k"];
-
-                    renderVo2Chart(data.vo2_history);
-                }
-            } catch (err) {
-                console.error("Error loading analytics:", err);
-            }
-        }
-
-        function renderVo2Chart(history) {
-            const ctx = document.getElementById('vo2Chart');
-            if (!ctx) return;
-            if (vo2ChartInstance) vo2ChartInstance.destroy();
-
-            vo2ChartInstance = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: history.map(h => h.date),
-                    datasets: [{
-                        label: 'VO2max (ml/kg/min)',
-                        data: history.map(h => h.vo2max),
-                        borderColor: '#14b8a6',
-                        backgroundColor: 'rgba(20, 184, 166, 0.1)',
-                        fill: true,
-                        tension: 0.3
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        x: { ticks: { color: '#8892b0', font: { size: 10 } }, grid: { color: '#233554' } },
-                        y: { ticks: { color: '#8892b0', font: { size: 10 } }, grid: { color: '#233554' } }
-                    }
-                }
-            });
-        }
-
-        async function fetchAiFeedback() {
-            if (!CURRENT_MEMBER_ID) return;
-            try {
-                const res = await fetch(`${API_BASE}/api/members/${CURRENT_MEMBER_ID}/feedback`, { method: 'POST' });
-                if (res.ok) {
-                    const data = await res.json();
-                    document.getElementById('ai-feedback-text').innerText = data.feedback;
-                    document.getElementById('ai-feedback-container').classList.remove('hidden');
-                }
-            } catch (err) {
-                alert("Error al generar feedback de IA");
-            }
         }
     </script>
 

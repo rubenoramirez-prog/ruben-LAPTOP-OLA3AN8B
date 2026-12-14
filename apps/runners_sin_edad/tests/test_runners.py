@@ -146,3 +146,25 @@ def test_methodology_and_dashboard_integrity():
     assert "23:14 en 5K" in meth_luis
     assert "8." in meth_luis
 
+def test_training_load_api():
+    startup_event()
+    res = client.get("/api/members/runner-demo/training-load")
+    assert res.status_code == 200
+    data = res.json()
+    assert "acute_load" in data
+    assert "chronic_load" in data
+    assert "acwr" in data
+    assert "zone" in data
+    assert "history" in data
+
+def test_wma_api():
+    startup_event()
+    res = client.get("/api/members/runner-demo/wma")
+    assert res.status_code == 200
+    data = res.json()
+    assert "age" in data
+    assert "wma_factor" in data
+    assert "age_graded_percentage" in data
+    assert "category" in data
+
+

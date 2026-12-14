@@ -33,6 +33,7 @@ except ImportError as e:
     print(f"Error importing humanizer tools: {e}")
 
 from domain.models import Member, Workout, TrainingPhase, Metric
+from domain.wma import evaluate_wma_performance
 from application.services import TrainingPlanService
 from infrastructure.repository import SQLiteMemberRepository
 
@@ -618,6 +619,74 @@ def get_member_analytics(member_id: str):
             "5k": pred_5k,
             "10k": pred_10k
         }
+    }
+
+@app.get("/api/members/{member_id}/training-load")
+def get_training_load_analytics(member_id: str):
+    member = repo.find_by_id(member_id)
+    if not member:
+        raise HTTPException(status_code=404, detail="Member not found")
+
+    today = date.today()
+    load_records = []
+    for w in member.workouts:
+        rpe = w.actual_rpe if (w.completed and w.actual_rpe) else w.target_rpe
+        load = rpe * 45 if rpe else 0
+        load_records.append({
+            "date": w.date,
+            "load": load,
+            "completed": w.completed,
+            "description": w.description
+        })
+
+    load_records.sort(key=lambda x: x["date"])
+
+    seven_days_ago = today - timedelta(days=7)
+    acute_load = sum(r["load"] for r in load_records if seven_days_ago <= r["date"] <= today)
+
+    twenty_eight_days_ago = today - timedelta(days=28)
+    four_week_load = sum(r["load"] for r in load_records if twenty_eight_days_ago <= r["date"] <= today)
+    chronic_load = four_week_load / 4.0 if four_week_load > 0 else (acute_load if acute_load > 0 else 1.0)
+
+    acwr = round(acute_load / chronic_load, 2) if chronic_load > 0 else 1.0
+
+    if acwr < 0.8:
+        zone = "Subcarga (Riesgo de pérdida de condición)"
+    elif 0.8 <= acwr <= 1.3:
+        zone = "Zona Óptima (Sweet Spot - Bajo riesgo, alta ganancia)"
+    elif 1.3 < acwr <= 1.5:
+        zone = "Zona de Precaución (Carga elevada)"
+    else:
+        zone = "Zona de Alto Riesgo de Lesión (Reducir volumen/intensidad)"
+
+    return {
+        "member_id": member_id,
+        "name": member.name,
+        "acute_load": acute_load,
+        "chronic_load": round(chronic_load, 1),
+        "acwr": acwr,
+        "zone": zone,
+        "history": [{"date": r["date"].isoformat() if hasattr(r["date"], "isoformat") else str(r["date"]), "load": r["load"], "completed": r["completed"]} for r in load_records]
+    }
+
+@app.get("/api/members/{member_id}/wma")
+def get_member_wma(member_id: str):
+    member = repo.find_by_id(member_id)
+    if not member:
+        raise HTTPException(status_code=404, detail="Member not found")
+
+    gender = "F" if "renata" in member.id.lower() or "renata" in member.name.lower() else "M"
+    default_5k_secs = 1394.0 if gender == "M" else 1680.0
+
+    for m in member.metrics:
+        if "5k" in m.name.lower() and m.unit.lower() in ["s", "seconds"]:
+            default_5k_secs = m.value
+
+    wma_result = evaluate_wma_performance(default_5k_secs, member.birth_date, gender)
+    return {
+        "member_id": member_id,
+        "name": member.name,
+        **wma_result
     }
 
 @app.post("/generate-plan")
