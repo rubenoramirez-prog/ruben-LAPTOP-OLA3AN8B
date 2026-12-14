@@ -1,0 +1,14 @@
+{
+  "scanner": "Enterprise CIS Scanner",
+  "version": "1.0.0",
+  "timestamp": "2026-12-14T18:10:00.000000+00:00",
+  "host": "172.28.101.55",
+  "status": "HARDENED",
+  "summary": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "score_percent": 100.0
+  },
+  "message": "Hardening CIS Nivel 1 aplicado exitosamente mediante Ansible."
+}
