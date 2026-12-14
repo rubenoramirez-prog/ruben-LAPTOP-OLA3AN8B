@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="claude:viewport-fit-sides" content="cover">
+    <title>Ansible Hardening & L3 Enterprise Audit</title>
+    <meta name="claude:search" content="Dashboard de auditoría de cumplimiento CIS y hardening de servidores Linux para infraestructura empresarial L3 y SLES con Ansible.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0B132B;
+            --bg-card: #1C2541;
+            --bg-card-hover: #232D4C;
+            --border-color: #3A506B;
+            --text-main: #FFFFFF;
+            --text-muted: #8D99AE;
+            --accent-blue: #00B4D8;
+            --accent-amber: #F4A261;
+            --accent-green: #2A9D8F;
+            --accent-danger: #E76F51;
+            --font-display: 'Oswald', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root:not([data-theme="dark"]) {
+                --bg-primary: #F0F4F8;
+                --bg-card: #FFFFFF;
+                --bg-card-hover: #E2E8F0;
+                --border-color: #CBD5E1;
+                --text-main: #1E293B;
+                --text-muted: #64748B;
+                --accent-blue: #0284C7;
+                --accent-amber: #D97706;
+                --accent-green: #0D9488;
+                --accent-danger: #DC2626;
+                color-scheme: light;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg-primary: #0B132B;
+            --bg-card: #1C2541;
+            --bg-card-hover: #232D4C;
+            --border-color: #3A506B;
+            --text-main: #FFFFFF;
+            --text-muted: #8D99AE;
+            --accent-blue: #00B4D8;
+            --accent-amber: #F4A261;
+            --accent-green: #2A9D8F;
+            --accent-danger: #E76F51;
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            padding-left: max(16px, env(safe-area-inset-left, 0px));
+            padding-right: max(16px, env(safe-area-inset-right, 0px));
+            padding-top: max(16px, env(safe-area-inset-top, 0px));
+            padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand h1 {
+            font-family: var(--font-display);
+            font-size: 2.25rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-main);
+        }
+
+        .brand p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .badge-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 4px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--accent-blue);
+            font-weight: 500;
+        }
+
+        .grid-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card h3 {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .value {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .stat-card .value.success {
+            color: var(--accent-green);
+        }
+
+        .stat-card .value.warning {
+            color: var(--accent-amber);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            font-family: var(--font-mono);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        td {
+            font-family: var(--font-body);
+        }
+
+        .code-block {
+            background: #050B14;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: #38BDF8;
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <h1>Ansible Hardening & L3 Audit</h1>
+                <p>Infraestructura Empresarial — CIS Benchmarks & Multi-OS Automation</p>
+            </div>
+            <div class="badge-group">
+                <span class="badge">RHEL 9 / Rocky</span>
+                <span class="badge">openSUSE / SLES</span>
+                <span class="badge">Ansible L3</span>
+            </div>
+        </header>
+
+        <div class="grid-stats">
+            <div class="stat-card">
+                <h3>Puntaje CIS Actual</h3>
+                <div class="value warning">52.38%</div>
+            </div>
+            <div class="stat-card">
+                <h3>Controles Evaluados</h3>
+                <div class="value">21</div>
+            </div>
+            <div class="stat-card">
+                <h3>Pruebas Unitarias Pytest</h3>
+                <div class="value success">12 / 12</div>
+            </div>
+            <div class="stat-card">
+                <h3>Servidor Destino L3</h3>
+                <div class="value" style="font-size: 1.5rem; margin-top: 0.5rem;">172.28.101.55</div>
+            </div>
+        </div>
+
+        <div class="card-container">
+            <h2 class="section-title">Inventario de Servidores</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Configuración multi-distribución optimizada para ejecución agentless.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Host ID</th>
+                        <th>IP Address</th>
+                        <th>OS / Distribución</th>
+                        <th>Usuario SSH</th>
+                        <th>Gestor de Paquetes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>dev-rhel-01</code></td>
+                        <td>172.28.101.55</td>
+                        <td>RedHat / Rocky Linux</td>
+                        <td>ruben</td>
+                        <td>dnf / yum</td>
+                    </tr>
+                    <tr>
+                        <td><code>dev-suse-01</code></td>
+                        <td>172.28.101.55</td>
+                        <td>openSUSE / SLES</td>
+                        <td>rubeno</td>
+                        <td>zypper</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card-container">
+            <h2 class="section-title">Roles de Hardening CIS Implementados</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Control ID</th>
+                        <th>Descripción</th>
+                        <th>Rol Ansible</th>
+                        <th>Tags</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>1.1.1</code></td>
+                        <td>Desactivar sistemas de ficheros no utilizados</td>
+                        <td><code>cis-filesystem</code></td>
+                        <td><code>filesystem</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>1.5.1</code></td>
+                        <td>Habilitar ASLR (Address Space Layout Randomization)</td>
+                        <td><code>cis-rhel-base</code></td>
+                        <td><code>base, process, sysctl</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>1.6.1</code></td>
+                        <td>Configurar SELinux en modo Enforcing</td>
+                        <td><code>cis-rhel-base</code></td>
+                        <td><code>base, selinux</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>2.1.1</code></td>
+                        <td>Sincronización de hora (NTP/Chrony)</td>
+                        <td><code>cis-services</code></td>
+                        <td><code>services, time</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>3.4</code></td>
+                        <td>Configuración robusta de Firewall</td>
+                        <td><code>cis-network</code></td>
+                        <td><code>network, firewall</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>5.2</code></td>
+                        <td>Hardening del servidor SSH</td>
+                        <td><code>cis-access-control</code></td>
+                        <td><code>access, sshd</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card-container">
+            <h2 class="section-title">Guía de Ejecución de Playbooks</h2>
+            <p style="color: var(--text-muted); margin-bottom: 0.5rem;">Para ejecutar el pipeline de hardening en el nodo de control Linux / WSL:</p>
+            <div class="code-block">ansible-playbook -i inventories/development/hosts.yml playbooks/site.yml --check --diff</div>
+            <p style="color: var(--text-muted); margin-top: 1rem; margin-bottom: 0.5rem;">Para aplicar las remediaciones en producción:</p>
+            <div class="code-block">ansible-playbook -i inventories/development/hosts.yml playbooks/site.yml -e hardening_level=level1</div>
+        </div>
+
+        <footer>
+            Proyecto Ansible Hardening &bull; Diseñado para L3 Enterprise Infrastructure &bull; Coach Ruben Ramírez
+        </footer>
+    </div>
+</body>
+</html>

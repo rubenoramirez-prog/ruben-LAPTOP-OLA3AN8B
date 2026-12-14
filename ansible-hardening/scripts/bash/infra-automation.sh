@@ -8,6 +8,7 @@
 # =============================================================================
 
 set -Eeuo pipefail
+export PATH="$PATH:/c/Users/ruben/AppData/Roaming/Python/Python314/Scripts"
 
 # -- Colors & Formatting ------------------------------------------------------
 RED='\033[0;31m'
@@ -18,7 +19,7 @@ CYAN='\033[0;36m'
 BOLD='\033[1m'
 NC='\033[0m' # No Color
 
-LOG_DIR="/var/log/ansible-hardening-reports"
+LOG_DIR="./reports/automation"
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 LOG_FILE="${LOG_DIR}/automation_${TIMESTAMP}.log"
 

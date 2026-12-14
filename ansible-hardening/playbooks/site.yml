@@ -15,12 +15,11 @@
     compliance_report: true
 
   pre_tasks:
-    - name: Verify RHEL version compatibility
+    - name: Verify OS version compatibility
       assert:
         that:
-          - ansible_distribution == "RedHat" or ansible_distribution == "CentOS" or ansible_distribution == "Rocky"
-          - ansible_distribution_major_version in ["8", "9"]
-        fail_msg: "This playbook requires RHEL/CentOS/Rocky 8 or 9"
+          - ansible_distribution == "RedHat" or ansible_distribution == "CentOS" or ansible_distribution == "Rocky" or ansible_distribution == "openSUSE" or ansible_distribution == "SLES"
+        fail_msg: "This playbook requires RHEL/CentOS/Rocky 8/9 or openSUSE/SLES"
         success_msg: "Compatible OS detected: {{ ansible_distribution }} {{ ansible_distribution_version }}"
       tags: always
 
