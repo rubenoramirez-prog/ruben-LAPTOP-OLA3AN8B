@@ -1,0 +1,12 @@
+==============================================================================
+ENTERPRISE LINUX SERVER INVENTORY REPORT
+Generated: Mon Dec 14 11:25:21     2026
+Hostname: LAPTOP-OLA3AN8B
+==============================================================================
+=== OS RELEASE ===
+N/A
+=== KERNEL ===
+3.6.7-fb42d713.x86_64
+=== ARCHITECTURE ===
+x86_64
+=== UPTIME ===
