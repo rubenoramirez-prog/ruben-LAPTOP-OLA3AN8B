@@ -519,7 +519,7 @@ DATOS DEL CORREDOR
             }
         }
 
-        function extractMethodologyMarkdown(mdText) {
+        function extractMethodologyMarkdown(mdText, workouts = []) {
             const sections = mdText.split(/(?=##\s+)/);
             let methSections = [];
 
@@ -527,18 +527,38 @@ DATOS DEL CORREDOR
                 sec = sec.trim();
                 if (!sec) return;
                 const firstLine = sec.split('\n')[0].toLowerCase();
-                if (
+                const secLines = sec.split('\n');
+                const secTitle = secLines[0];
+                const bodyLines = secLines.slice(1);
+
+                if (firstLine.includes('calendario') || firstLine.includes('semanal')) {
+                    let newSec = [secTitle, "### Estructura del Plan por Semanas"];
+                    const weeks = [...new Set(workouts.map(w => {
+                        const m = w.id ? w.id.match(/s(\d+)-/) : null;
+                        return m ? parseInt(m[1]) : 1;
+                    }))].sort((a,b) => a - b);
+                    const weekList = weeks.length > 0 ? weeks : [1, 2, 3, 4];
+                    weekList.forEach(wk => {
+                        newSec.push(`* **Semana ${wk}:** Bloque de entrenamiento estructurado, rodajes y umbral controlado.`);
+                    });
+                    methSections.push(newSec.join('\n'));
+                } else if (
                     firstLine.includes('1.') || firstLine.includes('punto de partida') ||
                     firstLine.includes('2.') || firstLine.includes('cómo vas a entrenar') || firstLine.includes('como vas a entrenar') ||
-                    firstLine.includes('3.') || firstLine.includes('calendario semanal') ||
                     firstLine.includes('4.') || firstLine.includes('fuerza y movilidad') ||
                     firstLine.includes('5.') || firstLine.includes('hidratación') || firstLine.includes('hidratacion') ||
                     firstLine.includes('6.') || firstLine.includes('señales de alto') || firstLine.includes('senales de alto') ||
                     firstLine.includes('7.') || firstLine.includes('día de carrera') || firstLine.includes('dia de carrera') ||
                     firstLine.includes('8.') || firstLine.includes('siguiente paso')
                 ) {
-                    const lines = sec.split('\n');
-                    methSections.push(lines.join('\n'));
+                    const cleanLines = bodyLines.filter(l => {
+                        const lStr = l.trim();
+                        if (lStr.includes('|') || lStr.toLowerCase().includes('detalles exactos') || lStr.toLowerCase().includes('esfuerzo (1-10)') || lStr.startsWith('---') || (lStr.startsWith('**Semana') && lStr.endsWith('**'))) {
+                            return false;
+                        }
+                        return true;
+                    });
+                    methSections.push([secTitle, ...cleanLines].join('\n'));
                 }
             });
 
@@ -640,7 +660,7 @@ DATOS DEL CORREDOR
 
                 const combinedWorkouts = [...keptWorkouts, ...newWorkouts];
 
-                let methodologyText = extractMethodologyMarkdown(mdText);
+                let methodologyText = extractMethodologyMarkdown(mdText, combinedWorkouts);
                 if (!methodologyText) {
                     methodologyText = m.methodology_markdown || "";
                 }

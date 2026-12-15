@@ -40,12 +40,12 @@ def test_local_server_integration():
     assert res.json().get("status") == "authenticated"
 
     # 6. Test WhatsApp export API
-    res = client.get("/api/members/runner-demo/whatsapp-export")
+    res = client.get("/api/members/luis-arturo-gutierrez/whatsapp-export")
     assert res.status_code == 200
     assert "whatsapp_text" in res.json()
 
     # 7. Test Analytics API
-    res = client.get("/api/members/runner-demo/analytics")
+    res = client.get("/api/members/luis-arturo-gutierrez/analytics")
     assert res.status_code == 200
     analytics = res.json()
     assert "compliance_rate" in analytics
@@ -54,7 +54,7 @@ def test_local_server_integration():
     assert "predictions" in analytics
 
     # 8. Test AI Feedback API
-    res = client.post("/api/members/runner-demo/feedback")
+    res = client.post("/api/members/luis-arturo-gutierrez/feedback")
     assert res.status_code == 200
     feedback = res.json()
     assert "feedback" in feedback

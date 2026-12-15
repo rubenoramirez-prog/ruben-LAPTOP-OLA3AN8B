@@ -104,7 +104,7 @@ def test_api_endpoints():
     assert len(members) >= 1
 
     # Get specific demo member
-    response = client.get("/members/runner-demo")
+    response = client.get("/members/luis-arturo-gutierrez")
     assert response.status_code == 200
     data = response.json()
     assert "name" in data
@@ -123,16 +123,16 @@ def test_api_endpoints():
     assert response.status_code == 401
 
     # WhatsApp export for demo member
-    response = client.get("/api/members/runner-demo/whatsapp-export")
+    response = client.get("/api/members/luis-arturo-gutierrez/whatsapp-export")
     assert response.status_code == 200
     assert "whatsapp_text" in response.json()
     assert "A TU MARCA" in response.json()["whatsapp_text"]
 
 def test_import_markdown_endpoint():
     startup_event()
-    md_sample = """# Plan 5K · Alberto Test
+    md_sample = """# Plan 5K · Atleta Prueba
 DATOS DEL CORREDOR
-- Nombre: Alberto Test
+- Nombre: Atleta Prueba
 - Edad: 40
 - Meta: 5K
 **Semana 1**
@@ -144,19 +144,11 @@ DATOS DEL CORREDOR
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "imported"
-    assert data["name"] == "Alberto Test"
+    assert data["name"] == "Atleta Prueba"
     assert data["workouts_count"] >= 1
 
 def test_methodology_and_dashboard_integrity():
     startup_event()
-    # Check runner-demo (Renata)
-    res = client.get("/members/runner-demo")
-    assert res.status_code == 200
-    data = res.json()
-    meth = data.get("methodology_markdown", "")
-    assert "4." in meth
-    assert "8." in meth
-
     # Check luis-arturo-gutierrez
     res_luis = client.get("/members/luis-arturo-gutierrez")
     assert res_luis.status_code == 200
@@ -167,7 +159,7 @@ def test_methodology_and_dashboard_integrity():
 
 def test_training_load_api():
     startup_event()
-    res = client.get("/api/members/runner-demo/training-load")
+    res = client.get("/api/members/luis-arturo-gutierrez/training-load")
     assert res.status_code == 200
     data = res.json()
     assert "acute_load" in data
@@ -178,7 +170,7 @@ def test_training_load_api():
 
 def test_wma_api():
     startup_event()
-    res = client.get("/api/members/runner-demo/wma")
+    res = client.get("/api/members/luis-arturo-gutierrez/wma")
     assert res.status_code == 200
     data = res.json()
     assert "age" in data

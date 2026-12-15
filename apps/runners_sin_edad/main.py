@@ -92,70 +92,6 @@ def align_member_plan_to_monday(member: Member):
 
 @app.on_event("startup")
 def startup_event():
-    renata_meth = """## 4. Fuerza y movilidad
-
-Realiza estas rutinas en casa con tu propio peso corporal al terminar tus sesiones de lunes y miércoles (descansa 45-60 segundos entre series).
-
-**Rutina 1: Piernas y estabilidad (Blindaje articular)**
-
-* **Sentadilla libre:** 3 series de 12 repeticiones (baja controlando el movimiento, sin que las rodillas se metan hacia adentro).
-* **Desplantes hacia atrás alternados:** 3 series de 8 repeticiones por pierna (pasos cortos y estables).
-* **Elevación de talones (pantorrillas):** 3 series de 15 repeticiones (sube en 1 segundo, baja lento en 3 segundos).
-* **Movilidad de tobillo y cadera:** 2 minutos de círculos suaves con tobillos y balanceos controlados de pierna.
-
-**Rutina 2: Core y postura**
-
-* **Puente de glúteo en el piso:** 3 series de 15 repeticiones (aprieta glúteos arriba por 2 segundos).
-* **Plancha frontal sobre antebrazos:** 3 series de 25 a 35 segundos (mantén el abdomen firme y la espalda recta).
-* **Bird-Dog (perro de caza en cuatro puntos):** 3 series de 8 repeticiones por lado (estira brazo derecho y pierna izquierda manteniendo el equilibrio).
-* **Estiramiento suave de espalda y flexores:** 2 minutos en postura del niño y estiramiento de zancada baja.
-
-## 5. Hidratación, sueño y alimentación general
-
-* Toma agua natural de forma constante durante todo el día, no esperes a tener sed antes de salir a entrenar por la tarde.
-* Procura dormir entre 8 y 9 horas cada noche; a tus 16 años el descanso nocturno es fundamental para que tus músculos y huesos se fortalezcan.
-* Haz una comida ligera rica en carbohidratos fáciles de digerir (como una fruta o un pan tostado) entre 60 y 90 minutos antes de tu sesión vespertina.
-* Evita comidas muy grasosas, picantes o pesadas justo antes de correr para prevenir molestias estomacales.
-* Incluye alimentos naturales y variados en tus comidas principales (frutas, verduras, cereales integrales y fuentes de proteína) para recuperar energía después de entrenar.
-
-## 6. Señales de alto: cuándo parar y consultar
-
-Detén de inmediato tu entrenamiento y avisa a tus papás o acude a valoración médica si presentas cualquiera de estas señales:
-
-* Dolor agudo o punzante en rodillas, tobillos, espinillas o cadera.
-* Mareos, sensación de desmayo o visión nublada durante o después del esfuerzo.
-* Dolor, opresión o pinchazos en el pecho.
-* Falta de aire anormal que no mejora al bajar el ritmo o empezar a caminar.
-* Cualquier molestia muscular o articular que te haga cojear o que persista por más de 48 horas.
-
-## 7. Día de carrera o prueba final
-
-El jueves de la Semana 12 realizarás tu prueba de 5K en un tramo plano y seguro de tu recorrido habitual. Haz tu calentamiento completo de 8 minutos caminando a paso vivo y moviendo tus articulaciones; no salgas corriendo de golpe. Tu estrategia será empezar más lento de lo que crees necesario durante los primeros 10 minutos para controlar tu respiración; a la mitad del recorrido mantén un paso constante donde puedas hablar con frases cortas, y si en los últimos minutos te sientes fuerte, acelera un poco de forma gradual. Evita estrenar tenis o calcetines ese día y no te compares con el ritmo de nadie más.
-
-## 8. Tu siguiente paso
-
-Al terminar estas 12 semanas y completar tus 5K, tómate de 4 a 5 días de descanso activo (caminatas suaves y estiramientos) para celebrar tu logro y permitir que tu cuerpo asimile el trabajo. Después evaluaremos cómo te sentiste en la prueba final para decidir si iniciamos un bloque enfocado en mejorar tu velocidad en los 5K o si comenzamos a construir distancia poco a poco hacia tu primer 10K."""
-
-    existing_demo = repo.find_by_id("runner-demo")
-    if not existing_demo:
-        demo_member = Member(
-            id="runner-demo",
-            name="Renata Ramirez",
-            email="renata@runnersinsedad.com",
-            birth_date=date(2010, 5, 12),
-            current_phase=TrainingPhase.BASE,
-            start_date=date(2026, 11, 16),
-            end_date=date(2026, 11, 16) + timedelta(days=84),
-            paid=True,
-            methodology_markdown=renata_meth,
-            metrics=[Metric(name="VO2max", value=42.4, unit="ml/kg/min", recorded_at=date.today())],
-            workouts=[]
-        )
-        repo.save(demo_member)
-    else:
-        existing_demo.methodology_markdown = renata_meth
-        repo.save(existing_demo)
-
     luis_meth = """## 1. Tu punto de partida
 
 Eres un corredor con sólida base aeróbica y competitiva, respaldada por tu marca reciente de **23:14 en 5K** (~4:38 min/km), experiencia previa en fondo y práctica habitual de squash.
@@ -515,15 +451,34 @@ def import_member_markdown(req: MarkdownImportRequest):
                     completed=False
                 ))
 
-    cleaned_meth_lines = []
-    for line in md.split('\n'):
-        l_str = line.strip()
-        if l_str.startswith('|') or ('---' in l_str and '|' in l_str):
+    meth_sections = md.split('## ')
+    cleaned_sections = []
+    for sec in meth_sections:
+        if not sec.strip():
             continue
-        if 'detalles exactos' in l_str.lower() or 'esfuerzo (1-10)' in l_str.lower():
-            continue
-        cleaned_meth_lines.append(line)
-    clean_methodology = '\n'.join(cleaned_meth_lines)
+        lines = sec.split('\n')
+        sec_title = lines[0].strip()
+        sec_lines = lines[1:]
+
+        if 'calendario' in sec_title.lower() or 'semanal' in sec_title.lower():
+            new_sec_lines = []
+            new_sec_lines.append("### Estructura del Plan por Semanas")
+            weeks_found = sorted(list(set(int(re.search(r's(\d+)-', w.id).group(1)) for w in workouts if w.id and re.search(r's(\d+)-', w.id))))
+            if not weeks_found:
+                weeks_found = [1, 2, 3, 4]
+            for wk in weeks_found:
+                new_sec_lines.append(f"* **Semana {wk}:** Bloque de entrenamiento estructurado, rodajes y umbral controlado.")
+            cleaned_sections.append(sec_title + "\n" + "\n".join(new_sec_lines))
+        else:
+            filtered = []
+            for line in sec_lines:
+                l_str = line.strip()
+                if '|' in l_str or 'detalles exactos' in l_str.lower() or 'esfuerzo (1-10)' in l_str.lower() or '---' in l_str or (l_str.startswith('**Semana') and l_str.endswith('**')):
+                    continue
+                filtered.append(line)
+            cleaned_sections.append(sec_title + "\n" + "\n".join(filtered))
+
+    clean_methodology = "## " + "\n\n## ".join(cleaned_sections)
 
     member = Member(
         id=member_id,
