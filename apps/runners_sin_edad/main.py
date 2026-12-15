@@ -515,6 +515,16 @@ def import_member_markdown(req: MarkdownImportRequest):
                     completed=False
                 ))
 
+    cleaned_meth_lines = []
+    for line in md.split('\n'):
+        l_str = line.strip()
+        if l_str.startswith('|') or ('---' in l_str and '|' in l_str):
+            continue
+        if 'detalles exactos' in l_str.lower() or 'esfuerzo (1-10)' in l_str.lower():
+            continue
+        cleaned_meth_lines.append(line)
+    clean_methodology = '\n'.join(cleaned_meth_lines)
+
     member = Member(
         id=member_id,
         name=name,
@@ -523,7 +533,7 @@ def import_member_markdown(req: MarkdownImportRequest):
         current_phase=TrainingPhase.BASE,
         start_date=date(2026, 11, 30),
         paid=False,
-        methodology_markdown=md,
+        methodology_markdown=clean_methodology,
         workouts=workouts
     )
     repo.save(member)
