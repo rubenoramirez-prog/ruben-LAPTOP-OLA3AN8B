@@ -128,6 +128,25 @@ def test_api_endpoints():
     assert "whatsapp_text" in response.json()
     assert "A TU MARCA" in response.json()["whatsapp_text"]
 
+def test_import_markdown_endpoint():
+    startup_event()
+    md_sample = """# Plan 5K · Alberto Test
+DATOS DEL CORREDOR
+- Nombre: Alberto Test
+- Edad: 40
+- Meta: 5K
+**Semana 1**
+| Día | Sesión | Detalle | RPE |
+| --- | --- | --- | --- |
+| Lunes | Trote | Suave | 4 |
+"""
+    response = client.post("/api/members/import-markdown", json={"markdown_content": md_sample})
+    assert response.status_code == 200
+    data = response.json()
+    assert data["status"] == "imported"
+    assert data["name"] == "Alberto Test"
+    assert data["workouts_count"] >= 1
+
 def test_methodology_and_dashboard_integrity():
     startup_event()
     # Check runner-demo (Renata)

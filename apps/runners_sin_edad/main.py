@@ -338,6 +338,9 @@ class WebhookPaymentRequest(BaseModel):
     amount: float
     receipt_ref: Optional[str] = None
 
+class MarkdownImportRequest(BaseModel):
+    markdown_content: str
+
 # --- Endpoints ---
 
 def find_file(filename: str) -> Optional[str]:
@@ -428,6 +431,110 @@ def create_member(member: MemberSchema):
     )
     repo.save(new_member)
     return new_member
+
+@app.post("/api/members/import-markdown")
+def import_member_markdown(req: MarkdownImportRequest):
+    md = req.markdown_content
+    name = "Atleta Nuevo"
+    m_name = re.search(r'#\s+Plan[^\·]*\·\s*(.*)', md)
+    if m_name:
+        name = m_name.group(1).strip()
+    else:
+        m_name2 = re.search(r'-\s+Nombre:\s*(.*)', md, re.IGNORECASE)
+        if m_name2:
+            name = m_name2.group(1).strip()
+
+    age = 35
+    m_age = re.search(r'-\s+Edad:\s*(\d+)', md, re.IGNORECASE)
+    if m_age:
+        age = int(m_age.group(1))
+
+    birth_year = date.today().year - age
+    birth_date = date(birth_year, 1, 1)
+
+    member_id = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+    if not member_id:
+        member_id = f"atleta-{str(uuid.uuid4())[:6]}"
+
+    email = f"{member_id}@runnersinsedad.com"
+
+    workouts = []
+    lines = md.split('\n')
+    current_week = 1
+    day_map = {"lunes": 0, "martes": 1, "miércoles": 2, "miercoles": 2, "jueves": 3, "viernes": 4, "sábado": 5, "sabado": 5, "domingo": 6}
+
+    for line in lines:
+        line_str = line.strip()
+        wm = re.search(r'Semana\s+(\d+)', line_str, re.IGNORECASE)
+        if wm:
+            current_week = int(wm.group(1))
+        if line_str.startswith('|'):
+            cols = [c.strip() for c in line_str.split('|') if c.strip() != '']
+            if len(cols) >= 2:
+                day_raw = cols[0].lower().replace('*', '').strip()
+                if any(k in day_raw for k in ['día', 'dia', '---', 'fecha']):
+                    continue
+                d_idx = 0
+                for dname, didx in day_map.items():
+                    if dname in day_raw:
+                        d_idx = didx
+                        break
+                desc = f"{cols[1]}: {cols[2]}" if len(cols) >= 3 else cols[1]
+                rpe = 5
+                for c in cols:
+                    rm = re.search(r'\b([1-9]|10)\b', c)
+                    if rm:
+                        rpe = int(rm.group(1))
+                        break
+                w_id = f"s{current_week}-{day_raw[:3]}-{str(uuid.uuid4())[:4]}"
+                workouts.append(Workout(
+                    id=w_id,
+                    date=date.today(),
+                    description=desc,
+                    target_rpe=rpe,
+                    completed=False
+                ))
+
+    if not workouts:
+        days = [
+            ("Lunes", "Descanso activo y movilidad", 2),
+            ("Martes", "Intervalos base y técnica", 7),
+            ("Miércoles", "Carrera continua suave", 5),
+            ("Jueves", "Fartlek aeróbico", 6),
+            ("Viernes", "Fuerza específica y core", 5),
+            ("Sábado", "Tirada larga progresiva", 6),
+            ("Domingo", "Descanso total", 1)
+        ]
+        for w in range(1, 5):
+            for d_name, desc, rpe in days:
+                workouts.append(Workout(
+                    id=f"s{w}-{d_name.lower()[:3]}-{str(uuid.uuid4())[:4]}",
+                    date=date.today(),
+                    description=f"{d_name}: {desc}",
+                    target_rpe=rpe,
+                    completed=False
+                ))
+
+    member = Member(
+        id=member_id,
+        name=name,
+        email=email,
+        birth_date=birth_date,
+        current_phase=TrainingPhase.BASE,
+        start_date=date(2026, 11, 30),
+        paid=False,
+        methodology_markdown=md,
+        workouts=workouts
+    )
+    repo.save(member)
+    align_member_plan_to_monday(member)
+
+    return {
+        "status": "imported",
+        "member_id": member_id,
+        "name": name,
+        "workouts_count": len(member.workouts)
+    }
 
 @app.get("/members/{member_id}", response_model=MemberSchema)
 def get_member(member_id: str):
