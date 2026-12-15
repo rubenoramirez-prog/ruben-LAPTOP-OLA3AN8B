@@ -537,7 +537,7 @@ DATOS DEL CORREDOR
                     firstLine.includes('7.') || firstLine.includes('día de carrera') || firstLine.includes('dia de carrera') ||
                     firstLine.includes('8.') || firstLine.includes('siguiente paso')
                 ) {
-                    const lines = sec.split('\n').filter(line => !line.trim().startsWith('|'));
+                    const lines = sec.split('\n');
                     methSections.push(lines.join('\n'));
                 }
             });
