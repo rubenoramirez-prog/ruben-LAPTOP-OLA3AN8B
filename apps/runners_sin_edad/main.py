@@ -480,13 +480,16 @@ def import_member_markdown(req: MarkdownImportRequest):
 
     clean_methodology = "## " + "\n\n## ".join(cleaned_sections)
 
+    today = date(2026, 12, 14)
+    start_dt = today - timedelta(days=today.weekday())
+
     member = Member(
         id=member_id,
         name=name,
         email=email,
         birth_date=birth_date,
         current_phase=TrainingPhase.BASE,
-        start_date=date(2026, 11, 30),
+        start_date=start_dt,
         paid=False,
         methodology_markdown=clean_methodology,
         workouts=workouts
