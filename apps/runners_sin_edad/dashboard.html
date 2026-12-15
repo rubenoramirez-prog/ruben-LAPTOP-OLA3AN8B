@@ -695,6 +695,25 @@
                 .replace(/\\[a-zA-Z]+\{([^}]*)\}/g, '$1')
                 .replace(/\\[a-zA-Z]+/g, '');
 
+            // Filter out runner metadata block (DATOS DEL CORREDOR and metadata lines)
+            let rawLines = html.split('\n');
+            let filteredLines = [];
+            let skippingMetadata = false;
+            for (let line of rawLines) {
+                let lower = line.toLowerCase();
+                if (lower.includes('datos del corredor') || lower.includes('nombre:') || lower.includes('peso / estatura') || lower.includes('fecha de inicio') || lower.includes('marca reciente') || lower.includes('experiencia actual') || lower.includes('días por semana') || lower.includes('días específicos') || lower.includes('terreno y horario') || lower.includes('equipo disponible') || lower.includes('acceso a pesas') || lower.includes('fecha de nacimiento')) {
+                    skippingMetadata = true;
+                    continue;
+                }
+                if (skippingMetadata && (line.trim() === '' || line.startsWith('## ') || line.startsWith('### '))) {
+                    skippingMetadata = false;
+                }
+                if (!skippingMetadata) {
+                    filteredLines.push(line);
+                }
+            }
+            html = filteredLines.join('\n');
+
             // Convert ## headings
             html = html.replace(/^##\s+(.*)$/gm, '<h3 class="text-xl font-bold text-amber-400 font-[\'Oswald\'] uppercase mt-6 mb-3 border-b border-slate-800 pb-2">$1</h3>');
             // Convert ### headings
